@@ -9,7 +9,7 @@ import { useFocusTrap, useScrollLock } from '@/hooks/useFocusTrap';
 import { PATHS } from '@/routes/paths';
 import { Icon } from '@/components/ui/Icon';
 import { Pill } from '@/components/ui/Pill';
-import { AVAILABILITY_TONE } from '@/components/product/ProductCard';
+import { AVAILABILITY_TONE } from '@/lib/availability';
 import { products } from '@/data/products';
 import { sortedCategories } from '@/data/categories';
 import type { Product } from '@/data/products';
@@ -60,14 +60,26 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   /** Flat order for keyboard navigation — must match render order. */
   const flat = useMemo(() => grouped.flatMap(([, items]) => items), [grouped]);
 
-  useEffect(() => setActiveIndex(0), [query]);
+  // Reset the highlighted option and the query during render when the inputs
+  // that derive them change. Doing this in an effect would render one frame
+  // with a stale highlight, which is visible as a flicker in the result list.
+  const [lastQuery, setLastQuery] = useState(query);
+  if (lastQuery !== query) {
+    setLastQuery(query);
+    setActiveIndex(0);
+  }
+
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    if (open) setQuery('');
+  }
 
   useEffect(() => {
-    if (open) {
-      setQuery('');
-      // Focus after the trap has run so we win the race for the caret.
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
+    if (!open) return;
+    // Focus after the trap has run so we win the race for the caret.
+    const frame = requestAnimationFrame(() => inputRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
   }, [open]);
 
   // Keep the highlighted option scrolled into view.

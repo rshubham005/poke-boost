@@ -1,16 +1,31 @@
-import { Container } from '@/components/ui/Container';
+import { useTranslation } from 'react-i18next';
+
+import { LegalPage, LegalSection, LegalText, Placeholder } from '@/components/legal/LegalPage';
+import { PATHS } from '@/routes/paths';
 
 /**
- * PLACEHOLDER — replaced in phase 7.
- * Exists now so the route table resolves and code splitting is wired up.
+ * /legal/terms
+ *
+ * Section headings and the structure are in place; the operative wording is
+ * marked as [PLACEHOLDER] and must come from the client (or their lawyer).
+ * Everything marked here is listed in CLIENT-CONTENT-NEEDED.md.
  */
 export default function TermsPage() {
+  const { t } = useTranslation();
+  const sections = t('legal.termsDoc.sections', { returnObjects: true }) as {
+    heading: string;
+    body: string;
+    placeholder?: string;
+  }[];
+
   return (
-    <Container className="py-section">
-      <h1 className="text-display-l text-bone">Terms & conditions</h1>
-      <p className="text-mono-m text-mute mt-4 font-mono uppercase">
-        Scaffolded — phase 7 content pending
-      </p>
-    </Container>
+    <LegalPage titleKey="legal.terms" descriptionKey="legal.termsMeta" path={PATHS.legal.terms}>
+      {sections.map((section) => (
+        <LegalSection key={section.heading} heading={section.heading}>
+          <LegalText>{section.body}</LegalText>
+          {section.placeholder && <Placeholder>{section.placeholder}</Placeholder>}
+        </LegalSection>
+      ))}
+    </LegalPage>
   );
 }

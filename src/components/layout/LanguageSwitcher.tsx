@@ -49,7 +49,8 @@ export function LanguageSwitcher({ variant = 'dropdown', className }: LanguageSw
   }, [open]);
 
   function choose(locale: Locale) {
-    setLocale(locale);
+    // setLocale is async now — de/fr bundles are fetched on demand.
+    void setLocale(locale);
     setOpen(false);
   }
 

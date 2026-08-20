@@ -12,7 +12,7 @@ import { savingsPercent } from '@/lib/catalogue';
 import { slot } from '@/data/imageManifest';
 import { bestSellers } from '@/data/products';
 import { PATHS } from '@/routes/paths';
-import { AVAILABILITY_TONE } from '@/components/product/ProductCard';
+import { AVAILABILITY_TONE } from '@/lib/availability';
 
 /**
  * Best sellers — a ranked list, not a second rail.

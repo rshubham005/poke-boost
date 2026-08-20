@@ -1,16 +1,103 @@
+import { useTranslation } from 'react-i18next';
+
+import { Seo } from '@/components/seo/Seo';
 import { Container } from '@/components/ui/Container';
+import { Button } from '@/components/ui/Button';
+import { Accordion } from '@/components/ui/Accordion';
+import { Markdown } from '@/components/ui/Markdown';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { breadcrumbJsonLd } from '@/lib/breadcrumbs';
+import { faqs, FAQ_TOPICS, getFaqsByTopic } from '@/data/faqs';
+import { plainText } from '@/lib/format';
+import { PATHS } from '@/routes/paths';
 
 /**
- * PLACEHOLDER — replaced in phase 7.
- * Exists now so the route table resolves and code splitting is wired up.
+ * /faq — accordion grouped by topic, with FAQPage structured data.
+ *
+ * Every question is in the DOM whether or not its panel is open (the panels use
+ * `hidden`, not conditional rendering), so search engines and in-page find both
+ * see the full text.
  */
 export default function FaqPage() {
+  const { t } = useTranslation();
+
+  const crumbs = [{ label: t('nav.home'), to: PATHS.home }, { label: t('nav.faq') }];
+
+  const faqJsonLd = {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: plainText(faq.answer) },
+    })),
+  };
+
   return (
-    <Container className="py-section">
-      <h1 className="text-display-l text-bone">FAQ</h1>
-      <p className="text-mono-m text-mute mt-4 font-mono uppercase">
-        Scaffolded — phase 7 content pending
-      </p>
-    </Container>
+    <>
+      <Seo
+        title={t('faq.meta.title')}
+        description={t('faq.meta.description')}
+        path={PATHS.faq}
+        jsonLd={[faqJsonLd, breadcrumbJsonLd(crumbs)]}
+      />
+
+      <Container className="py-10 md:py-16">
+        <Breadcrumbs items={crumbs} className="mb-7" />
+
+        <div className="max-w-3xl">
+          <p className="text-mono-s text-accent mb-4 font-mono uppercase">{t('faq.eyebrow')}</p>
+          <h1 className="text-display-l text-bone">{t('faq.title')}</h1>
+          <p className="text-body text-mute mt-6 max-w-prose">{t('faq.lede')}</p>
+        </div>
+
+        {/* Jump links — five topics is enough to be worth skipping between. */}
+        <nav aria-label={t('faq.topics')} className="mt-8">
+          <ul className="flex flex-wrap gap-2">
+            {FAQ_TOPICS.map((topic) => (
+              <li key={topic.id}>
+                <a
+                  href={`#faq-${topic.id}`}
+                  className="rounded-pill border-edge text-mono-s text-mute duration-quick hover:border-edge-strong hover:text-bone block border px-3 py-1.5 font-mono uppercase transition-colors"
+                >
+                  {topic.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-12 max-w-3xl space-y-14">
+          {FAQ_TOPICS.map((topic) => {
+            const items = getFaqsByTopic(topic.id);
+            if (items.length === 0) return null;
+
+            return (
+              <section key={topic.id} id={`faq-${topic.id}`} aria-labelledby={`faq-${topic.id}-h`}>
+                <h2 id={`faq-${topic.id}-h`} className="text-display-m text-bone">
+                  {topic.label}
+                </h2>
+                <p className="text-body-s text-mute mt-2 mb-5">{topic.blurb}</p>
+                <Accordion
+                  headingLevel={3}
+                  items={items.map((faq) => ({
+                    id: faq.id,
+                    question: faq.question,
+                    answer: <Markdown source={faq.answer} />,
+                  }))}
+                />
+              </section>
+            );
+          })}
+        </div>
+
+        <div className="border-edge mt-16 max-w-3xl border-t pt-10 text-center">
+          <h2 className="text-display-m text-bone">{t('faq.cta.title')}</h2>
+          <p className="text-body text-mute mx-auto mt-3 max-w-md">{t('faq.cta.body')}</p>
+          <Button to={PATHS.contact} size="lg" className="mt-6">
+            {t('nav.contact')}
+          </Button>
+        </div>
+      </Container>
+    </>
   );
 }

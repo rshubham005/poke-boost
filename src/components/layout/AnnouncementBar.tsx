@@ -16,14 +16,18 @@ const STORAGE_KEY = 'pokeboost.announcement.dismissed';
  */
 export function AnnouncementBar() {
   const { t } = useTranslation();
-  const [dismissed, setDismissed] = useState(true);
-
-  // Read from storage after mount so the server-rendered markup and the first
-  // client paint agree; a flash of a bar the user already dismissed is worse
-  // than a bar that appears a frame late.
-  useEffect(() => {
-    setDismissed(window.localStorage.getItem(STORAGE_KEY) === '1');
-  }, []);
+  // Read storage in a lazy initialiser rather than an effect. This app is a
+  // pure client-side SPA with no hydration step, so there is no server markup
+  // to match — and reading during the first render avoids a frame where a bar
+  // the user already dismissed flashes back into view.
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY) === '1';
+    } catch {
+      // Private mode / storage disabled — show the bar rather than crash.
+      return false;
+    }
+  });
 
   useEffect(() => {
     document.documentElement.style.setProperty('--announcement-h', dismissed ? '0px' : '2.25rem');

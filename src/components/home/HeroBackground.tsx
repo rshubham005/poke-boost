@@ -33,10 +33,17 @@ const Aurora = lazy(() => import('@/components/reactbits/Aurora'));
 function useHardwareWebGL(): boolean | null {
   const [supported, setSupported] = useState<boolean | null>(null);
 
+  /*
+   * This deliberately sets state from an effect. Creating a canvas and asking
+   * it for a WebGL context is a side effect, so it cannot run during render,
+   * and the answer is not knowable any earlier. The result is one extra render
+   * on mount, once — the correct trade for never shipping a WebGL canvas to a
+   * machine that would rasterise it on the CPU.
+   */
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    let canvas: HTMLCanvasElement | null = null;
     try {
-      canvas = document.createElement('canvas');
+      const canvas = document.createElement('canvas');
       const gl = (canvas.getContext('webgl2') ??
         canvas.getContext('webgl')) as WebGLRenderingContext | null;
 
@@ -56,10 +63,9 @@ function useHardwareWebGL(): boolean | null {
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     } catch {
       setSupported(false);
-    } finally {
-      canvas = null;
     }
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   return supported;
 }

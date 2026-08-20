@@ -1,6 +1,17 @@
+/*
+ * Local edit: uses `m` from motion/react-m instead of `motion` from
+ * motion/react, and is rendered inside a <LazyMotion features={domAnimation}>
+ * boundary in ../index.tsx. (`m` is the tree-shakeable element proxy;
+ * `motion` is the eager one that carries every feature.)
+ *
+ * Why: importing `motion` pulls motion's full feature set eagerly (~43 KB
+ * gzipped). This site uses two motion-backed components, both of which need
+ * only DOM animations, so LazyMotion + `m` loads the `domAnimation` feature
+ * bundle instead and roughly halves that. No behavioural change.
+ */
+import { m } from 'motion/react';
 import React, { useRef, useLayoutEffect, useState } from 'react';
 import {
-  motion,
   useScroll,
   useSpring,
   useTransform,
@@ -145,12 +156,12 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
 
     return (
       <div className={`${parallaxClassName} relative overflow-hidden`} style={parallaxStyle}>
-        <motion.div
+        <m.div
           className={`${scrollerClassName} flex text-center font-sans text-4xl font-bold tracking-[-0.02em] whitespace-nowrap drop-shadow md:text-[5rem] md:leading-[5rem]`}
           style={{ x, ...scrollerStyle }}
         >
           {spans}
-        </motion.div>
+        </m.div>
       </div>
     );
   }

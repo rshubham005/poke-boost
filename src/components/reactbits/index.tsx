@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { LazyMotion, domAnimation } from 'motion/react';
 
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import BlurTextBase from './BlurText';
@@ -17,7 +18,16 @@ import ClickSparkBase from './ClickSpark';
  * Guard pattern throughout: when motion is reduced we render the *content*, not
  * a zero-duration animation. An animation that "completes instantly" can still
  * leave an element at opacity 0 if its trigger never fires.
+ *
+ * Both motion-backed components render inside a LazyMotion boundary using `m`
+ * rather than `motion`, which loads only the DOM animation features instead of
+ * motion's whole feature set — see the note at the top of each vendored file.
  */
+
+/** Shared LazyMotion boundary. Nesting these is safe and cheap. */
+function Motion({ children }: { children: ReactNode }) {
+  return <LazyMotion features={domAnimation}>{children}</LazyMotion>;
+}
 
 /* ==================================================================== *
  * BlurText — hero headline.
@@ -39,15 +49,17 @@ export function HeroText({ text, className, delay = 90, animateBy = 'words' }: H
   }
 
   return (
-    <BlurTextBase
-      text={text}
-      delay={delay}
-      animateBy={animateBy}
-      direction="bottom"
-      className={className}
-      stepDuration={0.32}
-      easing={[0.2, 0.8, 0.2, 1]}
-    />
+    <Motion>
+      <BlurTextBase
+        text={text}
+        delay={delay}
+        animateBy={animateBy}
+        direction="bottom"
+        className={className}
+        stepDuration={0.32}
+        easing={[0.2, 0.8, 0.2, 1]}
+      />
+    </Motion>
   );
 }
 
@@ -76,12 +88,14 @@ export function Marquee({ children, velocity = 22, className, numCopies = 4 }: M
 
   // ScrollVelocity takes a `texts` array of nodes, not children.
   return (
-    <ScrollVelocityBase
-      texts={[children]}
-      velocity={velocity}
-      numCopies={numCopies}
-      className={className}
-    />
+    <Motion>
+      <ScrollVelocityBase
+        texts={[children]}
+        velocity={velocity}
+        numCopies={numCopies}
+        className={className}
+      />
+    </Motion>
   );
 }
 

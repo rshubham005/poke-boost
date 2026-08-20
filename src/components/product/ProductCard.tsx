@@ -7,9 +7,10 @@ import { savingsPercent } from '@/lib/catalogue';
 import { PATHS } from '@/routes/paths';
 import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Badge } from '@/components/ui/Badge';
-import { Pill, type PillTone } from '@/components/ui/Pill';
+import { Pill } from '@/components/ui/Pill';
+import { AVAILABILITY_TONE } from '@/lib/availability';
 import { slot } from '@/data/imageManifest';
-import type { Product, Availability } from '@/data/products';
+import type { Product } from '@/data/products';
 
 /**
  * ProductCard — THE SLAB. The site's signature element.
@@ -34,14 +35,6 @@ import type { Product, Availability } from '@/data/products';
  * defined once in src/styles/utilities.css. Under prefers-reduced-motion it
  * becomes a static holo edge — the signature survives, the movement does not.
  */
-
-export const AVAILABILITY_TONE: Record<Availability, PillTone> = {
-  'in-stock': 'ok',
-  'low-stock': 'warn',
-  'pre-order': 'info',
-  restocking: 'info',
-  'sold-out': 'mute',
-};
 
 export interface ProductCardProps {
   product: Product;

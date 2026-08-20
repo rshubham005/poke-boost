@@ -37,10 +37,17 @@ export function Hero() {
               </p>
             </Reveal>
 
-            <h1 className="text-display-xl text-bone">
-              <span className="sr-only">
-                {t('home.hero.headlineA')} {t('home.hero.headlineB')}
-              </span>
+            {/*
+              BlurText splits its string into one span per word, which a screen
+              reader would announce as disconnected fragments. aria-label on the
+              h1 gives it a single clean accessible name and the split spans are
+              hidden from assistive tech — rather than duplicating the headline
+              in an sr-only span, which put the text in the DOM twice.
+            */}
+            <h1
+              className="text-display-xl text-bone"
+              aria-label={`${t('home.hero.headlineA')} ${t('home.hero.headlineB')}`}
+            >
               <span aria-hidden="true" className="block">
                 {t('home.hero.headlineA')}
               </span>

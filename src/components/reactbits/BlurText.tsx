@@ -1,4 +1,15 @@
-import { motion, type Transition, type Easing } from 'motion/react';
+/*
+ * Local edit: uses `m` from motion/react-m instead of `motion` from
+ * motion/react, and is rendered inside a <LazyMotion features={domAnimation}>
+ * boundary in ../index.tsx. (`m` is the tree-shakeable element proxy;
+ * `motion` is the eager one that carries every feature.)
+ *
+ * Why: importing `motion` pulls motion's full feature set eagerly (~43 KB
+ * gzipped). This site uses two motion-backed components, both of which need
+ * only DOM animations, so LazyMotion + `m` loads the `domAnimation` feature
+ * bundle instead and roughly halves that. No behavioural change.
+ */
+import { m, type Transition, type Easing } from 'motion/react';
 import { useEffect, useRef, useState, useMemo } from 'react';
 
 type BlurTextProps = {
@@ -104,7 +115,7 @@ const BlurText: React.FC<BlurTextProps> = ({
         };
 
         return (
-          <motion.span
+          <m.span
             key={index}
             initial={fromSnapshot}
             animate={inView ? animateKeyframes : fromSnapshot}
@@ -117,7 +128,7 @@ const BlurText: React.FC<BlurTextProps> = ({
           >
             {segment === ' ' ? '\u00A0' : segment}
             {animateBy === 'words' && index < elements.length - 1 && '\u00A0'}
-          </motion.span>
+          </m.span>
         );
       })}
     </p>

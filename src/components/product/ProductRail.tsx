@@ -93,7 +93,12 @@ export function ProductRail({ products, label, className }: ProductRailProps) {
 
       <ul
         ref={scrollerRef}
-        // A scrollable region needs a name and keyboard focus to be operable.
+        /*
+         * A scrollable region must be keyboard focusable, or a keyboard-only
+         * user cannot scroll it (WCAG 2.1.1). The lint rule flags tabIndex on
+         * non-interactive elements and has no way to know this one scrolls.
+         */
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         role="group"
         aria-label={label}

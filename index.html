@@ -4,11 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-    <title>PokéBoost — Pokémon TCG sealed product &amp; graded cards in Switzerland</title>
-    <meta
-      name="description"
-      content="Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Cardmarket and Ricardo storefronts."
-    />
+    <!--
+      Title and description are owned by react-helmet-async (src/components/seo/Seo.tsx),
+      which renders one per route. They are deliberately NOT duplicated here:
+      Helmet appends its own tags rather than replacing unmanaged ones, so a
+      static copy would leave every page with two <title> and two
+      <meta name="description"> elements.
+
+      The placeholder title below is replaced on first render; it only shows in
+      the browser tab for the few hundred milliseconds before React mounts.
+
+      Note for deployment: social scrapers (Slack, WhatsApp, LinkedIn) do not
+      run JavaScript and will therefore see this placeholder rather than the
+      per-route Open Graph tags. See DEPLOYMENT.md — prerendering is the fix.
+    -->
+    <title>PokéBoost</title>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0B0D12" />

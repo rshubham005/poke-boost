@@ -10,7 +10,7 @@ import { formatPrice } from '@/lib/format';
 import { slot } from '@/data/imageManifest';
 import { gradedSpotlight } from '@/data/products';
 import { PATHS } from '@/routes/paths';
-import { AVAILABILITY_TONE } from '@/components/product/ProductCard';
+import { AVAILABILITY_TONE } from '@/lib/availability';
 
 /**
  * GRADED SPOTLIGHT — the signature section.

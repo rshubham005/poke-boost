@@ -1,5 +1,5 @@
 {
-  "_todo": "TODO: translate — English values copied from en.json. See CLIENT-CONTENT-NEEDED.md",
+  "_todo": "TODO: translate - English values copied from en.json. See CLIENT-CONTENT-NEEDED.md",
   "meta": {
     "titleTemplate": "{{title}} — PokéBoost",
     "defaultTitle": "PokéBoost — Pokémon TCG sealed product & graded cards in Switzerland",
@@ -139,13 +139,462 @@
     "code": "404",
     "title": "This page slipped out of the binder",
     "body": "The page you were after doesn't exist, or it moved. Try a search, or start from a category.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "codeLabel": "Not found"
   },
   "legal": {
     "impressum": "Impressum",
     "privacy": "Privacy policy",
     "terms": "Terms & conditions",
     "shipping": "Shipping & returns",
-    "placeholderNotice": "This section is awaiting final copy from PokéBoost."
+    "placeholderNotice": "This section is awaiting final copy from PokéBoost.",
+    "impressumMeta": "Legal entity details for PokéBoost as required under Swiss law.",
+    "privacyMeta": "How PokéBoost handles personal data.",
+    "termsMeta": "Terms and conditions for the PokéBoost catalogue site.",
+    "shippingMeta": "Dispatch times, packing standards, shipping rates and returns.",
+    "impressumEntity": "Legal entity",
+    "impressumDisclaimer": "Trade marks and content",
+    "impressumDisclaimerBody": "All product photography and site content is © PokéBoost unless stated otherwise. Product names and set names are used descriptively to identify goods offered for sale.",
+    "impressumLiability": "Liability for links",
+    "impressumLiabilityBody": "This site links to external marketplaces (Cardmarket, Ricardo) and to grading company databases. We have no control over the content of those sites and accept no liability for them. Purchases made on those platforms are governed by their own terms.",
+    "fields": {
+      "legalName": "Legal name",
+      "legalForm": "Legal form",
+      "representative": "Represented by",
+      "address": "Address",
+      "email": "Email",
+      "phone": "Phone",
+      "uid": "UID",
+      "vat": "VAT number",
+      "register": "Commercial register"
+    },
+    "privacyDoc": {
+      "sections": [
+        {
+          "heading": "What we collect",
+          "body": "This site has no accounts, no cart and no tracking cookies. The only personal data it can receive is what you type into the contact form or the newsletter field.",
+          "placeholder": "Client to confirm the exact analytics setup, if any, and name the provider and retention period here."
+        },
+        {
+          "heading": "Contact form",
+          "body": "Your name, email address and message are sent to the form provider and forwarded to us by email. They are used to answer your enquiry and for nothing else.",
+          "placeholder": "Client to name the form provider and where the data is stored once chosen — see src/lib/contact.ts."
+        },
+        {
+          "heading": "Newsletter",
+          "body": "If you subscribe, your email address is stored by our newsletter provider until you unsubscribe. Every email includes a one-click unsubscribe link.",
+          "placeholder": "Client to name the newsletter provider and its data location — see src/lib/newsletter.ts."
+        },
+        {
+          "heading": "Purchases",
+          "body": "Orders are placed on Cardmarket or Ricardo, not here. Those platforms collect and process your payment and delivery details under their own privacy policies, and we only receive what is needed to fulfil the order."
+        },
+        {
+          "heading": "Your rights",
+          "body": "Under the Swiss Federal Act on Data Protection you may request access to the data we hold about you, ask for it to be corrected, or ask for it to be deleted. Write to the email address in the Impressum."
+        },
+        {
+          "heading": "Changes",
+          "body": "If this policy changes materially, the updated version will be posted here with a revised date.",
+          "placeholder": "Client to add a \"last updated\" date once the final copy is approved."
+        }
+      ]
+    },
+    "termsDoc": {
+      "sections": [
+        {
+          "heading": "Scope",
+          "body": "These terms cover the use of this website. They do not cover purchases — those are governed by the terms of the marketplace you buy through (Cardmarket or Ricardo).",
+          "placeholder": "Client or their lawyer to confirm this scoping is correct for the business structure."
+        },
+        {
+          "heading": "Catalogue accuracy",
+          "body": "We keep listings accurate, but availability and pricing on this site may lag behind the marketplaces. The listing on Cardmarket or Ricardo is authoritative for both price and stock at the moment of purchase."
+        },
+        {
+          "heading": "Product descriptions",
+          "body": "Condition assessments are our honest opinion, made by hand against the scale published in the FAQ. Grading opinions issued by PSA, BGS, CGC or ACE are theirs, not ours; we report the grade the card carries."
+        },
+        {
+          "heading": "Intellectual property",
+          "body": "Site design, text and photography belong to PokéBoost. Pokémon and all associated names and artwork are the property of Nintendo, Creatures Inc. and GAME FREAK inc. PokéBoost is an independent retailer with no affiliation to them."
+        },
+        {
+          "heading": "Limitation of liability",
+          "body": "This site is provided as-is. We are not liable for losses arising from decisions made on the basis of information published here.",
+          "placeholder": "Client or their lawyer to supply the operative liability wording for Swiss law."
+        },
+        {
+          "heading": "Governing law",
+          "body": "Swiss law applies.",
+          "placeholder": "Client to confirm the place of jurisdiction (usually the company seat)."
+        }
+      ]
+    },
+    "shippingDoc": {
+      "sections": [
+        {
+          "heading": "Dispatch times",
+          "body": "Orders are dispatched from Switzerland within 2–3 working days. Orders placed on a Friday afternoon usually go out on the Monday. Pre-orders ship within 48 hours of the Swiss release date."
+        },
+        {
+          "heading": "Rates",
+          "body": "Flat rate CHF 7.00 within Switzerland, free on orders over CHF 150.00. Shipping is charged and collected by Cardmarket or Ricardo at checkout, so the exact amount is shown before you confirm.",
+          "placeholder": "Client to confirm rates, and to add tracked and express options if offered."
+        },
+        {
+          "heading": "Where we ship",
+          "body": "Switzerland and Liechtenstein directly. For the rest of Europe, order through Cardmarket — they handle cross-border shipping and the customs paperwork."
+        },
+        {
+          "heading": "How orders are packed",
+          "body": "Singles ship sleeved, in a toploader, taped inside a rigid mailer. Graded slabs ship sleeved and double-boxed. Sealed displays and ETBs are wrapped with corner protection inside an oversized box, because corner damage in transit is the most common way sealed product loses value."
+        },
+        {
+          "heading": "Damage in transit",
+          "body": "Photograph the packaging before unpacking further and contact us the same day. A damaged corner on a sealed display is a real loss of value and we treat it as one."
+        },
+        {
+          "heading": "Returns",
+          "body": "Returns are handled under the policy of the marketplace you ordered through. Sealed product that has been opened cannot be returned.",
+          "placeholder": "Client to confirm the returns window and any conditions beyond the platform policies."
+        }
+      ]
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Swiss-based · Collector-run",
+      "headlineA": "Sealed product,",
+      "headlineB": "graded properly.",
+      "lede": "Displays, Elite Trainer Boxes and graded singles, sourced from official distribution and checked by hand. Every cert number published up front.",
+      "footnote": "Dispatch in 2–3 working days · Checkout on Cardmarket or Ricardo"
+    },
+    "trust": {
+      "label": "Why buy from PokéBoost",
+      "swiss-dispatch": {
+        "label": "Swiss dispatch",
+        "detail": "Packed and posted from Switzerland in 2–3 working days."
+      },
+      "authenticity": {
+        "label": "Authenticity guaranteed",
+        "detail": "Sealed product sourced from official distribution only."
+      },
+      "collector-run": {
+        "label": "Collector-run",
+        "detail": "Bought, checked and packed by one collector, not a warehouse."
+      },
+      "secure-checkout": {
+        "label": "Secure checkout",
+        "detail": "Payment and buyer protection handled by Cardmarket and Ricardo."
+      }
+    },
+    "categories": {
+      "eyebrow": "The catalogue",
+      "title": "Shop by category",
+      "lede": "Six categories, from sealed displays down to the sleeves you store them in."
+    },
+    "newArrivals": {
+      "eyebrow": "Just landed",
+      "title": "New arrivals",
+      "lede": "The most recent stock to reach the shelf. Sealed product moves fast — graded singles less so."
+    },
+    "graded": {
+      "eyebrow": "PSA · BGS · CGC · ACE",
+      "title": "Graded cards, cert published",
+      "lede": "Every slab we list carries its certification number on the listing, not on request. Look it up on the grader’s own population database before you spend anything.",
+      "cert": "Cert",
+      "footnote": "Verify at psacard.com/cert · beckett.com · cgccards.com · acegrading.com"
+    },
+    "bestSellers": {
+      "eyebrow": "Moving fastest",
+      "title": "Best sellers",
+      "lede": "What Swiss collectors actually bought this month, in order."
+    },
+    "why": {
+      "eyebrow": "How we work",
+      "title": "Why PokéBoost",
+      "lede": "Three things we do differently, all of which you can check.",
+      "sourcing": {
+        "title": "Sourced, not resold",
+        "body": "Sealed product comes from official distribution, never from the secondary market. Loose booster packs are only ever ones we opened a display for ourselves — resealed packs are a real problem and there is no way to verify a pack you did not open the box for.",
+        "stat": "100% of sealed stock from official distribution"
+      },
+      "condition": {
+        "title": "Graded against a published scale",
+        "body": "Every raw single is checked under a loupe against a condition scale we publish on the FAQ. Where a card sits between two grades we list the lower one, and any specific flaw is named in the description and photographed close up.",
+        "stat": "Borderline cards always listed at the lower grade"
+      },
+      "dispatch": {
+        "title": "Packed to survive the post",
+        "body": "Singles ship sleeved, in a toploader, taped into a rigid mailer. Slabs ship double-boxed. Sealed displays get corner protection inside a box a size up, because corner damage in transit is the fastest way sealed product loses value.",
+        "stat": "Dispatched in 2–3 working days"
+      }
+    },
+    "whereToBuy": {
+      "eyebrow": "No cart here — on purpose",
+      "title": "Where to buy",
+      "lede": "Every order goes through Cardmarket or Ricardo. Both hold your payment, run their own buyer protection and publish our full seller history. You are better protected than you would be buying direct.",
+      "compare": "Compare the two platforms in full",
+      "cardmarket": {
+        "expect": "Europe’s largest TCG marketplace. Buyer protection on every order, tracked shipping, and our full seller history in one place.",
+        "strength1": "Buyer protection on every transaction",
+        "strength2": "Full public seller rating and order history",
+        "strength3": "Best for singles and graded cards",
+        "strength4": "Ships across Europe, not just Switzerland"
+      },
+      "ricardo": {
+        "expect": "Switzerland’s own marketplace. Pay with TWINT, buy now or bid, and keep the whole transaction domestic.",
+        "strength1": "TWINT and Swiss payment methods",
+        "strength2": "Domestic shipping, no customs",
+        "strength3": "Auction and buy-now listings",
+        "strength4": "Best for sealed displays and bundles"
+      }
+    },
+    "instagram": {
+      "title": "From the bench",
+      "lede": "New stock, pack openings and orders going out the door."
+    },
+    "reviews": {
+      "eyebrow": "From buyers",
+      "title": "What collectors say",
+      "lede": "Feedback left on our Cardmarket and Ricardo storefronts, and sent to us directly.",
+      "count": "{{count}} review",
+      "count_other": "{{count}} reviews",
+      "ratedBy": "Rated {{rating}} out of 5 by"
+    }
+  },
+  "shop": {
+    "meta": {
+      "title": "Shop all",
+      "description": "Browse every sealed display, Elite Trainer Box, booster, single and graded card we currently hold. Filter by card language, availability and price."
+    },
+    "eyebrow": "Everything in stock",
+    "title": "The catalogue",
+    "lede": "Filter by card language, availability and price. Every listing links straight through to Cardmarket or Ricardo.",
+    "showResults": "Show {{count}} result",
+    "showResults_other": "Show {{count}} results",
+    "filters": {
+      "title": "Filters",
+      "category": "Category",
+      "language": "Card language",
+      "availability": "Availability",
+      "price": "Price",
+      "maxPrice": "Maximum price",
+      "anyPrice": "Any price",
+      "upTo": "Up to CHF {{price}}",
+      "grading": "Grading",
+      "gradedOnly": "Graded cards only"
+    },
+    "sort": {
+      "label": "Sort",
+      "newest": "Newest",
+      "price-asc": "Price, low to high",
+      "price-desc": "Price, high to low",
+      "name": "Name, A–Z"
+    },
+    "empty": {
+      "title": "Nothing matches those filters",
+      "body": "Try widening the price range or clearing a card language. If you are after something specific we do not list, ask — we can usually source singles within two to three weeks.",
+      "browseAll": "Browse everything"
+    }
+  },
+  "product": {
+    "setCode": "Set",
+    "language": "Language",
+    "grade": "Grade",
+    "cert": "Cert",
+    "checkoutNote": "Payment and buyer protection handled by the marketplace",
+    "related": "You might also like",
+    "relatedLede": "More from {{category}}.",
+    "noSpecs": "No specifications listed for this item.",
+    "tabs": {
+      "description": "Description",
+      "specs": "Specifications",
+      "shipping": "Shipping"
+    },
+    "trust": {
+      "authenticity": "Sourced from official distribution",
+      "dispatch": "Dispatched from Switzerland in 2–3 working days",
+      "packing": "Sleeved, protected and double-boxed"
+    },
+    "shippingBody": "Dispatched from Switzerland within 2–3 working days. Flat rate CHF 7, free over CHF 150.\n\nShipping is charged by Cardmarket or Ricardo at checkout, so the exact figure is shown before you confirm.\n\n- Singles ship sleeved, in a toploader, inside a rigid mailer\n- Graded slabs ship sleeved and double-boxed\n- Sealed displays get corner protection inside an oversized box"
+  },
+  "about": {
+    "meta": {
+      "title": "About",
+      "description": "PokéBoost is a Swiss collector-run source for sealed Pokémon TCG product and graded singles. How we source, how we grade, and who is behind it."
+    },
+    "eyebrow": "For collectors, by a collector",
+    "title": "One person, a lot of cardboard",
+    "lede": "PokéBoost is not a warehouse. It is one collector in Switzerland who buys sealed product from official distribution, checks every card by hand, and packs every order personally. That has limits, and it has advantages — this page is honest about both.",
+    "origin": {
+      "title": "It started with a binder",
+      "body1": "Like most people in this hobby, the collection came before the business. A binder in the late nineties, a long gap, and then the realisation in 2020 that the cards in the loft were worth more than the loft.",
+      "body2": "What followed was two years of buying badly — overpaying at the top of a bubble, getting a resealed pack, learning what a print line does to a grade. Most of what PokéBoost does differently comes directly from those mistakes."
+    },
+    "sourcing": {
+      "title": "Where the stock comes from",
+      "body1": "Sealed product comes from official distribution, not the secondary market. That is a harder way to buy — allocations are limited, and popular sets sell out before they are announced — but it is the only way to stand behind a seal.",
+      "body2": "Singles come from displays opened in-house, from collections bought directly, and occasionally from other collectors we know. Every one is checked before it is listed, and if provenance is unclear it does not get listed at all."
+    },
+    "founder": {
+      "eyebrow": "Who you are buying from",
+      "title": "The person packing your order",
+      "body1": "Every message to this site is answered by the same person who bought the stock, graded it, listed it and will put it in the post. There is no support team and no queue.",
+      "body2": "The practical upside is that you can ask a real question and get a real answer — whether a card is likely to grade, whether a sealed box is worth holding, whether you should buy it at all. We have talked people out of purchases more than once.",
+      "body3": "The practical downside is capacity. Replies come within a day on working days, not within minutes, and during a big release they can take longer.",
+      "signature": "[PLACEHOLDER — owner name and a line about them]"
+    },
+    "values": {
+      "eyebrow": "What we stand for",
+      "title": "Four commitments",
+      "lede": "These are checkable claims, not slogans. If we break one, tell us.",
+      "honest": {
+        "title": "We will talk you out of a purchase",
+        "body": "If a sealed box is overpriced this month, or a raw single will not grade the way you are hoping, we say so before you buy rather than after."
+      },
+      "condition": {
+        "title": "Condition is described, not implied",
+        "body": "Every flaw is named in the listing and photographed close up. Borderline cards are always listed at the lower of the two grades."
+      },
+      "provenance": {
+        "title": "Cert numbers up front",
+        "body": "Every graded card carries its certification number in the listing so you can verify it on the grader own database before spending anything."
+      },
+      "pricing": {
+        "title": "One price, both platforms",
+        "body": "Where an item is listed on Cardmarket and Ricardo, the price is the same. Pick whichever you already have an account with."
+      }
+    },
+    "cta": {
+      "title": "Have a look at what is in stock",
+      "body": "Or get in touch if you are after something specific — sourcing a particular single usually takes two to three weeks."
+    }
+  },
+  "whereToBuy": {
+    "meta": {
+      "title": "Where to buy",
+      "description": "PokéBoost sells through Cardmarket and Ricardo. What each platform is, how buyer protection works on both, and which one to choose."
+    },
+    "eyebrow": "No cart here — on purpose",
+    "title": "Where to buy",
+    "lede": "This site is the catalogue. Every purchase happens on our Cardmarket or Ricardo storefront, where the payment is held by the platform and buyer protection applies.",
+    "why": "That is a deliberate choice rather than a limitation. A small independent seller asking for your card details directly is a worse deal for you than the same seller operating under a marketplace that holds the money, publishes their full rating history, and will refund you if something goes wrong.",
+    "cardmarket": {
+      "what": "Cardmarket is the largest trading card marketplace in Europe, with several million listings across TCGs. Sellers are rated publicly on every completed order, and that history cannot be reset or hidden.",
+      "protection": "If an item does not arrive, or arrives in a condition other than described, you open a case through Cardmarket. They hold the funds during the dispute and refund you if it is not resolved. Their condition scale is standardised across all sellers, so \"Near Mint\" means the same thing everywhere."
+    },
+    "ricardo": {
+      "what": "Ricardo is Switzerland own marketplace — the domestic equivalent of eBay, with both auction and buy-now listings. Everything stays inside Switzerland, which means no customs, no import VAT and no three-week waits.",
+      "protection": "Ricardo holds payment until delivery is confirmed and runs its own dispute process. You can pay with TWINT, which most Swiss buyers prefer to entering card details anywhere."
+    },
+    "compare": {
+      "eyebrow": "Side by side",
+      "title": "Which one should you use?",
+      "lede": "Both are fine. The differences that actually matter:",
+      "aspect": "Aspect",
+      "rows": {
+        "payment": {
+          "label": "Payment methods",
+          "cardmarket": "Card, PayPal, bank transfer",
+          "ricardo": "TWINT, card, invoice"
+        },
+        "protection": {
+          "label": "Buyer protection",
+          "cardmarket": "Funds held, formal dispute process, standardised condition scale",
+          "ricardo": "Funds held until delivery confirmed, Swiss dispute process"
+        },
+        "shipping": {
+          "label": "Shipping",
+          "cardmarket": "Across Europe; customs may apply outside Switzerland",
+          "ricardo": "Domestic only — no customs, no import VAT"
+        },
+        "bestFor": {
+          "label": "Best for",
+          "cardmarket": "Singles and graded cards; widest selection",
+          "ricardo": "Sealed displays and bundles; Swiss buyers"
+        },
+        "account": {
+          "label": "Account needed",
+          "cardmarket": "Yes, free",
+          "ricardo": "Yes, free"
+        }
+      }
+    },
+    "dispatch": {
+      "title": "What happens after you order",
+      "body": "Orders are picked, checked against the listing photographs one more time, and packed the same way regardless of which platform they came through. Singles go sleeved into a toploader and taped inside a rigid mailer. Graded slabs are sleeved and double-boxed. Sealed displays get corner protection inside a box a size up, because a knocked corner is the fastest way sealed product loses value.",
+      "timeLabel": "Dispatch",
+      "rateLabel": "Flat rate",
+      "freeLabel": "Free over"
+    },
+    "cta": {
+      "title": "Both storefronts, same stock",
+      "body": "Pick whichever you already have an account with — the price is the same on both.",
+      "contact": "Or ask us a question first"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Ask about a product, a bulk order, grading, or selling a collection. Replies within 24 hours on working days."
+    },
+    "eyebrow": "Ask a real question",
+    "title": "Get in touch",
+    "lede": "Product questions, bulk orders, grading advice, or selling a collection — it all comes to the same person. Ask whatever you actually want to know.",
+    "about": "Enquiry about",
+    "prefill": "I have a question about {{product}}:\n\n",
+    "responseTime": "Usually {{time}}",
+    "fields": {
+      "name": "Your name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message"
+    },
+    "subjects": {
+      "general": "General enquiry",
+      "product": "Product enquiry",
+      "bulk": "Bulk order",
+      "grading": "Grading question"
+    },
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "subject": "Please choose a subject.",
+      "message": "Please write at least a sentence so we can help.",
+      "messageLong": "That message is too long — please keep it under 5000 characters.",
+      "send": "Could not send that. Please try again, or email us directly."
+    },
+    "success": {
+      "title": "Message sent",
+      "body": "Thanks — we will reply {{time}}.",
+      "again": "Send another message"
+    },
+    "details": {
+      "title": "Direct details",
+      "email": "Email",
+      "instagram": "Instagram",
+      "response": "Response time"
+    },
+    "faq": {
+      "title": "Common questions",
+      "lede": "Worth a look before you write — these come up most often.",
+      "all": "Read all FAQs"
+    }
+  },
+  "faq": {
+    "meta": {
+      "title": "FAQ",
+      "description": "How ordering works without a checkout, shipping and packing, our condition scale, what PSA/BGS/CGC/ACE grades mean, and how to verify a cert number."
+    },
+    "eyebrow": "Before you ask",
+    "title": "Frequently asked questions",
+    "lede": "Ordering, shipping, condition and grading, authenticity and returns. If the answer is not here, ask.",
+    "topics": "FAQ topics",
+    "cta": {
+      "title": "Still not answered?",
+      "body": "Ask directly — questions from buyers are how this page gets written."
+    }
   }
 }

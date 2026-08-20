@@ -49,12 +49,17 @@ export function SiteHeader() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close every overlay on navigation.
-  useEffect(() => {
+  // Close every overlay on navigation, adjusted during render rather than in
+  // an effect: an effect would paint one frame of the new route with the old
+  // drawer still open over it.
+  const routeKey = `${location.pathname}${location.search}`;
+  const [lastRoute, setLastRoute] = useState(routeKey);
+  if (lastRoute !== routeKey) {
+    setLastRoute(routeKey);
     setOpenCategory(null);
     setDrawerOpen(false);
     setSearchOpen(false);
-  }, [location.pathname, location.search]);
+  }
 
   // Cmd/Ctrl+K opens search from anywhere.
   useEffect(() => {
@@ -82,6 +87,14 @@ export function SiteHeader() {
 
   return (
     <>
+      {/*
+        onMouseLeave below is a pointer convenience for closing the mega menu,
+        not the only way to operate it: each trigger is a real link that opens
+        the panel on focus, and Escape closes it from anywhere inside the
+        header. There is no keyboard equivalent of "the pointer left the area",
+        and giving a banner an interactive role would misdescribe it.
+      */}
+      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
       <header
         className={cn(
           'duration-base ease-out-soft sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter]',
@@ -90,7 +103,6 @@ export function SiteHeader() {
             : 'border-b border-transparent bg-transparent',
         )}
         onMouseLeave={scheduleClose}
-        // Closing on Escape works wherever focus is inside the header.
         onKeyDown={(event) => {
           if (event.key === 'Escape' && openCategory) setOpenCategory(null);
         }}
