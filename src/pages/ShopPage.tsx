@@ -1,0 +1,16 @@
+import { Container } from '@/components/ui/Container';
+
+/**
+ * PLACEHOLDER — replaced in phase 6.
+ * Exists now so the route table resolves and code splitting is wired up.
+ */
+export default function ShopPage() {
+  return (
+    <Container className="py-section">
+      <h1 className="text-display-l text-bone">Shop</h1>
+      <p className="text-mono-m text-mute mt-4 font-mono uppercase">
+        Scaffolded — phase 6 content pending
+      </p>
+    </Container>
+  );
+}

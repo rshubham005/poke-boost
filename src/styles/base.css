@@ -1,0 +1,209 @@
+/*
+ * Base layer: element defaults, focus policy, and the global motion kill
+ * switch. Component-level styles do NOT re-implement any of this.
+ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    min-width: 0; /* stops flex/grid children forcing horizontal scroll */
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Anchor targets clear the sticky header instead of hiding under it. */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Belt and braces against the "no horizontal scroll at any width" rule. */
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+    margin: 0;
+  }
+
+  /* Mono is functional: it carries identifiers, so digits must align. */
+  code,
+  kbd,
+  samp,
+  pre,
+  .font-mono,
+  [class*='text-mono-'],
+  [class*='text-price'] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings:
+      'tnum' 1,
+      'zero' 1;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* ---- Focus policy -------------------------------------------------
+   * Visible on every interactive element, keyboard-only. The double ring
+   * (ink then accent) keeps the indicator readable on both --color-ink and
+   * --color-slab without needing per-surface overrides.
+   * ------------------------------------------------------------------ */
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Elements that manage their own radius keep it under the ring. */
+  .focus-ring-slab:focus-visible {
+    border-radius: var(--radius-slab);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  /* Scrollbars, dark-side. */
+  * {
+    scrollbar-color: var(--color-edge-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer utilities {
+  /* Screen-reader-only text for icon-only buttons and section landmarks. */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Skip link: off-screen until focused. */
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    transition: transform var(--duration-quick) var(--ease-out-soft);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  /* Horizontal rails: fade the overflow edge instead of hard-cutting it. */
+  .rail-mask {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 1.5rem,
+      #000 calc(100% - 3rem),
+      transparent 100%
+    );
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * REDUCED MOTION — the single global switch.
+ *
+ * Zeroing the duration tokens disables every token-driven transition and
+ * keyframe at once, so components never need their own media query. The
+ * JS-driven pieces (motion / React Bits) read the same preference through
+ * the useReducedMotion hook.
+ * ------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms;
+    --duration-quick: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-sheen: 0.01ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Responsive gutters. */
+@media (min-width: 48rem) {
+  :root {
+    --spacing-gutter: 1.5rem;
+    --header-h: 4.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --spacing-gutter: 2rem;
+  }
+}
+@media (min-width: 90rem) {
+  :root {
+    --spacing-gutter: 2.5rem;
+  }
+}

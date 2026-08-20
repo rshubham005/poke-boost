@@ -1,0 +1,8 @@
+/* Entry stylesheet. Order matters: Tailwind first, then tokens (which feed
+   its @theme), then fonts, then the base layer that consumes both. */
+@import 'tailwindcss';
+
+@import './tokens.css';
+@import './fonts.css';
+@import './base.css';
+@import './utilities.css';

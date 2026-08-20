@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>PokéBoost — Pokémon TCG sealed product &amp; graded cards in Switzerland</title>
+    <meta
+      name="description"
+      content="Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Cardmarket and Ricardo storefronts."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0B0D12" />
+    <meta name="color-scheme" content="dark" />
+
+    <!--
+      Font preloads. Only the two families needed for first paint: display for
+      the hero headline, body for everything else. JetBrains Mono carries card
+      metadata that is not part of the LCP element, so it loads normally rather
+      than competing for bandwidth. All three are self-hosted from /fonts —
+      there is no Google Fonts request anywhere on this site.
+    -->
+    <link
+      rel="preload"
+      href="/fonts/bricolage-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/geist-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!--
+      Paint the page background before the CSS bundle lands so there is no
+      white flash on a dark site.
+    -->
+    <style>
+      html {
+        background-color: #0b0d12;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; color: #f2efe9; font-family: system-ui, sans-serif">
+        <h1>PokéBoost</h1>
+        <p>
+          This site needs JavaScript enabled. You can also find our stock on Cardmarket and Ricardo.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

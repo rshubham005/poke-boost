@@ -1,0 +1,106 @@
+/*
+ * Custom utilities.
+ *
+ * Tailwind v4 has no `--duration-*` theme namespace, so the motion durations
+ * declared in tokens.css need explicit utilities. Defining them here (rather
+ * than writing duration-[var(--duration-quick)] at every call site) keeps the
+ * token names visible in the markup and keeps the reduced-motion override in
+ * one place — zeroing the token zeroes every utility below.
+ */
+
+@utility duration-instant {
+  transition-duration: var(--duration-instant);
+}
+@utility duration-quick {
+  transition-duration: var(--duration-quick);
+}
+@utility duration-base {
+  transition-duration: var(--duration-base);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+@utility duration-sheen {
+  transition-duration: var(--duration-sheen);
+}
+
+/* Section rhythm. */
+@utility py-section {
+  padding-block: var(--spacing-section);
+}
+
+/* ------------------------------------------------------------------ *
+ * THE SIGNATURE: holo sheen.
+ *
+ * A masked band of the holo gradient swept diagonally across a card's image
+ * as if the slab were tilted under a light source. Transform + opacity only,
+ * so it stays on the compositor — no layout, no paint, no JS, no video.
+ *
+ * Applied to a wrapper; the sweep is its ::after. Two modes:
+ *   .holo-sheen        — sweeps on group hover/focus (product cards)
+ *   .holo-sheen-idle   — sweeps continuously (graded spotlight only)
+ *
+ * Under prefers-reduced-motion both fall back to a static holo edge on the
+ * label bar; the signature survives, the movement does not.
+ * ------------------------------------------------------------------ */
+@layer components {
+  .holo-sheen,
+  .holo-sheen-idle {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .holo-sheen::after,
+  .holo-sheen-idle::after {
+    content: '';
+    position: absolute;
+    inset: -30% -60%;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--holo);
+    opacity: 0;
+    mix-blend-mode: overlay;
+    transform: translateX(-120%) skewX(-18deg);
+    /* Narrow band rather than a full wash — this reads as a light source. */
+    mask-image: linear-gradient(90deg, transparent 38%, #000 46%, #000 54%, transparent 62%);
+    transition:
+      transform var(--duration-sheen) var(--ease-sheen),
+      opacity var(--duration-quick) linear;
+  }
+
+  .group:hover .holo-sheen::after,
+  .group:focus-within .holo-sheen::after {
+    opacity: 0.35;
+    transform: translateX(120%) skewX(-18deg);
+  }
+
+  .holo-sheen-idle::after {
+    opacity: 0.22;
+    animation: holo-drift 6s var(--ease-sheen) infinite;
+  }
+
+  @keyframes holo-drift {
+    0%,
+    12% {
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    58%,
+    100% {
+      transform: translateX(120%) skewX(-18deg);
+    }
+  }
+
+  /* Static fallback: a 1px holo rule instead of a moving sweep. */
+  @media (prefers-reduced-motion: reduce) {
+    .holo-sheen::after,
+    .holo-sheen-idle::after {
+      animation: none;
+      opacity: 0;
+    }
+    .holo-static-edge {
+      border-top: 1px solid transparent;
+      border-image: var(--holo) 1;
+    }
+  }
+}

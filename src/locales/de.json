@@ -1,0 +1,151 @@
+{
+  "_todo": "TODO: translate — English values copied from en.json. See CLIENT-CONTENT-NEEDED.md",
+  "meta": {
+    "titleTemplate": "{{title}} — PokéBoost",
+    "defaultTitle": "PokéBoost — Pokémon TCG sealed product & graded cards in Switzerland",
+    "defaultDescription": "Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Cardmarket and Ricardo storefronts."
+  },
+  "brand": {
+    "name": "PokéBoost",
+    "tagline": "Sealed product and graded singles, shipped from Switzerland."
+  },
+  "common": {
+    "loading": "Loading",
+    "of": "of",
+    "and": "and",
+    "close": "Close",
+    "open": "Open",
+    "back": "Back",
+    "more": "More",
+    "menu": "Menu",
+    "search": "Search",
+    "currency": "CHF",
+    "new": "New",
+    "sale": "Sale",
+    "save": "Save {{percent}}%",
+    "from": "From",
+    "results": "{{count}} result",
+    "results_other": "{{count}} results",
+    "viewAll": "View all",
+    "learnMore": "Learn more",
+    "readMore": "Read more",
+    "required": "required",
+    "optional": "optional",
+    "opensInNewTab": "opens in a new tab"
+  },
+  "actions": {
+    "browseCollection": "Browse the collection",
+    "buyOnCardmarket": "Buy on Cardmarket",
+    "buyOnRicardo": "Buy on Ricardo",
+    "openCardmarket": "Open our Cardmarket storefront",
+    "openRicardo": "Open our Ricardo storefront",
+    "askAboutItem": "Ask about this item",
+    "seeAllGraded": "See all graded cards",
+    "followInstagram": "Follow on Instagram",
+    "subscribe": "Subscribe",
+    "sendMessage": "Send message",
+    "clearAll": "Clear all",
+    "clearFilter": "Clear {{filter}} filter",
+    "applyFilters": "Apply filters",
+    "previous": "Previous",
+    "next": "Next",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNavigation": "Main navigation",
+    "footerNavigation": "Footer navigation",
+    "breadcrumb": "Breadcrumb",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "openSearch": "Open search",
+    "closeSearch": "Close search",
+    "changeLanguage": "Change language",
+    "dismissAnnouncement": "Dismiss announcement",
+    "productGallery": "Product image gallery",
+    "openLightbox": "View larger image",
+    "closeLightbox": "Close image viewer"
+  },
+  "announcement": {
+    "shipping": "Dispatched from Switzerland · 2–3 working days · free over CHF {{threshold}}"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "whereToBuy": "Where to buy",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "allCategories": "All categories",
+    "shopByLanguage": "Shop by language",
+    "featured": "Featured"
+  },
+  "categories": {
+    "displays": "Displays",
+    "etbs": "Elite Trainer Boxes",
+    "boosters": "Booster Packs",
+    "accessories": "Accessories",
+    "singles": "Single Cards",
+    "graded": "Graded Cards"
+  },
+  "languages": {
+    "EN": "English",
+    "DE": "German",
+    "FR": "French",
+    "JP": "Japanese",
+    "IT": "Italian",
+    "ES": "Spanish"
+  },
+  "locale": {
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français"
+  },
+  "availability": {
+    "in-stock": "In stock",
+    "low-stock": "Low stock",
+    "sold-out": "Sold out",
+    "pre-order": "Pre-order",
+    "restocking": "Restocking"
+  },
+  "search": {
+    "placeholder": "Search products, sets or set codes",
+    "hint": "Press {{key}} to search",
+    "emptyTitle": "Nothing matched that",
+    "emptyBody": "Try a set code like SV10, or browse a category.",
+    "startTitle": "Search the catalogue",
+    "startBody": "Product names, set names and set codes.",
+    "resultsFor": "Results for “{{query}}”",
+    "navigateHint": "↑↓ to navigate · ↵ to open · esc to close"
+  },
+  "footer": {
+    "blurb": "A Swiss collector-run source for sealed Pokémon TCG product and graded singles. Every order is checked, packed and dispatched by hand.",
+    "shopHeading": "Shop",
+    "companyHeading": "Company",
+    "legalHeading": "Legal",
+    "newsletterHeading": "New stock, first",
+    "newsletterBody": "Occasional emails when displays land or graded cards are listed. No spam.",
+    "emailPlaceholder": "you@example.com",
+    "rights": "All rights reserved.",
+    "disclaimer": "PokéBoost is an independent retailer and is not affiliated with, endorsed by, or sponsored by Nintendo, Creatures Inc. or GAME FREAK inc."
+  },
+  "newsletter": {
+    "success": "You're on the list. Watch your inbox.",
+    "error": "Something went wrong. Please try again.",
+    "invalidEmail": "Enter a valid email address."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "This page slipped out of the binder",
+    "body": "The page you were after doesn't exist, or it moved. Try a search, or start from a category.",
+    "backHome": "Back to home"
+  },
+  "legal": {
+    "impressum": "Impressum",
+    "privacy": "Privacy policy",
+    "terms": "Terms & conditions",
+    "shipping": "Shipping & returns",
+    "placeholderNotice": "This section is awaiting final copy from PokéBoost."
+  }
+}

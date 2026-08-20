@@ -1,0 +1,133 @@
+import { cn } from '@/lib/cn';
+import type { ImageRatio } from '@/data/imageManifest';
+
+/**
+ * ImageSlot — every image position on the site renders through this.
+ *
+ * Without `src` it draws a labelled placeholder box carrying the slot id, the
+ * human label, the target pixel dimensions and the aspect ratio. With `src` it
+ * renders a real <img> with explicit width/height (no CLS), lazy loading below
+ * the fold, and a 1x/2x srcSet.
+ *
+ * Swapping a placeholder for a real asset is a one-line change in
+ * src/data/imageManifest.ts — no component edits.
+ *
+ * Prefer the manifest spread over hand-written props:
+ *   <ImageSlot {...slot('home-hero-primary')} />
+ */
+export interface ImageSlotProps {
+  /** Unique kebab-case id; emitted as data-image-slot. */
+  id: string;
+  /** Aspect ratio, e.g. "16/9" | "4/5" | "1/1" | "3/4". */
+  ratio: ImageRatio | string;
+  /** Human label shown inside the placeholder box. */
+  label: string;
+  /** What the photo should show. Used as alt text when `alt` is absent. */
+  intent?: string;
+  /** Real asset path. When present, renders an <img> instead of the box. */
+  src?: string;
+  /** Optional 2x asset for the srcSet. Falls back to `src`. */
+  src2x?: string;
+  /** Explicit alt text. Falls back to `intent`, then `label`. */
+  alt?: string;
+  /** Target intrinsic width in px — set on the <img> to reserve layout space. */
+  width?: number;
+  /** Target intrinsic height in px. */
+  height?: number;
+  /** Eager-load with high fetch priority. Above-the-fold only. */
+  priority?: boolean;
+  /** `sizes` attribute for responsive selection. */
+  sizes?: string;
+  /** Extra classes on the wrapper. Use for rounding, borders, spans. */
+  className?: string;
+  /** Extra classes on the <img> / placeholder inner surface. */
+  imageClassName?: string;
+  /** Decorative images are hidden from assistive tech. */
+  decorative?: boolean;
+}
+
+export function ImageSlot({
+  id,
+  ratio,
+  label,
+  intent,
+  src,
+  src2x,
+  alt,
+  width,
+  height,
+  priority = false,
+  sizes,
+  className,
+  imageClassName,
+  decorative = false,
+}: ImageSlotProps) {
+  // Alt text falls back through the manifest so placeholders are never unlabelled.
+  const altText = decorative ? '' : (alt ?? intent ?? label);
+
+  if (src) {
+    return (
+      <div
+        data-image-slot={id}
+        className={cn('bg-slab relative overflow-hidden', className)}
+        style={{ aspectRatio: ratio }}
+      >
+        <img
+          src={src}
+          srcSet={src2x ? `${src} 1x, ${src2x} 2x` : undefined}
+          sizes={sizes}
+          alt={altText}
+          width={width}
+          height={height}
+          loading={priority ? 'eager' : 'lazy'}
+          // fetchPriority is React 19 camelCase; React 18 needs fetchpriority.
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
+          aria-hidden={decorative || undefined}
+          className={cn('h-full w-full object-cover', imageClassName)}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      data-image-slot={id}
+      role={decorative ? 'presentation' : 'img'}
+      aria-label={decorative ? undefined : altText}
+      aria-hidden={decorative || undefined}
+      className={cn(
+        'relative isolate overflow-hidden',
+        'border-edge bg-slab border border-dashed',
+        className,
+      )}
+      style={{ aspectRatio: ratio }}
+    >
+      {/* Faint crosshair so empty boxes read as deliberate scaffolding,
+          not as a broken image. Purely decorative. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, var(--color-edge) 1px, transparent 1px), linear-gradient(to bottom, var(--color-edge) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+          maskImage: 'radial-gradient(ellipse at center, #000 0%, transparent 75%)',
+        }}
+      />
+
+      <div
+        className={cn(
+          'absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-3 text-center',
+          imageClassName,
+        )}
+      >
+        <span className="text-mono-s text-mute font-mono uppercase">{label}</span>
+        <span className="text-mono-s text-faint font-mono">
+          {width && height ? `${width}×${height}` : 'size TBC'} · {ratio}
+        </span>
+        <span className="text-mono-s text-faint/80 font-mono break-all">{id}</span>
+      </div>
+    </div>
+  );
+}
