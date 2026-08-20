@@ -3,7 +3,7 @@
 > Generated from `src/data/imageManifest.ts`. Do not edit by hand —
 > run `pnpm assets:manifest` (or `pnpm build`) to regenerate.
 
-**33 of 33 images still needed.**
+**89 of 89 images still needed.**
 
 ## How to supply an image
 
@@ -284,6 +284,516 @@ Creatures and GAME FREAK and cannot be used in the site design.
 
 ---
 
+## Product photography
+
+56 images.
+
+### Pokémon Destined Rivals Display Box (SV10) — German — main
+
+- **Slot id:** `product-p-001-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Destined Rivals Display Box (SV10) — German.
+
+### Pokémon Destined Rivals Display Box (SV10) — German — alt
+
+- **Slot id:** `product-p-001-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Destined Rivals Display Box (SV10) — German.
+
+### Pokémon Destined Rivals Display Box (SV10) — German — detail
+
+- **Slot id:** `product-p-001-detail`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Close macro of the specific flaw or feature named in the product description (edge whitening, print line, centring). Buyers should be able to judge the condition claim for themselves. Product: Pokémon Destined Rivals Display Box (SV10) — German.
+
+### Pokémon Journey Together Display Box (SV09) — English — main
+
+- **Slot id:** `product-p-002-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Journey Together Display Box (SV09) — English.
+
+### Pokémon Journey Together Display Box (SV09) — English — alt
+
+- **Slot id:** `product-p-002-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Journey Together Display Box (SV09) — English.
+
+### Pokémon Surging Sparks Display Box (SV08) — French — main
+
+- **Slot id:** `product-p-003-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Surging Sparks Display Box (SV08) — French.
+
+### Pokémon Surging Sparks Display Box (SV08) — French — alt
+
+- **Slot id:** `product-p-003-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Surging Sparks Display Box (SV08) — French.
+
+### Pokémon Mega Brave Display Box (M02) — Japanese — main
+
+- **Slot id:** `product-p-004-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Mega Brave Display Box (M02) — Japanese.
+
+### Pokémon Mega Brave Display Box (M02) — Japanese — alt
+
+- **Slot id:** `product-p-004-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Mega Brave Display Box (M02) — Japanese.
+
+### Pokémon Mega Brave Display Box (M02) — Japanese — detail
+
+- **Slot id:** `product-p-004-detail`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Close macro of the specific flaw or feature named in the product description (edge whitening, print line, centring). Buyers should be able to judge the condition claim for themselves. Product: Pokémon Mega Brave Display Box (M02) — Japanese.
+
+### Pokémon Stellar Crown Display Box (SV07) — English — main
+
+- **Slot id:** `product-p-005-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Stellar Crown Display Box (SV07) — English.
+
+### Pokémon Crown Zenith Display Box (SWSH12.5) — German — main
+
+- **Slot id:** `product-p-006-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Crown Zenith Display Box (SWSH12.5) — German.
+
+### Pokémon Crown Zenith Display Box (SWSH12.5) — German — alt
+
+- **Slot id:** `product-p-006-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Crown Zenith Display Box (SWSH12.5) — German.
+
+### Pokémon Destined Rivals Elite Trainer Box (SV10) — English — main
+
+- **Slot id:** `product-p-007-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Destined Rivals Elite Trainer Box (SV10) — English.
+
+### Pokémon Destined Rivals Elite Trainer Box (SV10) — English — alt
+
+- **Slot id:** `product-p-007-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Destined Rivals Elite Trainer Box (SV10) — English.
+
+### Pokémon Journey Together Elite Trainer Box (SV09) — German — main
+
+- **Slot id:** `product-p-008-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Journey Together Elite Trainer Box (SV09) — German.
+
+### Pokémon Journey Together Elite Trainer Box (SV09) — German — alt
+
+- **Slot id:** `product-p-008-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Journey Together Elite Trainer Box (SV09) — German.
+
+### Pokémon Surging Sparks Elite Trainer Box (SV08) — English — main
+
+- **Slot id:** `product-p-009-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Surging Sparks Elite Trainer Box (SV08) — English.
+
+### Pokémon Terastal Festival Gift Box (SV8a) — Japanese — main
+
+- **Slot id:** `product-p-010-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Terastal Festival Gift Box (SV8a) — Japanese.
+
+### Pokémon Terastal Festival Gift Box (SV8a) — Japanese — alt
+
+- **Slot id:** `product-p-010-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Terastal Festival Gift Box (SV8a) — Japanese.
+
+### Pokémon Destined Rivals Booster Pack (SV10) — English — main
+
+- **Slot id:** `product-p-011-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Destined Rivals Booster Pack (SV10) — English.
+
+### Pokémon Destined Rivals Booster Bundle, 6 packs (SV10) — German — main
+
+- **Slot id:** `product-p-012-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Destined Rivals Booster Bundle, 6 packs (SV10) — German.
+
+### Pokémon Destined Rivals Booster Bundle, 6 packs (SV10) — German — alt
+
+- **Slot id:** `product-p-012-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Pokémon Destined Rivals Booster Bundle, 6 packs (SV10) — German.
+
+### Pokémon Mega Brave Booster Pack (M02) — Japanese — main
+
+- **Slot id:** `product-p-013-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Mega Brave Booster Pack (M02) — Japanese.
+
+### Pokémon Journey Together Booster Bundle, 12 packs (SV09) — English — main
+
+- **Slot id:** `product-p-014-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pokémon Journey Together Booster Bundle, 12 packs (SV09) — English.
+
+### Charizard ex Special Illustration Rare (SV03) — English — main
+
+- **Slot id:** `product-p-015-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Charizard ex Special Illustration Rare (SV03) — English.
+
+### Charizard ex Special Illustration Rare (SV03) — English — back
+
+- **Slot id:** `product-p-015-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Charizard ex Special Illustration Rare (SV03) — English.
+
+### Charizard ex Special Illustration Rare (SV03) — English — detail
+
+- **Slot id:** `product-p-015-detail`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Close macro of the specific flaw or feature named in the product description (edge whitening, print line, centring). Buyers should be able to judge the condition claim for themselves. Product: Charizard ex Special Illustration Rare (SV03) — English.
+
+### Pikachu ex Alternate Art (SV08) — Japanese — main
+
+- **Slot id:** `product-p-016-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pikachu ex Alternate Art (SV08) — Japanese.
+
+### Pikachu ex Alternate Art (SV08) — Japanese — back
+
+- **Slot id:** `product-p-016-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Pikachu ex Alternate Art (SV08) — Japanese.
+
+### Umbreon VMAX Alternate Art (SWSH07) — German — main
+
+- **Slot id:** `product-p-017-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Umbreon VMAX Alternate Art (SWSH07) — German.
+
+### Umbreon VMAX Alternate Art (SWSH07) — German — back
+
+- **Slot id:** `product-p-017-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Umbreon VMAX Alternate Art (SWSH07) — German.
+
+### Umbreon VMAX Alternate Art (SWSH07) — German — detail
+
+- **Slot id:** `product-p-017-detail`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Close macro of the specific flaw or feature named in the product description (edge whitening, print line, centring). Buyers should be able to judge the condition claim for themselves. Product: Umbreon VMAX Alternate Art (SWSH07) — German.
+
+### Gardevoir ex Special Illustration Rare (SV04) — French — main
+
+- **Slot id:** `product-p-018-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Gardevoir ex Special Illustration Rare (SV04) — French.
+
+### Gardevoir ex Special Illustration Rare (SV04) — French — back
+
+- **Slot id:** `product-p-018-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Gardevoir ex Special Illustration Rare (SV04) — French.
+
+### Mew ex Full Art (SV03.5) — Italian — main
+
+- **Slot id:** `product-p-019-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Mew ex Full Art (SV03.5) — Italian.
+
+### Iron Valiant ex Full Art (SV05) — Spanish — main
+
+- **Slot id:** `product-p-020-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Iron Valiant ex Full Art (SV05) — Spanish.
+
+### Iron Valiant ex Full Art (SV05) — Spanish — back
+
+- **Slot id:** `product-p-020-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Iron Valiant ex Full Art (SV05) — Spanish.
+
+### Charizard ex Special Illustration Rare (SV03) — PSA 10 — main
+
+- **Slot id:** `product-p-021-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Charizard ex Special Illustration Rare (SV03) — PSA 10.
+
+### Charizard ex Special Illustration Rare (SV03) — PSA 10 — back
+
+- **Slot id:** `product-p-021-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Charizard ex Special Illustration Rare (SV03) — PSA 10.
+
+### Charizard ex Special Illustration Rare (SV03) — PSA 10 — label
+
+- **Slot id:** `product-p-021-label`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Charizard ex Special Illustration Rare (SV03) — PSA 10.
+
+### Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — main
+
+- **Slot id:** `product-p-022-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5.
+
+### Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — back
+
+- **Slot id:** `product-p-022-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5.
+
+### Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — label
+
+- **Slot id:** `product-p-022-label`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5.
+
+### Pikachu ex Alternate Art (SV08) — CGC 10 — main
+
+- **Slot id:** `product-p-023-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pikachu ex Alternate Art (SV08) — CGC 10.
+
+### Pikachu ex Alternate Art (SV08) — CGC 10 — back
+
+- **Slot id:** `product-p-023-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Pikachu ex Alternate Art (SV08) — CGC 10.
+
+### Pikachu ex Alternate Art (SV08) — CGC 10 — label
+
+- **Slot id:** `product-p-023-label`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Pikachu ex Alternate Art (SV08) — CGC 10.
+
+### Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — main
+
+- **Slot id:** `product-p-024-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Gardevoir ex Special Illustration Rare (SV04) — ACE 10.
+
+### Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — back
+
+- **Slot id:** `product-p-024-back`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Gardevoir ex Special Illustration Rare (SV04) — ACE 10.
+
+### Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — label
+
+- **Slot id:** `product-p-024-label`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Gardevoir ex Special Illustration Rare (SV04) — ACE 10.
+
+### Mew ex Full Art (SV03.5) — PSA 9 — main
+
+- **Slot id:** `product-p-025-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Mew ex Full Art (SV03.5) — PSA 9.
+
+### Mew ex Full Art (SV03.5) — PSA 9 — label
+
+- **Slot id:** `product-p-025-label`
+- **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
+- **Aspect ratio:** 1/1
+- **Status:** ⬜ needed
+
+**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Mew ex Full Art (SV03.5) — PSA 9.
+
+### Standard Card Sleeves, 100 pack — Matte Black — main
+
+- **Slot id:** `product-p-026-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Standard Card Sleeves, 100 pack — Matte Black.
+
+### Acrylic Display Case — Booster Box — main
+
+- **Slot id:** `product-p-027-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Acrylic Display Case — Booster Box.
+
+### Acrylic Display Case — Booster Box — alt
+
+- **Slot id:** `product-p-027-alt`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Second angle: three-quarter view showing the depth and side of the box, or the reverse of the packaging. Same lighting setup as the main shot. Product: Acrylic Display Case — Booster Box.
+
+### Semi-Rigid Card Holders, 50 pack — main
+
+- **Slot id:** `product-p-028-main`
+- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
+- **Aspect ratio:** 3/4
+- **Status:** ⬜ needed
+
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Semi-Rigid Card Holders, 50 pack.
+
+---
+
 ## About page
 
 4 images.
@@ -394,3 +904,59 @@ Creatures and GAME FREAK and cannot be used in the site design.
 - [ ] `wtb-cardmarket-storefront` — Cardmarket storefront screenshot (1400×788)
 - [ ] `wtb-ricardo-storefront` — Ricardo storefront screenshot (1400×788)
 - [ ] `wtb-packed-order` — Packed order (900×1125)
+- [ ] `product-p-001-main` — Pokémon Destined Rivals Display Box (SV10) — German — main (900×1200)
+- [ ] `product-p-001-alt` — Pokémon Destined Rivals Display Box (SV10) — German — alt (900×1200)
+- [ ] `product-p-001-detail` — Pokémon Destined Rivals Display Box (SV10) — German — detail (900×900)
+- [ ] `product-p-002-main` — Pokémon Journey Together Display Box (SV09) — English — main (900×1200)
+- [ ] `product-p-002-alt` — Pokémon Journey Together Display Box (SV09) — English — alt (900×1200)
+- [ ] `product-p-003-main` — Pokémon Surging Sparks Display Box (SV08) — French — main (900×1200)
+- [ ] `product-p-003-alt` — Pokémon Surging Sparks Display Box (SV08) — French — alt (900×1200)
+- [ ] `product-p-004-main` — Pokémon Mega Brave Display Box (M02) — Japanese — main (900×1200)
+- [ ] `product-p-004-alt` — Pokémon Mega Brave Display Box (M02) — Japanese — alt (900×1200)
+- [ ] `product-p-004-detail` — Pokémon Mega Brave Display Box (M02) — Japanese — detail (900×900)
+- [ ] `product-p-005-main` — Pokémon Stellar Crown Display Box (SV07) — English — main (900×1200)
+- [ ] `product-p-006-main` — Pokémon Crown Zenith Display Box (SWSH12.5) — German — main (900×1200)
+- [ ] `product-p-006-alt` — Pokémon Crown Zenith Display Box (SWSH12.5) — German — alt (900×1200)
+- [ ] `product-p-007-main` — Pokémon Destined Rivals Elite Trainer Box (SV10) — English — main (900×1200)
+- [ ] `product-p-007-alt` — Pokémon Destined Rivals Elite Trainer Box (SV10) — English — alt (900×1200)
+- [ ] `product-p-008-main` — Pokémon Journey Together Elite Trainer Box (SV09) — German — main (900×1200)
+- [ ] `product-p-008-alt` — Pokémon Journey Together Elite Trainer Box (SV09) — German — alt (900×1200)
+- [ ] `product-p-009-main` — Pokémon Surging Sparks Elite Trainer Box (SV08) — English — main (900×1200)
+- [ ] `product-p-010-main` — Pokémon Terastal Festival Gift Box (SV8a) — Japanese — main (900×1200)
+- [ ] `product-p-010-alt` — Pokémon Terastal Festival Gift Box (SV8a) — Japanese — alt (900×1200)
+- [ ] `product-p-011-main` — Pokémon Destined Rivals Booster Pack (SV10) — English — main (900×1200)
+- [ ] `product-p-012-main` — Pokémon Destined Rivals Booster Bundle, 6 packs (SV10) — German — main (900×1200)
+- [ ] `product-p-012-alt` — Pokémon Destined Rivals Booster Bundle, 6 packs (SV10) — German — alt (900×1200)
+- [ ] `product-p-013-main` — Pokémon Mega Brave Booster Pack (M02) — Japanese — main (900×1200)
+- [ ] `product-p-014-main` — Pokémon Journey Together Booster Bundle, 12 packs (SV09) — English — main (900×1200)
+- [ ] `product-p-015-main` — Charizard ex Special Illustration Rare (SV03) — English — main (900×1200)
+- [ ] `product-p-015-back` — Charizard ex Special Illustration Rare (SV03) — English — back (900×1200)
+- [ ] `product-p-015-detail` — Charizard ex Special Illustration Rare (SV03) — English — detail (900×900)
+- [ ] `product-p-016-main` — Pikachu ex Alternate Art (SV08) — Japanese — main (900×1200)
+- [ ] `product-p-016-back` — Pikachu ex Alternate Art (SV08) — Japanese — back (900×1200)
+- [ ] `product-p-017-main` — Umbreon VMAX Alternate Art (SWSH07) — German — main (900×1200)
+- [ ] `product-p-017-back` — Umbreon VMAX Alternate Art (SWSH07) — German — back (900×1200)
+- [ ] `product-p-017-detail` — Umbreon VMAX Alternate Art (SWSH07) — German — detail (900×900)
+- [ ] `product-p-018-main` — Gardevoir ex Special Illustration Rare (SV04) — French — main (900×1200)
+- [ ] `product-p-018-back` — Gardevoir ex Special Illustration Rare (SV04) — French — back (900×1200)
+- [ ] `product-p-019-main` — Mew ex Full Art (SV03.5) — Italian — main (900×1200)
+- [ ] `product-p-020-main` — Iron Valiant ex Full Art (SV05) — Spanish — main (900×1200)
+- [ ] `product-p-020-back` — Iron Valiant ex Full Art (SV05) — Spanish — back (900×1200)
+- [ ] `product-p-021-main` — Charizard ex Special Illustration Rare (SV03) — PSA 10 — main (900×1200)
+- [ ] `product-p-021-back` — Charizard ex Special Illustration Rare (SV03) — PSA 10 — back (900×1200)
+- [ ] `product-p-021-label` — Charizard ex Special Illustration Rare (SV03) — PSA 10 — label (900×900)
+- [ ] `product-p-022-main` — Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — main (900×1200)
+- [ ] `product-p-022-back` — Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — back (900×1200)
+- [ ] `product-p-022-label` — Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — label (900×900)
+- [ ] `product-p-023-main` — Pikachu ex Alternate Art (SV08) — CGC 10 — main (900×1200)
+- [ ] `product-p-023-back` — Pikachu ex Alternate Art (SV08) — CGC 10 — back (900×1200)
+- [ ] `product-p-023-label` — Pikachu ex Alternate Art (SV08) — CGC 10 — label (900×900)
+- [ ] `product-p-024-main` — Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — main (900×1200)
+- [ ] `product-p-024-back` — Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — back (900×1200)
+- [ ] `product-p-024-label` — Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — label (900×900)
+- [ ] `product-p-025-main` — Mew ex Full Art (SV03.5) — PSA 9 — main (900×1200)
+- [ ] `product-p-025-label` — Mew ex Full Art (SV03.5) — PSA 9 — label (900×900)
+- [ ] `product-p-026-main` — Standard Card Sleeves, 100 pack — Matte Black — main (900×1200)
+- [ ] `product-p-027-main` — Acrylic Display Case — Booster Box — main (900×1200)
+- [ ] `product-p-027-alt` — Acrylic Display Case — Booster Box — alt (900×1200)
+- [ ] `product-p-028-main` — Semi-Rigid Card Holders, 50 pack — main (900×1200)

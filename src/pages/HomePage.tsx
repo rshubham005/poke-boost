@@ -1,16 +1,104 @@
+import { useTranslation } from 'react-i18next';
+
+import { Seo } from '@/components/seo/Seo';
+import { Section } from '@/components/ui/Section';
+import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { NewsletterForm } from '@/components/layout/NewsletterForm';
+import { ProductRail } from '@/components/product/ProductRail';
+
+import { Hero } from '@/components/home/Hero';
+import { TrustStrip } from '@/components/home/TrustStrip';
+import { FeaturedCategories } from '@/components/home/FeaturedCategories';
+import { GradedSpotlight } from '@/components/home/GradedSpotlight';
+import { BestSellers } from '@/components/home/BestSellers';
+import { WhyPokeBoost } from '@/components/home/WhyPokeBoost';
+import { WhereToBuySection } from '@/components/home/WhereToBuySection';
+import { InstagramGrid } from '@/components/home/InstagramGrid';
+import { Reviews } from '@/components/home/Reviews';
+
+import { newArrivals } from '@/data/products';
+import { PATHS } from '@/routes/paths';
 
 /**
- * PLACEHOLDER — replaced in phase 5.
- * Exists now so the route table resolves and code splitting is wired up.
+ * Home — eleven sections, in the order the brief specifies.
+ *
+ * Section order is the client's call (confirmed): trust strip, categories, new
+ * arrivals, graded spotlight, best sellers, why, where to buy, Instagram,
+ * reviews, newsletter.
+ *
+ * Only the hero renders above the fold, and only it carries React Bits
+ * components (BlurText + Aurora — two, under the limit of three). Everything
+ * below reveals on scroll via the motion-based <Reveal>.
  */
 export default function HomePage() {
+  const { t } = useTranslation();
+
   return (
-    <Container className="py-section">
-      <h1 className="text-display-l text-bone">Home</h1>
-      <p className="text-mono-m text-mute mt-4 font-mono uppercase">
-        Scaffolded — phase 5 content pending
-      </p>
-    </Container>
+    <>
+      <Seo
+        title={t('meta.defaultTitle')}
+        description={t('meta.defaultDescription')}
+        path={PATHS.home}
+      />
+
+      {/* 1 */}
+      <Hero />
+
+      {/* 2 */}
+      <TrustStrip />
+
+      {/* 3 */}
+      <FeaturedCategories />
+
+      {/* 4 */}
+      <Section
+        id="new-arrivals"
+        eyebrow={t('home.newArrivals.eyebrow')}
+        title={t('home.newArrivals.title')}
+        lede={t('home.newArrivals.lede')}
+        action={
+          <Button to={PATHS.shop} variant="ghost">
+            {t('common.viewAll')}
+          </Button>
+        }
+      >
+        <ProductRail products={newArrivals} label={t('home.newArrivals.title')} />
+      </Section>
+
+      {/* 5 — signature section */}
+      <GradedSpotlight />
+
+      {/* 6 */}
+      <BestSellers />
+
+      {/* 7 */}
+      <WhyPokeBoost />
+
+      {/* 8 — the commercial hinge */}
+      <WhereToBuySection />
+
+      {/* 9 */}
+      <InstagramGrid />
+
+      {/* 10 */}
+      <Reviews />
+
+      {/* 11 */}
+      <section
+        aria-labelledby="home-newsletter-heading"
+        className="border-t border-edge bg-slab-sunk py-section"
+      >
+        <Container className="max-w-3xl text-center">
+          <h2 id="home-newsletter-heading" className="text-display-l text-bone">
+            {t('footer.newsletterHeading')}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-body text-mute">{t('footer.newsletterBody')}</p>
+          <div className="mx-auto mt-8 max-w-md">
+            <NewsletterForm />
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

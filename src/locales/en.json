@@ -4,12 +4,10 @@
     "defaultTitle": "PokéBoost — Pokémon TCG sealed product & graded cards in Switzerland",
     "defaultDescription": "Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Cardmarket and Ricardo storefronts."
   },
-
   "brand": {
     "name": "PokéBoost",
     "tagline": "Sealed product and graded singles, shipped from Switzerland."
   },
-
   "common": {
     "loading": "Loading",
     "of": "of",
@@ -34,7 +32,6 @@
     "optional": "optional",
     "opensInNewTab": "opens in a new tab"
   },
-
   "actions": {
     "browseCollection": "Browse the collection",
     "buyOnCardmarket": "Buy on Cardmarket",
@@ -54,7 +51,6 @@
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right"
   },
-
   "a11y": {
     "skipToContent": "Skip to content",
     "mainNavigation": "Main navigation",
@@ -70,11 +66,9 @@
     "openLightbox": "View larger image",
     "closeLightbox": "Close image viewer"
   },
-
   "announcement": {
     "shipping": "Dispatched from Switzerland · 2–3 working days · free over CHF {{threshold}}"
   },
-
   "nav": {
     "home": "Home",
     "shop": "Shop",
@@ -86,7 +80,6 @@
     "shopByLanguage": "Shop by language",
     "featured": "Featured"
   },
-
   "categories": {
     "displays": "Displays",
     "etbs": "Elite Trainer Boxes",
@@ -95,7 +88,6 @@
     "singles": "Single Cards",
     "graded": "Graded Cards"
   },
-
   "languages": {
     "EN": "English",
     "DE": "German",
@@ -104,13 +96,11 @@
     "IT": "Italian",
     "ES": "Spanish"
   },
-
   "locale": {
     "en": "English",
     "de": "Deutsch",
     "fr": "Français"
   },
-
   "availability": {
     "in-stock": "In stock",
     "low-stock": "Low stock",
@@ -118,7 +108,6 @@
     "pre-order": "Pre-order",
     "restocking": "Restocking"
   },
-
   "search": {
     "placeholder": "Search products, sets or set codes",
     "hint": "Press {{key}} to search",
@@ -129,7 +118,6 @@
     "resultsFor": "Results for “{{query}}”",
     "navigateHint": "↑↓ to navigate · ↵ to open · esc to close"
   },
-
   "footer": {
     "blurb": "A Swiss collector-run source for sealed Pokémon TCG product and graded singles. Every order is checked, packed and dispatched by hand.",
     "shopHeading": "Shop",
@@ -141,25 +129,124 @@
     "rights": "All rights reserved.",
     "disclaimer": "PokéBoost is an independent retailer and is not affiliated with, endorsed by, or sponsored by Nintendo, Creatures Inc. or GAME FREAK inc."
   },
-
   "newsletter": {
     "success": "You're on the list. Watch your inbox.",
     "error": "Something went wrong. Please try again.",
     "invalidEmail": "Enter a valid email address."
   },
-
   "notFound": {
     "code": "404",
     "title": "This page slipped out of the binder",
     "body": "The page you were after doesn't exist, or it moved. Try a search, or start from a category.",
     "backHome": "Back to home"
   },
-
   "legal": {
     "impressum": "Impressum",
     "privacy": "Privacy policy",
     "terms": "Terms & conditions",
     "shipping": "Shipping & returns",
     "placeholderNotice": "This section is awaiting final copy from PokéBoost."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Swiss-based · Collector-run",
+      "headlineA": "Sealed product,",
+      "headlineB": "graded properly.",
+      "lede": "Displays, Elite Trainer Boxes and graded singles, sourced from official distribution and checked by hand. Every cert number published up front.",
+      "footnote": "Dispatch in 2–3 working days · Checkout on Cardmarket or Ricardo"
+    },
+    "trust": {
+      "label": "Why buy from PokéBoost",
+      "swiss-dispatch": {
+        "label": "Swiss dispatch",
+        "detail": "Packed and posted from Switzerland in 2–3 working days."
+      },
+      "authenticity": {
+        "label": "Authenticity guaranteed",
+        "detail": "Sealed product sourced from official distribution only."
+      },
+      "collector-run": {
+        "label": "Collector-run",
+        "detail": "Bought, checked and packed by one collector, not a warehouse."
+      },
+      "secure-checkout": {
+        "label": "Secure checkout",
+        "detail": "Payment and buyer protection handled by Cardmarket and Ricardo."
+      }
+    },
+    "categories": {
+      "eyebrow": "The catalogue",
+      "title": "Shop by category",
+      "lede": "Six categories, from sealed displays down to the sleeves you store them in."
+    },
+    "newArrivals": {
+      "eyebrow": "Just landed",
+      "title": "New arrivals",
+      "lede": "The most recent stock to reach the shelf. Sealed product moves fast — graded singles less so."
+    },
+    "graded": {
+      "eyebrow": "PSA · BGS · CGC · ACE",
+      "title": "Graded cards, cert published",
+      "lede": "Every slab we list carries its certification number on the listing, not on request. Look it up on the grader’s own population database before you spend anything.",
+      "cert": "Cert",
+      "footnote": "Verify at psacard.com/cert · beckett.com · cgccards.com · acegrading.com"
+    },
+    "bestSellers": {
+      "eyebrow": "Moving fastest",
+      "title": "Best sellers",
+      "lede": "What Swiss collectors actually bought this month, in order."
+    },
+    "why": {
+      "eyebrow": "How we work",
+      "title": "Why PokéBoost",
+      "lede": "Three things we do differently, all of which you can check.",
+      "sourcing": {
+        "title": "Sourced, not resold",
+        "body": "Sealed product comes from official distribution, never from the secondary market. Loose booster packs are only ever ones we opened a display for ourselves — resealed packs are a real problem and there is no way to verify a pack you did not open the box for.",
+        "stat": "100% of sealed stock from official distribution"
+      },
+      "condition": {
+        "title": "Graded against a published scale",
+        "body": "Every raw single is checked under a loupe against a condition scale we publish on the FAQ. Where a card sits between two grades we list the lower one, and any specific flaw is named in the description and photographed close up.",
+        "stat": "Borderline cards always listed at the lower grade"
+      },
+      "dispatch": {
+        "title": "Packed to survive the post",
+        "body": "Singles ship sleeved, in a toploader, taped into a rigid mailer. Slabs ship double-boxed. Sealed displays get corner protection inside a box a size up, because corner damage in transit is the fastest way sealed product loses value.",
+        "stat": "Dispatched in 2–3 working days"
+      }
+    },
+    "whereToBuy": {
+      "eyebrow": "No cart here — on purpose",
+      "title": "Where to buy",
+      "lede": "Every order goes through Cardmarket or Ricardo. Both hold your payment, run their own buyer protection and publish our full seller history. You are better protected than you would be buying direct.",
+      "compare": "Compare the two platforms in full",
+      "cardmarket": {
+        "expect": "Europe’s largest TCG marketplace. Buyer protection on every order, tracked shipping, and our full seller history in one place.",
+        "strength1": "Buyer protection on every transaction",
+        "strength2": "Full public seller rating and order history",
+        "strength3": "Best for singles and graded cards",
+        "strength4": "Ships across Europe, not just Switzerland"
+      },
+      "ricardo": {
+        "expect": "Switzerland’s own marketplace. Pay with TWINT, buy now or bid, and keep the whole transaction domestic.",
+        "strength1": "TWINT and Swiss payment methods",
+        "strength2": "Domestic shipping, no customs",
+        "strength3": "Auction and buy-now listings",
+        "strength4": "Best for sealed displays and bundles"
+      }
+    },
+    "instagram": {
+      "title": "From the bench",
+      "lede": "New stock, pack openings and orders going out the door."
+    },
+    "reviews": {
+      "eyebrow": "From buyers",
+      "title": "What collectors say",
+      "lede": "Feedback left on our Cardmarket and Ricardo storefronts, and sent to us directly.",
+      "count": "{{count}} review",
+      "count_other": "{{count}} reviews",
+      "ratedBy": "Rated {{rating}} out of 5 by"
+    }
   }
 }

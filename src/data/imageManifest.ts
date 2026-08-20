@@ -17,6 +17,10 @@
  *  - `priority: true` only for above-the-fold images (currently: one)
  */
 
+// Explicit .ts extension: scripts/generate-image-readme.mjs imports this module
+// directly under Node, which does not resolve extensionless specifiers.
+import { products, PRODUCT_IMAGE_INTENTS } from './products.ts';
+
 export type ImageRatio = '16/9' | '4/5' | '1/1' | '3/4' | '3/1' | '21/9' | '1.91/1';
 
 export type ImagePage =
@@ -286,13 +290,32 @@ const WHERE_TO_BUY_SLOTS: ImageSlotSpec[] = [
 ];
 
 /* ==================================================================== *
- * PRODUCT IMAGERY
+ * PRODUCT IMAGERY — derived, not hand-written.
  *
- * Product image slots are derived from src/data/products.ts (Phase 3) so that
- * adding a product automatically adds its slots to this manifest and to the
- * generated asset request list. Wired in the next phase.
+ * Every id listed in a product's `imageSlots` becomes a manifest entry here,
+ * so adding a product to products.ts automatically adds its photos to the
+ * client's asset request list. The per-suffix photo brief lives in
+ * PRODUCT_IMAGE_INTENTS in products.ts.
+ *
+ * Slot ids follow: product-<product id>-<suffix>, e.g. product-p-021-label.
  * ==================================================================== */
-export const PRODUCT_SLOTS: ImageSlotSpec[] = [];
+export const PRODUCT_SLOTS: ImageSlotSpec[] = products.flatMap((product) =>
+  product.imageSlots.map((slotId) => {
+    const suffix = slotId.split('-').pop() ?? 'main';
+    const brief = PRODUCT_IMAGE_INTENTS[suffix] ?? PRODUCT_IMAGE_INTENTS.main;
+    const isSquare = brief.ratio === '1/1';
+
+    return {
+      id: slotId,
+      page: 'product' as const,
+      ratio: brief.ratio,
+      width: isSquare ? 900 : 900,
+      height: isSquare ? 900 : 1200,
+      label: `${product.name} — ${suffix}`,
+      intent: `${brief.intent} Product: ${product.name}.`,
+    };
+  }),
+);
 
 /* ==================================================================== *
  * ASSEMBLED MANIFEST
