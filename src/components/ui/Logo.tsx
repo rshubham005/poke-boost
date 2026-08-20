@@ -45,12 +45,15 @@ export function Logo({ variant = 'full', className, title = 'PokéBoost' }: Logo
       data-image-slot="global-logo-wordmark"
     >
       <LogoMark className="h-7 w-7 shrink-0" />
-      {variant === 'full' && (
+      {variant === 'full' ? (
         <span className="font-display text-[1.375rem] leading-none font-semibold tracking-[-0.03em]">
           Poké<span className="text-accent">Boost</span>
         </span>
+      ) : (
+        // Only the mark-only variant needs an accessible name; adding one to
+        // the full variant makes screen readers say "PokéBoost PokéBoost".
+        <span className="sr-only">{title}</span>
       )}
-      <span className="sr-only">{title}</span>
     </span>
   );
 }

@@ -17,13 +17,10 @@ export function RootLayout() {
   const { t } = useTranslation();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ink">
+    <div className="bg-ink flex min-h-dvh flex-col">
       <SiteSeo />
 
-      <a
-        href="#main"
-        className="skip-link rounded-md bg-accent px-4 py-2 font-semibold text-ink"
-      >
+      <a href="#main" className="skip-link bg-accent text-ink rounded-md px-4 py-2 font-semibold">
         {t('a11y.skipToContent')}
       </a>
 

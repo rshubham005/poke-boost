@@ -42,7 +42,12 @@ export function InstagramGrid() {
         {INSTAGRAM_SLOT_IDS.map((slotId, index) => (
           <li key={slotId}>
             <Reveal index={index}>
-              <ImageSlot {...slot(slotId)} decorative sizes="(max-width: 768px) 33vw, 25vw" className="rounded-md" />
+              <ImageSlot
+                {...slot(slotId)}
+                decorative
+                sizes="(max-width: 768px) 33vw, 25vw"
+                className="rounded-md"
+              />
             </Reveal>
           </li>
         ))}

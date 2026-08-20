@@ -24,7 +24,7 @@ export function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative flex min-h-[85vh] items-center overflow-hidden pb-16 pt-12 lg:pb-24 lg:pt-16">
+    <section className="relative flex min-h-[85vh] items-center overflow-hidden pt-12 pb-16 lg:pt-16 lg:pb-24">
       <HeroBackground />
 
       <Container className="relative z-1">
@@ -32,7 +32,7 @@ export function Hero() {
           {/* ---- Copy column ---- */}
           <div>
             <Reveal>
-              <p className="mb-5 font-mono text-mono-s uppercase text-accent">
+              <p className="text-mono-s text-accent mb-5 font-mono uppercase">
                 {t('home.hero.eyebrow')}
               </p>
             </Reveal>
@@ -44,13 +44,13 @@ export function Hero() {
               <span aria-hidden="true" className="block">
                 {t('home.hero.headlineA')}
               </span>
-              <span aria-hidden="true" className="block text-accent">
+              <span aria-hidden="true" className="text-accent block">
                 <HeroText text={t('home.hero.headlineB')} />
               </span>
             </h1>
 
             <Reveal delay={0.15}>
-              <p className="mt-6 max-w-lg text-body text-mute">{t('home.hero.lede')}</p>
+              <p className="text-body text-mute mt-6 max-w-lg">{t('home.hero.lede')}</p>
             </Reveal>
 
             <Reveal delay={0.25}>
@@ -67,7 +67,7 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={0.35}>
-              <p className="mt-6 font-mono text-mono-s uppercase text-faint">
+              <p className="text-mono-s text-faint mt-6 font-mono uppercase">
                 {t('home.hero.footnote')}
               </p>
             </Reveal>
@@ -78,7 +78,7 @@ export function Hero() {
             <ImageSlot
               {...slot('home-hero-primary')}
               sizes="(max-width: 1024px) 100vw, 52vw"
-              className="rounded-lg border-edge-strong shadow-panel"
+              className="border-edge-strong shadow-panel rounded-lg"
             />
           </Reveal>
         </div>

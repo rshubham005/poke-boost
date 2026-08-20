@@ -69,9 +69,9 @@ export function ProductCard({
     <article
       className={cn(
         'group relative flex flex-col',
-        'rounded-slab border border-edge bg-slab',
-        'transition-[border-color,box-shadow,transform] duration-base ease-out-soft',
-        'hover:-translate-y-0.5 hover:border-edge-strong hover:shadow-lift',
+        'rounded-slab border-edge bg-slab border',
+        'duration-base ease-out-soft transition-[border-color,box-shadow,transform]',
+        'hover:border-edge-strong hover:shadow-lift hover:-translate-y-0.5',
         'focus-within:border-edge-strong focus-within:shadow-lift',
         variant === 'rail' && 'w-[16rem] shrink-0 snap-start sm:w-[17.5rem]',
         isSpotlight && 'border-edge-strong',
@@ -81,17 +81,17 @@ export function ProductCard({
       {/* ---- Label bar: the slab header ---- */}
       <div
         className={cn(
-          'flex items-center justify-between gap-2 rounded-t-slab border-b border-edge bg-slab-sunk px-3',
+          'rounded-t-slab border-edge bg-slab-sunk flex items-center justify-between gap-2 border-b px-3',
           isSpotlight ? 'h-9' : 'h-8',
           // Reduced-motion fallback for the sheen: a static holo rule.
           'holo-static-edge',
         )}
       >
-        <span className="truncate font-mono text-mono-s uppercase text-mute">
+        <span className="text-mono-s text-mute truncate font-mono uppercase">
           {product.setCode ?? t(`categories.${product.category}`)}
           {product.language && (
             <>
-              <span aria-hidden="true" className="mx-1.5 text-faint">
+              <span aria-hidden="true" className="text-faint mx-1.5">
                 ·
               </span>
               {product.language}
@@ -100,7 +100,7 @@ export function ProductCard({
         </span>
 
         {product.grading && (
-          <span className="shrink-0 font-mono text-mono-s uppercase text-accent">
+          <span className="text-mono-s text-accent shrink-0 font-mono uppercase">
             {product.grading.company} {product.grading.grade}
           </span>
         )}
@@ -120,7 +120,7 @@ export function ProductCard({
         />
 
         {/* Corner badges. Ordered so only one ever dominates. */}
-        <div className="pointer-events-none absolute left-2 top-2 z-3 flex flex-col items-start gap-1">
+        <div className="pointer-events-none absolute top-2 left-2 z-3 flex flex-col items-start gap-1">
           {savings !== null && <Badge tone="hot">−{savings}%</Badge>}
           {product.isNew && !savings && <Badge tone="accent">{t('common.new')}</Badge>}
         </div>
@@ -136,23 +136,23 @@ export function ProductCard({
           */}
           <Link
             to={PATHS.product(product.slug)}
-            className="after:absolute after:inset-0 after:content-[''] focus-ring-slab"
+            className="focus-ring-slab after:absolute after:inset-0 after:content-['']"
           >
             {product.name}
           </Link>
         </h3>
 
         {isSpotlight && product.grading?.certNumber && (
-          <p className="font-mono text-mono-s uppercase text-mute">
+          <p className="text-mono-s text-mute font-mono uppercase">
             Cert {product.grading.certNumber}
           </p>
         )}
 
         <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1.5 pt-1">
           <p className="flex items-baseline gap-2">
-            <span className="font-mono text-price text-bone">{formatPrice(product.priceCHF)}</span>
+            <span className="text-price text-bone font-mono">{formatPrice(product.priceCHF)}</span>
             {product.comparePriceCHF && (
-              <span className="font-mono text-mono-m text-faint line-through">
+              <span className="text-mono-m text-faint font-mono line-through">
                 {formatPrice(product.comparePriceCHF)}
               </span>
             )}
@@ -173,16 +173,16 @@ export function ProductCardSkeleton({ variant = 'grid' }: { variant?: 'grid' | '
     <div
       aria-hidden="true"
       className={cn(
-        'rounded-slab border border-edge bg-slab',
+        'rounded-slab border-edge bg-slab border',
         variant === 'rail' && 'w-[16rem] shrink-0 sm:w-[17.5rem]',
       )}
     >
-      <div className="h-8 rounded-t-slab border-b border-edge bg-slab-sunk" />
-      <div className="aspect-3/4 animate-pulse bg-slab-raised" />
+      <div className="rounded-t-slab border-edge bg-slab-sunk h-8 border-b" />
+      <div className="bg-slab-raised aspect-3/4 animate-pulse" />
       <div className="flex flex-col gap-2 p-3">
-        <div className="h-4 w-4/5 animate-pulse rounded-xs bg-slab-raised" />
-        <div className="h-4 w-3/5 animate-pulse rounded-xs bg-slab-raised" />
-        <div className="mt-1 h-5 w-1/2 animate-pulse rounded-xs bg-slab-raised" />
+        <div className="bg-slab-raised h-4 w-4/5 animate-pulse rounded-xs" />
+        <div className="bg-slab-raised h-4 w-3/5 animate-pulse rounded-xs" />
+        <div className="bg-slab-raised mt-1 h-5 w-1/2 animate-pulse rounded-xs" />
       </div>
     </div>
   );

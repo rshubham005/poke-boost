@@ -73,13 +73,16 @@ export function ProductRail({ products, label, className }: ProductRailProps) {
               onClick={() => scrollBy(direction)}
               disabled={disabled}
               className={cn(
-                'grid h-9 w-9 place-items-center rounded-sm border transition-colors duration-quick',
+                'duration-quick grid h-9 w-9 place-items-center rounded-sm border transition-colors',
                 disabled
                   ? 'border-edge text-faint'
                   : 'border-edge-strong text-bone hover:border-accent hover:text-accent',
               )}
             >
-              <Icon name={direction === -1 ? 'chevron-left' : 'chevron-right'} className="h-4 w-4" />
+              <Icon
+                name={direction === -1 ? 'chevron-left' : 'chevron-right'}
+                className="h-4 w-4"
+              />
               <span className="sr-only">
                 {direction === -1 ? t('actions.scrollLeft') : t('actions.scrollRight')}
               </span>
@@ -95,7 +98,7 @@ export function ProductRail({ products, label, className }: ProductRailProps) {
         role="group"
         aria-label={label}
         className={cn(
-          'scrollbar-none flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 sm:gap-4',
+          'flex snap-x snap-mandatory scrollbar-none gap-3 overflow-x-auto pb-1 sm:gap-4',
           // Full-bleed on mobile: the rail should run to the screen edge.
           '-mx-gutter px-gutter md:mx-0 md:px-0',
         )}

@@ -68,7 +68,7 @@ export function Marquee({ children, velocity = 22, className, numCopies = 4 }: M
   // Static, horizontally scrollable row — the content stays reachable.
   if (reducedMotion) {
     return (
-      <div className={`scrollbar-none flex gap-8 overflow-x-auto ${className ?? ''}`}>
+      <div className={`flex scrollbar-none gap-8 overflow-x-auto ${className ?? ''}`}>
         {children}
       </div>
     );

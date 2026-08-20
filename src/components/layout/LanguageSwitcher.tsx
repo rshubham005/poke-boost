@@ -55,7 +55,11 @@ export function LanguageSwitcher({ variant = 'dropdown', className }: LanguageSw
 
   if (variant === 'inline') {
     return (
-      <div className={cn('flex items-center gap-1', className)} role="group" aria-label={t('a11y.changeLanguage')}>
+      <div
+        className={cn('flex items-center gap-1', className)}
+        role="group"
+        aria-label={t('a11y.changeLanguage')}
+      >
         {SUPPORTED_LOCALES.map((locale) => (
           <button
             key={locale}
@@ -63,7 +67,7 @@ export function LanguageSwitcher({ variant = 'dropdown', className }: LanguageSw
             onClick={() => choose(locale)}
             aria-current={locale === active ? 'true' : undefined}
             className={cn(
-              'rounded-sm px-2 py-1 font-mono text-mono-s uppercase transition-colors duration-quick',
+              'text-mono-s duration-quick rounded-sm px-2 py-1 font-mono uppercase transition-colors',
               locale === active ? 'text-accent' : 'text-mute hover:text-bone',
             )}
           >
@@ -82,13 +86,13 @@ export function LanguageSwitcher({ variant = 'dropdown', className }: LanguageSw
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className="flex h-9 items-center gap-1.5 rounded-sm px-2 font-mono text-mono-s uppercase text-mute transition-colors duration-quick hover:text-bone"
+        className="text-mono-s text-mute duration-quick hover:text-bone flex h-9 items-center gap-1.5 rounded-sm px-2 font-mono uppercase transition-colors"
       >
         <Icon name="globe" className="h-4 w-4" />
         {active}
         <Icon
           name="chevron-down"
-          className={cn('h-3 w-3 transition-transform duration-quick', open && 'rotate-180')}
+          className={cn('duration-quick h-3 w-3 transition-transform', open && 'rotate-180')}
         />
         <span className="sr-only">{t('a11y.changeLanguage')}</span>
       </button>
@@ -97,7 +101,7 @@ export function LanguageSwitcher({ variant = 'dropdown', className }: LanguageSw
         <ul
           role="listbox"
           aria-label={t('a11y.changeLanguage')}
-          className="absolute right-0 top-full z-50 mt-1 min-w-40 overflow-hidden rounded-md border border-edge-strong bg-slab shadow-panel"
+          className="border-edge-strong bg-slab shadow-panel absolute top-full right-0 z-50 mt-1 min-w-40 overflow-hidden rounded-md border"
         >
           {SUPPORTED_LOCALES.map((locale) => (
             <li key={locale}>
@@ -107,12 +111,14 @@ export function LanguageSwitcher({ variant = 'dropdown', className }: LanguageSw
                 aria-selected={locale === active}
                 onClick={() => choose(locale)}
                 className={cn(
-                  'flex w-full items-center justify-between gap-4 px-3 py-2 text-left text-body-s transition-colors duration-instant',
-                  locale === active ? 'bg-slab-raised text-accent' : 'text-bone hover:bg-slab-raised',
+                  'text-body-s duration-instant flex w-full items-center justify-between gap-4 px-3 py-2 text-left transition-colors',
+                  locale === active
+                    ? 'bg-slab-raised text-accent'
+                    : 'text-bone hover:bg-slab-raised',
                 )}
               >
                 {t(`locale.${locale}`)}
-                <span className="font-mono text-mono-s uppercase text-faint">{locale}</span>
+                <span className="text-mono-s text-faint font-mono uppercase">{locale}</span>
               </button>
             </li>
           ))}

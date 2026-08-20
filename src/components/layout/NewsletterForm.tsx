@@ -66,8 +66,8 @@ export function NewsletterForm({ className }: { className?: string }) {
             aria-invalid={hasError || undefined}
             aria-describedby={message ? messageId : undefined}
             className={cn(
-              'h-11 w-full rounded-md border bg-slab px-3 text-body-s text-bone',
-              'transition-colors duration-quick placeholder:text-faint',
+              'bg-slab text-body-s text-bone h-11 w-full rounded-md border px-3',
+              'duration-quick placeholder:text-faint transition-colors',
               hasError ? 'border-hot' : 'border-edge-strong focus:border-accent',
             )}
           />
@@ -84,7 +84,7 @@ export function NewsletterForm({ className }: { className?: string }) {
           role="status"
           aria-live="polite"
           className={cn(
-            'mt-2 flex items-center gap-1.5 text-body-s',
+            'text-body-s mt-2 flex items-center gap-1.5',
             status === 'success' ? 'text-ok' : 'text-hot',
           )}
         >

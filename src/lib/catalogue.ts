@@ -168,9 +168,7 @@ export function queryCatalogue(
 
   // A text query implies relevance ordering unless the user picked a sort.
   if (filters.query.trim() && sort === 'newest') {
-    return filtered.sort(
-      (a, b) => scoreProduct(b, filters.query) - scoreProduct(a, filters.query),
-    );
+    return filtered.sort((a, b) => scoreProduct(b, filters.query) - scoreProduct(a, filters.query));
   }
 
   return sortProducts(filtered, sort);
@@ -206,9 +204,7 @@ export function relatedProducts(products: Product[], product: Product, limit = 6
 /** Percentage saved against the compare-at price, rounded down. */
 export function savingsPercent(product: Product): number | null {
   if (!product.comparePriceCHF || product.comparePriceCHF <= product.priceCHF) return null;
-  return Math.floor(
-    ((product.comparePriceCHF - product.priceCHF) / product.comparePriceCHF) * 100,
-  );
+  return Math.floor(((product.comparePriceCHF - product.priceCHF) / product.comparePriceCHF) * 100);
 }
 
 /** Whether the product can be bought anywhere. */

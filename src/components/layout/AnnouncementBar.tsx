@@ -32,9 +32,9 @@ export function AnnouncementBar() {
   if (dismissed) return null;
 
   return (
-    <div className="relative z-40 border-b border-edge bg-slab-sunk">
+    <div className="border-edge bg-slab-sunk relative z-40 border-b">
       <Container className="flex h-9 items-center justify-center gap-3">
-        <p className="truncate text-center font-mono text-mono-s uppercase text-mute">
+        <p className="text-mono-s text-mute truncate text-center font-mono uppercase">
           {t('announcement.shipping', { threshold: site.shipping.freeThreshold })}
         </p>
         <button
@@ -43,7 +43,7 @@ export function AnnouncementBar() {
             window.localStorage.setItem(STORAGE_KEY, '1');
             setDismissed(true);
           }}
-          className="absolute right-3 grid h-6 w-6 place-items-center rounded-sm text-mute transition-colors duration-quick hover:text-bone"
+          className="text-mute duration-quick hover:text-bone absolute right-3 grid h-6 w-6 place-items-center rounded-sm transition-colors"
         >
           <Icon name="close" className="h-3.5 w-3.5" strokeWidth={2} />
           <span className="sr-only">{t('a11y.dismissAnnouncement')}</span>

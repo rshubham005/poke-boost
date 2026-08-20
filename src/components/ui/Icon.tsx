@@ -85,9 +85,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <path d="M8 10.5V7.8a4 4 0 118 0v2.7" />
     </>
   ),
-  star: (
-    <path d="M12 3.5l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.9l6-.8z" />
-  ),
+  star: <path d="M12 3.5l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.9l6-.8z" />,
   sliders: (
     <>
       <path d="M4 8h10M18 8h2M4 16h4M12 16h8" />

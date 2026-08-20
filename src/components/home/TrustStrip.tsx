@@ -26,8 +26,8 @@ const ICONS: Record<string, IconName> = {
 function TrustItem({ id, label }: { id: string; label: string }) {
   return (
     <span className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
-      <Icon name={ICONS[id] ?? 'check'} className="h-4 w-4 text-accent" />
-      <span className="font-mono text-mono-s uppercase text-bone">{label}</span>
+      <Icon name={ICONS[id] ?? 'check'} className="text-accent h-4 w-4" />
+      <span className="text-mono-s text-bone font-mono uppercase">{label}</span>
     </span>
   );
 }
@@ -36,14 +36,14 @@ export function TrustStrip() {
   const { t } = useTranslation();
 
   return (
-    <section aria-label={t('home.trust.label')} className="border-y border-edge bg-slab-sunk">
+    <section aria-label={t('home.trust.label')} className="border-edge bg-slab-sunk border-y">
       {/* Desktop: divided row */}
       <Container className="hidden md:block">
-        <ul className="grid grid-cols-2 divide-x divide-edge lg:grid-cols-4">
+        <ul className="divide-edge grid grid-cols-2 divide-x lg:grid-cols-4">
           {site.trust.map((item) => (
             <li key={item.id} className="flex flex-col gap-1 px-6 py-6 first:pl-0 last:pr-0">
               <TrustItem id={item.id} label={t(`home.trust.${item.id}.label`)} />
-              <span className="pl-6.5 text-body-s text-mute">
+              <span className="text-body-s text-mute pl-6.5">
                 {t(`home.trust.${item.id}.detail`)}
               </span>
             </li>
@@ -64,11 +64,7 @@ export function TrustStrip() {
           <Marquee velocity={18} numCopies={4}>
             <span className="flex items-center gap-8 pr-8">
               {site.trust.map((item) => (
-                <TrustItem
-                  key={item.id}
-                  id={item.id}
-                  label={t(`home.trust.${item.id}.label`)}
-                />
+                <TrustItem key={item.id} id={item.id} label={t(`home.trust.${item.id}.label`)} />
               ))}
             </span>
           </Marquee>

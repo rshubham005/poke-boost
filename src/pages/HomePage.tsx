@@ -87,13 +87,13 @@ export default function HomePage() {
       {/* 11 */}
       <section
         aria-labelledby="home-newsletter-heading"
-        className="border-t border-edge bg-slab-sunk py-section"
+        className="border-edge bg-slab-sunk py-section border-t"
       >
         <Container className="max-w-3xl text-center">
           <h2 id="home-newsletter-heading" className="text-display-l text-bone">
             {t('footer.newsletterHeading')}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-body text-mute">{t('footer.newsletterBody')}</p>
+          <p className="text-body text-mute mx-auto mt-4 max-w-xl">{t('footer.newsletterBody')}</p>
           <div className="mx-auto mt-8 max-w-md">
             <NewsletterForm />
           </div>

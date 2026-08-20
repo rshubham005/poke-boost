@@ -45,7 +45,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
         aria-label={t('a11y.closeMenu')}
         onClick={onClose}
         tabIndex={-1}
-        className="fixed inset-0 cursor-default bg-ink/80 backdrop-blur-sm"
+        className="bg-ink/80 fixed inset-0 cursor-default backdrop-blur-sm"
       />
 
       <div
@@ -54,17 +54,17 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
         aria-modal="true"
         aria-label={t('a11y.mainNavigation')}
         tabIndex={-1}
-        className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-edge bg-ink shadow-panel"
+        className="border-edge bg-ink shadow-panel absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l"
       >
         {/* Header row */}
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-edge px-5">
+        <div className="border-edge flex h-16 shrink-0 items-center justify-between border-b px-5">
           <Link to={PATHS.home} onClick={onClose} className="rounded-sm">
             <Logo />
           </Link>
           <button
             type="button"
             onClick={onClose}
-            className="grid h-9 w-9 place-items-center rounded-sm text-bone transition-colors duration-quick hover:text-accent"
+            className="text-bone duration-quick hover:text-accent grid h-9 w-9 place-items-center rounded-sm transition-colors"
           >
             <Icon name="close" />
             <span className="sr-only">{t('a11y.closeMenu')}</span>
@@ -73,11 +73,11 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
 
         <div className="flex-1 overflow-y-auto overscroll-contain">
           {/* Search trigger */}
-          <div className="border-b border-edge p-5">
+          <div className="border-edge border-b p-5">
             <button
               type="button"
               onClick={onOpenSearch}
-              className="flex h-11 w-full items-center gap-3 rounded-md border border-edge-strong bg-slab px-3 text-left text-body-s text-mute transition-colors duration-quick hover:border-accent"
+              className="border-edge-strong bg-slab text-body-s text-mute duration-quick hover:border-accent flex h-11 w-full items-center gap-3 rounded-md border px-3 text-left transition-colors"
             >
               <Icon name="search" className="h-[18px] w-[18px]" />
               {t('search.placeholder')}
@@ -86,7 +86,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
 
           {/* Category accordion */}
           <nav aria-label={t('a11y.mainNavigation')}>
-            <ul className="divide-y divide-edge border-b border-edge">
+            <ul className="divide-edge border-edge divide-y border-b">
               {sortedCategories.map((category) => {
                 const isExpanded = expanded === category.slug;
                 const panelId = `drawer-panel-${category.slug}`;
@@ -97,7 +97,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
                       <Link
                         to={PATHS.category(category.slug)}
                         onClick={onClose}
-                        className="flex-1 px-5 py-4 text-title text-bone transition-colors duration-quick hover:text-accent"
+                        className="text-title text-bone duration-quick hover:text-accent flex-1 px-5 py-4 transition-colors"
                       >
                         {t(`categories.${category.slug}`)}
                       </Link>
@@ -106,12 +106,12 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
                         aria-expanded={isExpanded}
                         aria-controls={panelId}
                         onClick={() => setExpanded(isExpanded ? null : category.slug)}
-                        className="grid w-14 shrink-0 place-items-center border-l border-edge text-mute transition-colors duration-quick hover:text-bone"
+                        className="border-edge text-mute duration-quick hover:text-bone grid w-14 shrink-0 place-items-center border-l transition-colors"
                       >
                         <Icon
                           name="chevron-down"
                           className={cn(
-                            'transition-transform duration-quick',
+                            'duration-quick transition-transform',
                             isExpanded && 'rotate-180',
                           )}
                         />
@@ -123,7 +123,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
 
                     {isExpanded && (
                       <div id={panelId} className="bg-slab-sunk px-5 py-4">
-                        <p className="mb-2 font-mono text-mono-s uppercase text-mute">
+                        <p className="text-mono-s text-mute mb-2 font-mono uppercase">
                           {t('nav.allCategories')}
                         </p>
                         <ul className="mb-4 space-y-0.5">
@@ -132,7 +132,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
                               <Link
                                 to={`${PATHS.category(category.slug)}?sub=${encodeURIComponent(sub.label)}`}
                                 onClick={onClose}
-                                className="block rounded-sm py-1.5 text-body-s text-bone transition-colors duration-quick hover:text-accent"
+                                className="text-body-s text-bone duration-quick hover:text-accent block rounded-sm py-1.5 transition-colors"
                               >
                                 {sub.label}
                               </Link>
@@ -140,7 +140,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
                           ))}
                         </ul>
 
-                        <p className="mb-2 font-mono text-mono-s uppercase text-mute">
+                        <p className="text-mono-s text-mute mb-2 font-mono uppercase">
                           {t('nav.shopByLanguage')}
                         </p>
                         <ul className="flex flex-wrap gap-1.5">
@@ -149,7 +149,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
                               <Link
                                 to={`${PATHS.category(category.slug)}?lang=${language}`}
                                 onClick={onClose}
-                                className="block rounded-pill border border-edge px-2.5 py-1 font-mono text-mono-s uppercase text-mute transition-colors duration-quick hover:border-edge-strong hover:text-bone"
+                                className="rounded-pill border-edge text-mono-s text-mute duration-quick hover:border-edge-strong hover:text-bone block border px-2.5 py-1 font-mono uppercase transition-colors"
                               >
                                 {language}
                               </Link>
@@ -164,7 +164,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
             </ul>
 
             {/* Flat links */}
-            <ul className="divide-y divide-edge border-b border-edge">
+            <ul className="divide-edge border-edge divide-y border-b">
               {[
                 { to: PATHS.shop, label: t('nav.shop') },
                 { to: PATHS.whereToBuy, label: t('nav.whereToBuy') },
@@ -176,7 +176,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
                   <Link
                     to={link.to}
                     onClick={onClose}
-                    className="block px-5 py-3.5 text-body text-mute transition-colors duration-quick hover:text-bone"
+                    className="text-body text-mute duration-quick hover:text-bone block px-5 py-3.5 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -187,9 +187,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
 
           {/* Outbound CTAs — the "where to buy" seam, present even in the drawer */}
           <div className="space-y-2 p-5">
-            <p className="mb-3 font-mono text-mono-s uppercase text-mute">
-              {t('nav.whereToBuy')}
-            </p>
+            <p className="text-mono-s text-mute mb-3 font-mono uppercase">{t('nav.whereToBuy')}</p>
             <Button href={site.storefronts.cardmarket.url} variant="primary" size="md" block>
               {t('actions.buyOnCardmarket')}
             </Button>
@@ -200,13 +198,13 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
         </div>
 
         {/* Footer row */}
-        <div className="flex shrink-0 items-center justify-between border-t border-edge px-5 py-3">
+        <div className="border-edge flex shrink-0 items-center justify-between border-t px-5 py-3">
           <LanguageSwitcher variant="inline" />
           <a
             href={site.social.instagram.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="grid h-9 w-9 place-items-center rounded-sm text-mute transition-colors duration-quick hover:text-bone"
+            className="text-mute duration-quick hover:text-bone grid h-9 w-9 place-items-center rounded-sm transition-colors"
           >
             <Icon name="instagram" className="h-[18px] w-[18px]" />
             <span className="sr-only">

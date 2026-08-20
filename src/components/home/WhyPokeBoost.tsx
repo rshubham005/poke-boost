@@ -34,17 +34,13 @@ export function WhyPokeBoost() {
         {CARDS.map((card, index) => (
           <li key={card.id}>
             <Reveal index={index} className="h-full">
-              <article className="flex h-full flex-col rounded-lg border border-edge bg-slab p-6">
-                <Icon name={card.icon} className="h-6 w-6 text-accent" />
+              <article className="border-edge bg-slab flex h-full flex-col rounded-lg border p-6">
+                <Icon name={card.icon} className="text-accent h-6 w-6" />
 
-                <h3 className="mt-5 text-display-m text-bone">
-                  {t(`home.why.${card.id}.title`)}
-                </h3>
-                <p className="mt-3 flex-1 text-body-s text-mute">
-                  {t(`home.why.${card.id}.body`)}
-                </p>
+                <h3 className="text-display-m text-bone mt-5">{t(`home.why.${card.id}.title`)}</h3>
+                <p className="text-body-s text-mute mt-3 flex-1">{t(`home.why.${card.id}.body`)}</p>
 
-                <p className="mt-6 border-t border-edge pt-4 font-mono text-mono-s uppercase text-accent">
+                <p className="border-edge text-mono-s text-accent mt-6 border-t pt-4 font-mono uppercase">
                   {t(`home.why.${card.id}.stat`)}
                 </p>
               </article>

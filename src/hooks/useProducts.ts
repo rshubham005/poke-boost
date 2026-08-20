@@ -128,10 +128,7 @@ export function useProducts(options: UseProductsOptions = {}): UseProductsResult
     return raw && SORT_KEYS.includes(raw) ? raw : 'newest';
   }, [searchParams]);
 
-  const results = useMemo(
-    () => queryCatalogue(source, filters, sort),
-    [source, filters, sort],
-  );
+  const results = useMemo(() => queryCatalogue(source, filters, sort), [source, filters, sort]);
 
   /** Write params, dropping empty ones so the URL stays clean. */
   const update = useCallback(

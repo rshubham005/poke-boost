@@ -44,7 +44,7 @@ export function BestSellers() {
         </Button>
       }
     >
-      <ol className="divide-y divide-edge border-y border-edge">
+      <ol className="divide-edge border-edge divide-y border-y">
         {bestSellers.map((product, index) => {
           const savings = savingsPercent(product);
 
@@ -53,12 +53,12 @@ export function BestSellers() {
               <Reveal index={index}>
                 <Link
                   to={PATHS.product(product.slug)}
-                  className="group flex items-center gap-4 py-4 focus-ring-slab sm:gap-6"
+                  className="group focus-ring-slab flex items-center gap-4 py-4 sm:gap-6"
                 >
                   {/* Rank — the information a rail cannot express. */}
                   <span
                     aria-hidden="true"
-                    className="w-7 shrink-0 font-mono text-mono-m tabular-nums text-accent sm:w-9"
+                    className="text-mono-m text-accent w-7 shrink-0 font-mono tabular-nums sm:w-9"
                   >
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -72,10 +72,10 @@ export function BestSellers() {
                   />
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-title text-bone transition-colors duration-quick group-hover:text-accent">
+                    <h3 className="text-title text-bone duration-quick group-hover:text-accent truncate transition-colors">
                       {product.name}
                     </h3>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-mono-s uppercase text-mute">
+                    <p className="text-mono-s text-mute mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono uppercase">
                       {product.setCode && <span>{product.setCode}</span>}
                       {product.language && (
                         <>
@@ -99,11 +99,11 @@ export function BestSellers() {
                   </div>
 
                   <div className="shrink-0 text-right">
-                    <p className="font-mono text-price text-bone">
+                    <p className="text-price text-bone font-mono">
                       {formatPrice(product.priceCHF)}
                     </p>
                     {savings !== null && (
-                      <p className="mt-0.5 font-mono text-mono-s uppercase text-hot">
+                      <p className="text-mono-s text-hot mt-0.5 font-mono uppercase">
                         {t('common.save', { percent: savings })}
                       </p>
                     )}
@@ -111,7 +111,7 @@ export function BestSellers() {
 
                   <Icon
                     name="chevron-right"
-                    className="hidden h-4 w-4 shrink-0 text-faint transition-[color,transform] duration-quick group-hover:translate-x-0.5 group-hover:text-accent md:block"
+                    className="text-faint duration-quick group-hover:text-accent hidden h-4 w-4 shrink-0 transition-[color,transform] group-hover:translate-x-0.5 md:block"
                   />
                 </Link>
               </Reveal>

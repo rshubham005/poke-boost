@@ -52,8 +52,7 @@ export function formatMonthYear(iso: string, locale = 'en-GB'): string {
  * there is no dangerouslySetInnerHTML anywhere in the codebase.
  */
 export type MarkdownBlock =
-  | { type: 'paragraph'; spans: MarkdownSpan[] }
-  | { type: 'list'; items: MarkdownSpan[][] };
+  { type: 'paragraph'; spans: MarkdownSpan[] } | { type: 'list'; items: MarkdownSpan[][] };
 
 export type MarkdownSpan = { text: string; bold: boolean };
 
@@ -105,9 +104,5 @@ export function truncate(value: string, max: number): string {
 
 /** Strip markdown syntax for use in meta tags and JSON-LD. */
 export function plainText(source: string): string {
-  return source
-    .replace(/\*\*/g, '')
-    .replace(/^- /gm, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return source.replace(/\*\*/g, '').replace(/^- /gm, '').replace(/\s+/g, ' ').trim();
 }

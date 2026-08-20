@@ -34,39 +34,39 @@ export function GradedSpotlight() {
   return (
     <section
       aria-labelledby="graded-spotlight-heading"
-      className="border-y border-edge bg-slab-sunk py-section"
+      className="border-edge bg-slab-sunk py-section border-y"
     >
       <Container>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-14">
           <div className="max-w-2xl">
-            <p className="mb-3 font-mono text-mono-s uppercase text-accent">
+            <p className="text-mono-s text-accent mb-3 font-mono uppercase">
               {t('home.graded.eyebrow')}
             </p>
             <h2 id="graded-spotlight-heading" className="text-display-l text-bone">
               {t('home.graded.title')}
             </h2>
-            <p className="mt-4 text-body text-mute">{t('home.graded.lede')}</p>
+            <p className="text-body text-mute mt-4">{t('home.graded.lede')}</p>
           </div>
           <Button to={PATHS.category('graded')} variant="ghost" className="shrink-0">
             {t('actions.seeAllGraded')}
           </Button>
         </div>
 
-        <ul className="scrollbar-none -mx-gutter flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
+        <ul className="-mx-gutter px-gutter flex snap-x snap-mandatory scrollbar-none gap-4 overflow-x-auto pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
           {gradedSpotlight.map((product, index) => (
             <li key={product.id} className="w-[17rem] shrink-0 snap-start md:w-auto">
               <Reveal index={index}>
-                <article className="group flex h-full flex-col rounded-slab border border-edge-strong bg-slab shadow-slab">
+                <article className="group rounded-slab border-edge-strong bg-slab shadow-slab flex h-full flex-col border">
                   {/* Slab label header — larger and louder than on a grid card. */}
-                  <div className="flex h-10 items-center justify-between gap-2 rounded-t-slab border-b border-edge bg-slab-sunk px-3.5">
-                    <span className="font-mono text-mono-s uppercase text-mute">
+                  <div className="rounded-t-slab border-edge bg-slab-sunk flex h-10 items-center justify-between gap-2 border-b px-3.5">
+                    <span className="text-mono-s text-mute font-mono uppercase">
                       {product.setCode}
-                      <span aria-hidden="true" className="mx-1.5 text-faint">
+                      <span aria-hidden="true" className="text-faint mx-1.5">
                         ·
                       </span>
                       {product.language}
                     </span>
-                    <span className="font-mono text-mono-m uppercase text-accent">
+                    <span className="text-mono-m text-accent font-mono uppercase">
                       {product.grading?.company} {product.grading?.grade}
                     </span>
                   </div>
@@ -81,7 +81,7 @@ export function GradedSpotlight() {
                   </div>
 
                   <div className="flex flex-1 flex-col gap-2.5 p-4">
-                    <h3 className="line-clamp-2 text-title text-bone">
+                    <h3 className="text-title text-bone line-clamp-2">
                       <Link
                         to={PATHS.product(product.slug)}
                         className="focus-ring-slab after:absolute after:inset-0 after:content-['']"
@@ -93,17 +93,17 @@ export function GradedSpotlight() {
                     {/* Cert number gets its own line — it is the trust artefact. */}
                     {product.grading?.certNumber && (
                       <dl className="flex items-baseline gap-2">
-                        <dt className="font-mono text-mono-s uppercase text-faint">
+                        <dt className="text-mono-s text-faint font-mono uppercase">
                           {t('home.graded.cert')}
                         </dt>
-                        <dd className="font-mono text-mono-m text-mute">
+                        <dd className="text-mono-m text-mute font-mono">
                           {product.grading.certNumber}
                         </dd>
                       </dl>
                     )}
 
                     <div className="mt-auto flex items-baseline justify-between gap-3 pt-1">
-                      <span className="font-mono text-price text-bone">
+                      <span className="text-price text-bone font-mono">
                         {formatPrice(product.priceCHF)}
                       </span>
                       <Pill tone={AVAILABILITY_TONE[product.availability]}>
@@ -117,7 +117,7 @@ export function GradedSpotlight() {
           ))}
         </ul>
 
-        <p className="mt-8 max-w-2xl font-mono text-mono-s uppercase text-faint">
+        <p className="text-mono-s text-faint mt-8 max-w-2xl font-mono uppercase">
           {t('home.graded.footnote')}
         </p>
       </Container>

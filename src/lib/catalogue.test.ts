@@ -279,7 +279,8 @@ describe('relatedProducts', () => {
   it('prefers the same set code', () => {
     const related = relatedProducts(products, product);
     const sameSet = products.filter(
-      (p) => p.id !== product.id && p.category === product.category && p.setCode === product.setCode,
+      (p) =>
+        p.id !== product.id && p.category === product.category && p.setCode === product.setCode,
     );
     if (sameSet.length > 0) {
       expect(related[0].setCode).toBe(product.setCode);

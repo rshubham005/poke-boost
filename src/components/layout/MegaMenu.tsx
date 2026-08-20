@@ -39,28 +39,28 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
       id={id}
       className={cn(
         'absolute inset-x-0 top-full z-40',
-        'border-b border-edge bg-ink/98 backdrop-blur-xl',
+        'border-edge bg-ink/98 border-b backdrop-blur-xl',
         'shadow-panel',
       )}
     >
       <Container className="grid gap-8 py-8 lg:grid-cols-[1.1fr_1fr_0.8fr_1fr] lg:gap-10">
         {/* Level 1 — the category itself */}
         <div>
-          <p className="mb-4 font-mono text-mono-s uppercase text-accent">{t('nav.featured')}</p>
+          <p className="text-mono-s text-accent mb-4 font-mono uppercase">{t('nav.featured')}</p>
           <Link
             to={PATHS.category(category.slug)}
             onClick={onNavigate}
             className="group/link block"
           >
-            <span className="text-display-m text-bone transition-colors duration-quick group-hover/link:text-accent">
+            <span className="text-display-m text-bone duration-quick group-hover/link:text-accent transition-colors">
               {t(`categories.${category.slug}`)}
             </span>
           </Link>
-          <p className="mt-3 max-w-xs text-body-s text-mute">{category.blurb}</p>
+          <p className="text-body-s text-mute mt-3 max-w-xs">{category.blurb}</p>
           <Link
             to={PATHS.category(category.slug)}
             onClick={onNavigate}
-            className="mt-4 inline-flex items-center gap-1.5 font-mono text-mono-s uppercase text-bone transition-colors duration-quick hover:text-accent"
+            className="text-mono-s text-bone duration-quick hover:text-accent mt-4 inline-flex items-center gap-1.5 font-mono uppercase transition-colors"
           >
             {t('common.viewAll')}
             <Icon name="arrow-right" className="h-3.5 w-3.5" />
@@ -69,18 +69,18 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
 
         {/* Level 2 — subcategories */}
         <div>
-          <p className="mb-4 font-mono text-mono-s uppercase text-mute">{t('nav.allCategories')}</p>
+          <p className="text-mono-s text-mute mb-4 font-mono uppercase">{t('nav.allCategories')}</p>
           <ul className="space-y-1">
             {category.subcategories.map((sub) => (
               <li key={sub.label}>
                 <Link
                   to={`${PATHS.category(category.slug)}?sub=${encodeURIComponent(sub.label)}`}
                   onClick={onNavigate}
-                  className="flex items-baseline gap-2 rounded-sm py-1 text-body-s text-bone transition-colors duration-quick hover:text-accent"
+                  className="text-body-s text-bone duration-quick hover:text-accent flex items-baseline gap-2 rounded-sm py-1 transition-colors"
                 >
                   {sub.label}
                   {sub.setCodes && (
-                    <span className="font-mono text-mono-s uppercase text-faint">
+                    <span className="text-mono-s text-faint font-mono uppercase">
                       {sub.setCodes.slice(0, 2).join(' ')}
                     </span>
                   )}
@@ -92,7 +92,7 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
 
         {/* Level 3 — card language */}
         <div>
-          <p className="mb-4 font-mono text-mono-s uppercase text-mute">
+          <p className="text-mono-s text-mute mb-4 font-mono uppercase">
             {t('nav.shopByLanguage')}
           </p>
           <ul className="space-y-1">
@@ -101,9 +101,9 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
                 <Link
                   to={`${PATHS.category(category.slug)}?lang=${language}`}
                   onClick={onNavigate}
-                  className="flex items-baseline gap-2.5 rounded-sm py-1 text-body-s text-bone transition-colors duration-quick hover:text-accent"
+                  className="text-body-s text-bone duration-quick hover:text-accent flex items-baseline gap-2.5 rounded-sm py-1 transition-colors"
                 >
-                  <span className="w-6 font-mono text-mono-s uppercase text-faint">{language}</span>
+                  <span className="text-mono-s text-faint w-6 font-mono uppercase">{language}</span>
                   {t(`languages.${language}`)}
                 </Link>
               </li>
@@ -113,13 +113,13 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
 
         {/* Feature slot */}
         <div>
-          <Link to={PATHS.category(category.slug)} onClick={onNavigate} className="group/feat block">
-            <ImageSlot
-              {...slot(category.tileImageSlot)}
-              className="rounded-md"
-              sizes="240px"
-            />
-            <p className="mt-3 font-mono text-mono-s uppercase text-mute">
+          <Link
+            to={PATHS.category(category.slug)}
+            onClick={onNavigate}
+            className="group/feat block"
+          >
+            <ImageSlot {...slot(category.tileImageSlot)} className="rounded-md" sizes="240px" />
+            <p className="text-mono-s text-mute mt-3 font-mono uppercase">
               {t(`categories.${category.slug}`)}
             </p>
           </Link>

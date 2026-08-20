@@ -180,6 +180,13 @@
     scroll-behavior: auto;
   }
 
+  /* Scroll reveals must land visible, not merely finish instantly — see
+     src/components/ui/Reveal.tsx. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -205,5 +212,21 @@
 @media (min-width: 90rem) {
   :root {
     --spacing-gutter: 2.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * PRINT — reveals must not print blank. A page saved to PDF has never
+ * scrolled, so every scroll-triggered element is still at opacity 0.
+ * ------------------------------------------------------------------- */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .holo-sheen::after,
+  .holo-sheen-idle::after {
+    display: none;
   }
 }

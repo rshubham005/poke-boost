@@ -84,9 +84,9 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-base ease-out-soft',
+          'duration-base ease-out-soft sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter]',
           scrolled || openCategory
-            ? 'border-b border-edge bg-ink/85 backdrop-blur-xl'
+            ? 'border-edge bg-ink/85 border-b backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent',
         )}
         onMouseLeave={scheduleClose}
@@ -120,7 +120,7 @@ export function SiteHeader() {
                       onFocus={() => openMenu(category.slug)}
                       className={({ isActive }) =>
                         cn(
-                          'flex h-10 items-center gap-1 rounded-sm px-3 text-body-s transition-colors duration-quick',
+                          'text-body-s duration-quick flex h-10 items-center gap-1 rounded-sm px-3 transition-colors',
                           isActive || isOpen ? 'text-accent' : 'text-bone hover:text-accent',
                         )
                       }
@@ -129,7 +129,7 @@ export function SiteHeader() {
                       <Icon
                         name="chevron-down"
                         className={cn(
-                          'h-3 w-3 transition-transform duration-quick',
+                          'duration-quick h-3 w-3 transition-transform',
                           isOpen && 'rotate-180',
                         )}
                       />
@@ -138,12 +138,12 @@ export function SiteHeader() {
                 );
               })}
 
-              <li className="ml-2 border-l border-edge pl-2">
+              <li className="border-edge ml-2 border-l pl-2">
                 <NavLink
                   to={PATHS.whereToBuy}
                   className={({ isActive }) =>
                     cn(
-                      'flex h-10 items-center rounded-sm px-3 text-body-s transition-colors duration-quick',
+                      'text-body-s duration-quick flex h-10 items-center rounded-sm px-3 transition-colors',
                       isActive ? 'text-accent' : 'text-bone hover:text-accent',
                     )
                   }
@@ -156,7 +156,7 @@ export function SiteHeader() {
                   to={PATHS.about}
                   className={({ isActive }) =>
                     cn(
-                      'flex h-10 items-center rounded-sm px-3 text-body-s transition-colors duration-quick',
+                      'text-body-s duration-quick flex h-10 items-center rounded-sm px-3 transition-colors',
                       isActive ? 'text-accent' : 'text-bone hover:text-accent',
                     )
                   }
@@ -172,10 +172,10 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 items-center gap-2 rounded-sm px-2 text-mute transition-colors duration-quick hover:text-bone"
+              className="text-mute duration-quick hover:text-bone flex h-9 items-center gap-2 rounded-sm px-2 transition-colors"
             >
               <Icon name="search" className="h-[18px] w-[18px]" />
-              <kbd className="hidden rounded-xs border border-edge px-1.5 py-0.5 font-mono text-mono-s text-faint xl:inline-block">
+              <kbd className="border-edge text-mono-s text-faint hidden rounded-xs border px-1.5 py-0.5 font-mono xl:inline-block">
                 ⌘K
               </kbd>
               <span className="sr-only">{t('a11y.openSearch')}</span>
@@ -187,7 +187,7 @@ export function SiteHeader() {
               href={site.social.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-9 w-9 place-items-center rounded-sm text-mute transition-colors duration-quick hover:text-bone sm:grid"
+              className="text-mute duration-quick hover:text-bone hidden h-9 w-9 place-items-center rounded-sm transition-colors sm:grid"
             >
               <Icon name="instagram" className="h-[18px] w-[18px]" />
               <span className="sr-only">
@@ -198,7 +198,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="grid h-9 w-9 place-items-center rounded-sm text-bone transition-colors duration-quick hover:text-accent lg:hidden"
+              className="text-bone duration-quick hover:text-accent grid h-9 w-9 place-items-center rounded-sm transition-colors lg:hidden"
             >
               <Icon name="menu" />
               <span className="sr-only">{t('a11y.openMenu')}</span>

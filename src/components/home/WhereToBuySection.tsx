@@ -40,22 +40,22 @@ export function WhereToBuySection() {
           return (
             <li key={storefront.name}>
               <Reveal index={index} className="h-full">
-                <article className="flex h-full flex-col rounded-lg border border-edge-strong bg-ink p-6 md:p-8">
+                <article className="border-edge-strong bg-ink flex h-full flex-col rounded-lg border p-6 md:p-8">
                   <ImageSlot
                     {...slot(storefront.imageSlot)}
                     className="w-40 rounded-sm"
                     sizes="160px"
                   />
 
-                  <h3 className="mt-6 text-display-m text-bone">{storefront.name}</h3>
-                  <p className="mt-3 text-body text-mute">{t(`home.whereToBuy.${key}.expect`)}</p>
+                  <h3 className="text-display-m text-bone mt-6">{storefront.name}</h3>
+                  <p className="text-body text-mute mt-3">{t(`home.whereToBuy.${key}.expect`)}</p>
 
                   <ul className="mt-6 flex-1 space-y-2.5">
                     {storefront.strengths.map((strength, strengthIndex) => (
                       <li key={strength} className="flex items-start gap-2.5">
                         <Icon
                           name="check"
-                          className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                          className="text-accent mt-0.5 h-4 w-4 shrink-0"
                           strokeWidth={2}
                         />
                         <span className="text-body-s text-bone">

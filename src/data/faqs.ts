@@ -30,7 +30,11 @@ export const FAQ_TOPICS: { id: FaqTopic; label: string; blurb: string }[] = [
     label: 'Condition & grading',
     blurb: 'How we assess cards and what the grades mean.',
   },
-  { id: 'authenticity', label: 'Authenticity', blurb: 'Where stock comes from and how to verify it.' },
+  {
+    id: 'authenticity',
+    label: 'Authenticity',
+    blurb: 'Where stock comes from and how to verify it.',
+  },
   { id: 'returns', label: 'Returns', blurb: 'What happens when something is wrong.' },
 ];
 

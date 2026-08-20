@@ -48,7 +48,10 @@ export function Seo({
   const routePath = path ?? location.pathname;
   const canonical = `${site.url}${routePath === '/' ? '' : routePath}`;
 
-  const fullTitle = title === site.name ? title : `${title} — ${site.name}`;
+  // Don't append the brand to a title that already names it — the home page
+  // passes a title that leads with "PokéBoost", and suffixing gave us
+  // "PokéBoost — … — PokéBoost".
+  const fullTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
   const metaDescription = truncate(description, 158);
   const image = ogImage?.startsWith('http')
     ? ogImage

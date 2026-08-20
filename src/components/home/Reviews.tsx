@@ -30,7 +30,7 @@ function Stars({ rating }: { rating: number }) {
           key={value}
           name="star"
           filled={value <= rating}
-          className={value <= rating ? 'h-3.5 w-3.5 text-accent' : 'h-3.5 w-3.5 text-edge-strong'}
+          className={value <= rating ? 'text-accent h-3.5 w-3.5' : 'text-edge-strong h-3.5 w-3.5'}
         />
       ))}
     </span>
@@ -49,11 +49,11 @@ export function Reviews() {
       action={
         <p className="flex items-center gap-3">
           <Stars rating={Math.round(averageRating)} />
-          <span className="font-mono text-mono-m text-bone">
+          <span className="text-mono-m text-bone font-mono">
             {averageRating.toFixed(1)}
             <span className="text-faint"> / 5</span>
           </span>
-          <span className="font-mono text-mono-s uppercase text-mute">
+          <span className="text-mono-s text-mute font-mono uppercase">
             {t('home.reviews.count', { count: reviewCount })}
           </span>
         </p>
@@ -63,25 +63,27 @@ export function Reviews() {
         {reviews.map((review, index) => (
           <li key={review.id} className="mb-4 break-inside-avoid">
             <Reveal index={index}>
-              <figure className="rounded-lg border border-edge bg-slab p-5">
+              <figure className="border-edge bg-slab rounded-lg border p-5">
                 <div className="flex items-center justify-between gap-3">
                   <Stars rating={review.rating} />
-                  <span className="font-mono text-mono-s uppercase text-faint">
+                  <span className="text-mono-s text-faint font-mono uppercase">
                     {review.source}
                   </span>
                 </div>
 
-                <blockquote className="mt-4 text-body-s text-bone">{review.body}</blockquote>
+                <blockquote className="text-body-s text-bone mt-4">{review.body}</blockquote>
 
-                <figcaption className="mt-4 border-t border-edge pt-3">
-                  <span className="sr-only">{t('home.reviews.ratedBy', { rating: review.rating })} </span>
+                <figcaption className="border-edge mt-4 border-t pt-3">
+                  <span className="sr-only">
+                    {t('home.reviews.ratedBy', { rating: review.rating })}{' '}
+                  </span>
                   <span className="text-body-s text-bone">{review.author}</span>
-                  <span className="mt-0.5 block font-mono text-mono-s uppercase text-mute">
+                  <span className="text-mono-s text-mute mt-0.5 block font-mono uppercase">
                     {review.location && `${review.location} · `}
                     {formatMonthYear(review.date)}
                   </span>
                   {review.product && (
-                    <span className="mt-1.5 block truncate font-mono text-mono-s uppercase text-faint">
+                    <span className="text-mono-s text-faint mt-1.5 block truncate font-mono uppercase">
                       {review.product}
                     </span>
                   )}

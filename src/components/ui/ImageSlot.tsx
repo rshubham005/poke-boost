@@ -44,6 +44,11 @@ export interface ImageSlotProps {
   imageClassName?: string;
   /** Decorative images are hidden from assistive tech. */
   decorative?: boolean;
+  /**
+   * Fill the positioned parent instead of holding its own aspect ratio.
+   * Used by grid tiles whose height comes from the grid track, not the image.
+   */
+  fill?: boolean;
 }
 
 export function ImageSlot({
@@ -61,6 +66,7 @@ export function ImageSlot({
   className,
   imageClassName,
   decorative = false,
+  fill = false,
 }: ImageSlotProps) {
   // Alt text falls back through the manifest so placeholders are never unlabelled.
   const altText = decorative ? '' : (alt ?? intent ?? label);
@@ -69,8 +75,8 @@ export function ImageSlot({
     return (
       <div
         data-image-slot={id}
-        className={cn('bg-slab relative overflow-hidden', className)}
-        style={{ aspectRatio: ratio }}
+        className={cn('bg-slab overflow-hidden', fill ? 'absolute inset-0' : 'relative', className)}
+        style={fill ? undefined : { aspectRatio: ratio }}
       >
         <img
           src={src}
@@ -97,11 +103,12 @@ export function ImageSlot({
       aria-label={decorative ? undefined : altText}
       aria-hidden={decorative || undefined}
       className={cn(
-        'relative isolate overflow-hidden',
+        'isolate overflow-hidden',
+        fill ? 'absolute inset-0' : 'relative',
         'border-edge bg-slab border border-dashed',
         className,
       )}
-      style={{ aspectRatio: ratio }}
+      style={fill ? undefined : { aspectRatio: ratio }}
     >
       {/* Faint crosshair so empty boxes read as deliberate scaffolding,
           not as a broken image. Purely decorative. */}

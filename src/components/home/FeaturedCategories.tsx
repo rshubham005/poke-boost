@@ -14,26 +14,35 @@ import { PATHS } from '@/routes/paths';
 /**
  * Featured categories — asymmetric grid, deliberately not a plain 3×2.
  *
- * Twelve-column layout at lg:
+ * Twelve columns × three rows at lg, tiling exactly with no gaps:
  *
- *   ┌──────────────┬─────┬─────┐
- *   │ DISPLAYS     │ ETB │ GRA │   displays spans 2 rows (7 cols)
- *   │ 16/9         ├─────┤ DED │   graded spans 2 rows (3 cols, 4/5)
- *   ├───────┬──────┤ BST │     │
- *   │ SING  │ ACC  │     │     │
- *   └───────┴──────┴─────┴─────┘
+ *   ┌───────────────────┬─────────┬─────────┐
+ *   │                   │  ETBs   │         │
+ *   │     DISPLAYS      ├─────────┤ GRADED  │  displays: 6 cols × 2 rows
+ *   │     (6 × 2)       │BOOSTERS │ (3 × 3) │  graded:   3 cols × 3 rows
+ *   ├─────────┬─────────┴─────────┤         │
+ *   │ SINGLES │    ACCESSORIES    │         │
+ *   └─────────┴───────────────────┴─────────┘
  *
- * Below lg it degrades to a two-column grid with the hero tile full width,
- * which keeps the visual hierarchy without the fragile spans.
+ *   row 1: 6 + 3 + 3 = 12    row 2: (6) + 3 + (3) = 12
+ *   row 3: 3 + 6 + (3) = 12
+ *
+ * Three distinct tile sizes, every cell filled. Tile heights come from the
+ * grid track rather than each image's aspect ratio, so ImageSlot runs in
+ * `fill` mode and crops — which is why the manifest asks for images with the
+ * subject centred.
+ *
+ * Below lg it degrades to two columns with the hero tile full width: the same
+ * hierarchy without the fragile spans.
  */
 
 const SPANS: Record<string, string> = {
-  displays: 'lg:col-span-6 lg:row-span-2',
-  etbs: 'lg:col-span-3',
-  boosters: 'lg:col-span-3',
-  singles: 'lg:col-span-3',
-  accessories: 'lg:col-span-3',
-  graded: 'lg:col-span-3 lg:row-span-2 lg:col-start-10 lg:row-start-1',
+  displays: 'col-span-2 lg:col-span-6 lg:row-span-2 lg:col-start-1 lg:row-start-1',
+  etbs: 'lg:col-span-3 lg:col-start-7 lg:row-start-1',
+  boosters: 'lg:col-span-3 lg:col-start-7 lg:row-start-2',
+  singles: 'lg:col-span-3 lg:col-start-1 lg:row-start-3',
+  accessories: 'lg:col-span-6 lg:col-start-4 lg:row-start-3',
+  graded: 'lg:col-span-3 lg:row-span-3 lg:col-start-10 lg:row-start-1',
 };
 
 export function FeaturedCategories() {
@@ -46,64 +55,46 @@ export function FeaturedCategories() {
       title={t('home.categories.title')}
       lede={t('home.categories.lede')}
     >
-      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-12 lg:gap-4">
+      <ul className="grid grid-cols-2 gap-3 lg:auto-rows-[13rem] lg:grid-cols-12 lg:grid-rows-3 lg:gap-4">
         {sortedCategories.map((category, index) => {
           const isHero = category.slug === 'displays';
-          const isTall = category.slug === 'graded';
 
           return (
-            <li
-              key={category.slug}
-              className={cn(
-                index === 0 && 'col-span-2 lg:col-span-6',
-                SPANS[category.slug],
-              )}
-            >
-              <Reveal index={index}>
+            <li key={category.slug} className={cn('min-h-44', SPANS[category.slug])}>
+              <Reveal index={index} className="h-full">
                 <Spotlight className="h-full rounded-lg">
                   <Link
                     to={PATHS.category(category.slug)}
-                    className="group relative block h-full overflow-hidden rounded-lg border border-edge focus-ring-slab"
+                    className="group focus-ring-slab border-edge relative block h-full overflow-hidden rounded-lg border"
                   >
                     <ImageSlot
                       {...slot(category.tileImageSlot)}
+                      fill
                       decorative
                       sizes={
-                        isHero
-                          ? '(max-width: 1024px) 100vw, 46vw'
-                          : '(max-width: 640px) 50vw, 23vw'
+                        isHero ? '(max-width: 1024px) 100vw, 46vw' : '(max-width: 640px) 50vw, 25vw'
                       }
-                      className={cn(
-                        'border-0 transition-transform duration-slow ease-out-soft group-hover:scale-[1.04]',
-                        isHero && 'lg:h-full',
-                        isTall && 'lg:h-full',
-                      )}
-                      imageClassName="h-full"
+                      className="duration-slow ease-out-soft border-0 transition-transform group-hover:scale-[1.04]"
                     />
 
                     {/* Scrim: guarantees the label stays legible over any photo. */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,13,18,0.92)_0%,rgba(11,13,18,0.35)_45%,transparent_75%)]"
+                      className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,13,18,0.94)_0%,rgba(11,13,18,0.4)_45%,transparent_78%)]"
                     />
 
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                       <div className="min-w-0">
-                        <h3
-                          className={cn(
-                            'text-bone',
-                            isHero ? 'text-display-m' : 'text-title',
-                          )}
-                        >
+                        <h3 className={cn('text-bone', isHero ? 'text-display-m' : 'text-title')}>
                           {t(`categories.${category.slug}`)}
                         </h3>
                         {isHero && (
-                          <p className="mt-1.5 max-w-sm text-body-s text-mute">{category.blurb}</p>
+                          <p className="text-body-s text-mute mt-1.5 max-w-sm">{category.blurb}</p>
                         )}
                       </div>
                       <Icon
                         name="arrow-up-right"
-                        className="h-5 w-5 shrink-0 text-mute transition-[color,transform] duration-quick group-hover:-translate-y-0.5 group-hover:text-accent"
+                        className="text-mute duration-quick group-hover:text-accent h-5 w-5 shrink-0 transition-[color,transform] group-hover:-translate-y-0.5"
                       />
                     </div>
                   </Link>

@@ -46,9 +46,7 @@ function useHardwareWebGL(): boolean | null {
       }
 
       const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-      const renderer = debugInfo
-        ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL))
-        : '';
+      const renderer = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)) : '';
 
       const isSoftware = /swiftshader|llvmpipe|software|basic render/i.test(renderer);
       setSupported(!isSoftware);
@@ -83,7 +81,12 @@ export function HeroBackground() {
           <div className="absolute inset-0 opacity-10">
             {/* Palette pulled from the token set, not Aurora's defaults:
                 accent gold, holo violet, edge blue. */}
-            <Aurora colorStops={['#E5A94E', '#C77DFF', '#232A38']} amplitude={0.9} blend={0.55} speed={0.4} />
+            <Aurora
+              colorStops={['#E5A94E', '#C77DFF', '#232A38']}
+              amplitude={0.9}
+              blend={0.55}
+              speed={0.4}
+            />
           </div>
         </Suspense>
       )}

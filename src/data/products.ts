@@ -862,7 +862,7 @@ Acid-free and PVC-free, 66×91mm. These are the sleeves we use for every raw sin
 
 Magnetic closure, 4mm walls. If you are holding sealed product as an investment, a case does two things: it stops UV fading on the box art, and it stops the corners getting knocked in storage. Both are graded on when sealed product is assessed.`,
     specs: {
-      'Fits': 'Standard 36-pack display box',
+      Fits: 'Standard 36-pack display box',
       Material: 'UV-resistant acrylic, 4 mm',
       Closure: 'Magnetic',
       'Internal size': '≈ 150 × 105 × 85 mm',

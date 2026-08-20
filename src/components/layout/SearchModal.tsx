@@ -111,7 +111,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         type="button"
         aria-label={t('a11y.closeSearch')}
         onClick={onClose}
-        className="fixed inset-0 cursor-default bg-ink/85 backdrop-blur-sm"
+        className="bg-ink/85 fixed inset-0 cursor-default backdrop-blur-sm"
         tabIndex={-1}
       />
 
@@ -121,11 +121,11 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         aria-modal="true"
         aria-label={t('common.search')}
         tabIndex={-1}
-        className="relative w-full max-w-2xl overflow-hidden rounded-lg border border-edge-strong bg-slab shadow-panel"
+        className="border-edge-strong bg-slab shadow-panel relative w-full max-w-2xl overflow-hidden rounded-lg border"
       >
         {/* Input row */}
-        <div className="flex items-center gap-3 border-b border-edge px-4">
-          <Icon name="search" className="h-5 w-5 text-mute" />
+        <div className="border-edge flex items-center gap-3 border-b px-4">
+          <Icon name="search" className="text-mute h-5 w-5" />
           <input
             ref={inputRef}
             type="search"
@@ -138,12 +138,12 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t('search.placeholder')}
-            className="h-14 flex-1 bg-transparent text-body text-bone outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden"
+            className="text-body text-bone placeholder:text-faint h-14 flex-1 bg-transparent outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="button"
             onClick={onClose}
-            className="grid h-7 w-7 place-items-center rounded-sm border border-edge font-mono text-mono-s uppercase text-mute transition-colors duration-quick hover:border-edge-strong hover:text-bone"
+            className="border-edge text-mono-s text-mute duration-quick hover:border-edge-strong hover:text-bone grid h-7 w-7 place-items-center rounded-sm border font-mono uppercase transition-colors"
           >
             esc
             <span className="sr-only">{t('a11y.closeSearch')}</span>
@@ -165,8 +165,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           {/* Empty query — suggest categories rather than showing nothing. */}
           {!query && (
             <div className="p-4">
-              <p className="mb-1 text-body-s text-bone">{t('search.startTitle')}</p>
-              <p className="mb-4 text-body-s text-mute">{t('search.startBody')}</p>
+              <p className="text-body-s text-bone mb-1">{t('search.startTitle')}</p>
+              <p className="text-body-s text-mute mb-4">{t('search.startBody')}</p>
               <ul className="flex flex-wrap gap-2">
                 {sortedCategories.map((category) => (
                   <li key={category.slug}>
@@ -176,7 +176,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         onClose();
                         navigate(PATHS.category(category.slug));
                       }}
-                      className="rounded-pill border border-edge px-3 py-1.5 font-mono text-mono-s uppercase text-mute transition-colors duration-quick hover:border-edge-strong hover:text-bone"
+                      className="rounded-pill border-edge text-mono-s text-mute duration-quick hover:border-edge-strong hover:text-bone border px-3 py-1.5 font-mono uppercase transition-colors"
                     >
                       {t(`categories.${category.slug}`)}
                     </button>
@@ -190,7 +190,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           {query && results.length === 0 && (
             <div className="p-6 text-center">
               <p className="text-body text-bone">{t('search.emptyTitle')}</p>
-              <p className="mt-1.5 text-body-s text-mute">{t('search.emptyBody')}</p>
+              <p className="text-body-s text-mute mt-1.5">{t('search.emptyBody')}</p>
             </div>
           )}
 
@@ -199,7 +199,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             <div key={category} role="group" aria-labelledby={`search-group-${category}`}>
               <p
                 id={`search-group-${category}`}
-                className="sticky top-0 z-1 border-b border-edge bg-slab-sunk px-4 py-2 font-mono text-mono-s uppercase text-mute"
+                className="border-edge bg-slab-sunk text-mono-s text-mute sticky top-0 z-1 border-b px-4 py-2 font-mono uppercase"
               >
                 {t(`categories.${category}`)}
               </p>
@@ -219,24 +219,24 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         onClick={() => goTo(product)}
                         onMouseEnter={() => setActiveIndex(index)}
                         className={cn(
-                          'flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors duration-instant',
+                          'duration-instant flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors',
                           isActive ? 'bg-slab-raised' : 'bg-transparent',
                         )}
                       >
-                        <span className="w-16 shrink-0 font-mono text-mono-s uppercase text-accent">
+                        <span className="text-mono-s text-accent w-16 shrink-0 font-mono uppercase">
                           {product.setCode ?? '—'}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-body-s text-bone">
+                          <span className="text-body-s text-bone block truncate">
                             {product.name}
                           </span>
                         </span>
                         {product.language && (
-                          <span className="shrink-0 font-mono text-mono-s uppercase text-faint">
+                          <span className="text-mono-s text-faint shrink-0 font-mono uppercase">
                             {product.language}
                           </span>
                         )}
-                        <span className="shrink-0 font-mono text-mono-m text-bone">
+                        <span className="text-mono-m text-bone shrink-0 font-mono">
                           {formatPrice(product.priceCHF)}
                         </span>
                         <Pill tone={AVAILABILITY_TONE[product.availability]} dot={false}>
@@ -252,8 +252,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         </div>
 
         {/* Keyboard hint */}
-        <div className="border-t border-edge bg-slab-sunk px-4 py-2">
-          <p className="font-mono text-mono-s uppercase text-faint">{t('search.navigateHint')}</p>
+        <div className="border-edge bg-slab-sunk border-t px-4 py-2">
+          <p className="text-mono-s text-faint font-mono uppercase">{t('search.navigateHint')}</p>
         </div>
       </div>
     </div>
