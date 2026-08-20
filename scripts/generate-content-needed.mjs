@@ -1,0 +1,295 @@
+/**
+ * Generates CLIENT-CONTENT-NEEDED.md.
+ *
+ * Scans the data files, the locale files and the image manifest for anything
+ * still marked as a placeholder, and produces one checklist the client can
+ * work through. Generated rather than hand-written so it cannot drift: fill a
+ * placeholder in, re-run, and it disappears from the list.
+ *
+ * Usage: node scripts/generate-content-needed.mjs   (also runs on `pnpm build`)
+ */
+
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const load = (relative) => import(pathToFileURL(join(root, relative)).href);
+
+const { imageManifest } = await load('src/data/imageManifest.ts');
+const { site } = await load('src/data/site.ts');
+const { faqs } = await load('src/data/faqs.ts');
+const { reviews } = await load('src/data/reviews.ts');
+const { products } = await load('src/data/products.ts');
+
+/* ---- Collect ------------------------------------------------------- */
+
+/** Walk an object and report every string containing PLACEHOLDER. */
+function findPlaceholders(value, path = []) {
+  const hits = [];
+  if (typeof value === 'string') {
+    if (value.includes('PLACEHOLDER')) hits.push({ path: path.join('.'), value });
+  } else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      hits.push(...findPlaceholders(child, [...path, key]));
+    }
+  }
+  return hits;
+}
+
+const sitePlaceholders = findPlaceholders(site);
+
+// site.ts marks some fields with a trailing `// PLACEHOLDER` comment rather
+// than in the value itself — pick those up from the source.
+const siteSource = readFileSync(join(root, 'src', 'data', 'site.ts'), 'utf8');
+const commentedPlaceholders = siteSource
+  .split('\n')
+  .map((line, index) => ({ line: line.trim(), number: index + 1 }))
+  .filter((entry) => /\/\/\s*PLACEHOLDER/i.test(entry.line))
+  .map((entry) => ({
+    field: entry.line.split(':')[0].trim(),
+    note: entry.line.split('// PLACEHOLDER')[1]?.replace(/^[\s—-]*/, '') ?? '',
+    number: entry.number,
+  }));
+
+const faqPlaceholders = faqs.filter((faq) => faq.answer.includes('[PLACEHOLDER'));
+
+const imagesNeeded = imageManifest.filter((slot) => !slot.src);
+const priorityImages = imagesNeeded.filter((slot) => slot.priority);
+
+// Locale coverage.
+const localeDir = join(root, 'src', 'locales');
+const localeFiles = readdirSync(localeDir).filter((f) => f.endsWith('.json'));
+const en = JSON.parse(readFileSync(join(localeDir, 'en.json'), 'utf8'));
+
+function countLeaves(value) {
+  if (typeof value !== 'object' || value === null) return 1;
+  if (Array.isArray(value)) return value.reduce((n, v) => n + countLeaves(v), 0);
+  return Object.values(value).reduce((n, v) => n + countLeaves(v), 0);
+}
+const stringCount = countLeaves(en);
+
+const untranslated = localeFiles
+  .filter((f) => f !== 'en.json')
+  .map((f) => {
+    const data = JSON.parse(readFileSync(join(localeDir, f), 'utf8'));
+    return { locale: f.replace('.json', ''), stubbed: Boolean(data._todo) };
+  });
+
+// Legal document placeholders live in the locale file.
+const legalPlaceholders = [];
+for (const [key, doc] of Object.entries(en.legal ?? {})) {
+  if (doc && typeof doc === 'object' && Array.isArray(doc.sections)) {
+    for (const section of doc.sections) {
+      if (section.placeholder) {
+        legalPlaceholders.push({ doc: key.replace('Doc', ''), heading: section.heading, note: section.placeholder });
+      }
+    }
+  }
+}
+
+/* ---- Render -------------------------------------------------------- */
+
+const out = [];
+const w = (line = '') => out.push(line);
+
+w('# PokéBoost — content still needed from the client');
+w();
+w('> Generated from the code by `pnpm content:needed`. Do not edit by hand —');
+w('> fill a placeholder in and re-run, and it drops off this list.');
+w();
+w('Everything below is scaffolded and working. It is showing placeholder content');
+w('until you supply the real thing. Items marked **launch blocker** should not go');
+w('live as they stand.');
+w();
+
+/* Blockers first. */
+w('## Launch blockers');
+w();
+w('### 1. Reviews are invented — **launch blocker**');
+w();
+w(`\`src/data/reviews.ts\` contains ${reviews.length} placeholder testimonials. They were`);
+w('written to show the shape and tone of a real review, **not** to be published as');
+w('genuine customer feedback.');
+w();
+w('Publishing invented testimonials as real is misleading, and in Switzerland it');
+w('falls under the UWG rules on unfair commercial practices. Replace them with');
+w('actual feedback from your Cardmarket and Ricardo seller pages — both publish');
+w('buyer ratings you can quote with attribution.');
+w();
+w('### 2. Impressum fields are empty — **launch blocker**');
+w();
+w('Swiss businesses are legally required to publish these, and the page is');
+w('reachable from every route. All fields live in `src/data/site.ts` under');
+w('`impressum`.');
+w();
+if (commentedPlaceholders.length || sitePlaceholders.length) {
+  w('| Field | Where | Note |');
+  w('|---|---|---|');
+  for (const entry of commentedPlaceholders) {
+    w(`| \`${entry.field}\` | site.ts:${entry.number} | ${entry.note || '—'} |`);
+  }
+  for (const entry of sitePlaceholders) {
+    w(`| \`${entry.path}\` | site.ts | ${entry.value.replace(/\|/g, '\\|')} |`);
+  }
+  w();
+}
+
+w('### 3. Storefront and contact URLs point at generic pages — **launch blocker**');
+w();
+w('`src/data/site.ts` → `storefronts.cardmarket.url` and `storefronts.ricardo.url`');
+w('currently point at the marketplaces\' homepages, not at your seller pages. Every');
+w('outbound call to action on the site uses these, so they are the commercial path');
+w('through the entire build.');
+w();
+w('The same file holds the contact email, phone number, address and Instagram');
+w('handle, all placeholders.');
+w();
+w('Product-level links matter too: each entry in `src/data/products.ts` has its own');
+w('`cardmarketUrl` / `ricardoUrl`, currently generic. A product with neither will');
+w('fail the check that runs in development.');
+w();
+
+/* Images. */
+w('---');
+w();
+w('## Photography');
+w();
+w(`**${imagesNeeded.length} images needed.** The full brief — what each shot should`);
+w('show, at what size — is in `public/images/README.md`, which is also generated');
+w('and is the file to send to whoever is taking the photographs.');
+w();
+if (priorityImages.length) {
+  w('Start with these; they load first and carry the most weight:');
+  w();
+  for (const slot of priorityImages) {
+    w(`- \`${slot.id}\` — ${slot.label} (${slot.width}×${slot.height})`);
+  }
+  w();
+}
+const byPage = imagesNeeded.reduce((acc, slot) => {
+  acc[slot.page] = (acc[slot.page] ?? 0) + 1;
+  return acc;
+}, {});
+w('Breakdown by page:');
+w();
+for (const [page, count] of Object.entries(byPage).sort((a, b) => b[1] - a[1])) {
+  w(`- ${page}: ${count}`);
+}
+w();
+w('Until they arrive, every position renders a labelled box showing what belongs');
+w('there. Nothing is broken and no layout will shift when the real files land.');
+w();
+
+/* Copy. */
+w('---');
+w();
+w('## Copy to review or supply');
+w();
+w('### Legal documents');
+w();
+w('Structure and headings are in place; the operative wording needs you (or your');
+w('lawyer). These live in `src/locales/en.json` under `legal`.');
+w();
+if (legalPlaceholders.length) {
+  w('| Document | Section | What is needed |');
+  w('|---|---|---|');
+  for (const entry of legalPlaceholders) {
+    w(`| ${entry.doc} | ${entry.heading} | ${entry.note.replace(/\|/g, '\\|')} |`);
+  }
+  w();
+}
+w('All four legal pages are set to `noindex` while they are drafts. Flip');
+w('`draft={false}` on each page component once the copy is final.');
+w();
+
+w('### FAQ answers');
+w();
+if (faqPlaceholders.length) {
+  w(`${faqPlaceholders.length} answer(s) in \`src/data/faqs.ts\` need a decision from you:`);
+  w();
+  for (const faq of faqPlaceholders) {
+    w(`- **${faq.question}** — ${faq.answer.match(/\[PLACEHOLDER[^\]]*\]/)?.[0] ?? ''}`);
+  }
+  w();
+}
+
+w('### About page');
+w();
+w('`about.founder.signature` in `src/locales/en.json` is a placeholder for your');
+w('name and a line about you. The rest of the About copy is written but is our');
+w('interpretation of the business — read it and correct anything that is not true.');
+w();
+w('The stats row (years collecting, orders shipped, cards graded) is switched off');
+w('in `src/data/site.ts` → `stats.enabled: false`. Turn it on **only** if you can');
+w('supply real numbers. Invented figures on the page whose job is trust would work');
+w('against the rest of it.');
+w();
+
+w(`### Product catalogue`);
+w();
+w(`\`src/data/products.ts\` holds ${products.length} products across all six categories. They are`);
+w('realistic in shape — real set codes, plausible prices, correctly formatted cert');
+w('numbers — but **none of them are real listings**. Every one needs to be replaced');
+w('with or confirmed against your actual stock before launch.');
+w();
+w('Cert numbers especially: the page tells buyers to verify them on the grading');
+w('company database, so a number that does not resolve is worse than no number.');
+w();
+
+/* Translation. */
+w('---');
+w();
+w('## Translation');
+w();
+w(`\`en.json\` holds **${stringCount} strings**, fully written. Both other locales are stubbed`);
+w('with the English text and carry a `_todo` marker at the top of the file.');
+w();
+w('| Locale | Status |');
+w('|---|---|');
+for (const entry of untranslated) {
+  w(`| \`${entry.locale}\` | ${entry.stubbed ? `⬜ untranslated — all ${stringCount} strings` : '✅ translated'} |`);
+}
+w();
+w('The language switcher works today and will show German and French — it just');
+w('shows English text under those labels. Two options:');
+w();
+w('1. **Translate before launch.** Send `src/locales/en.json` to a translator; they');
+w('   return `de.json` and `fr.json` with the same keys. Delete the `_todo` line.');
+w('2. **Hide the switcher until then.** Trim `SUPPORTED_LOCALES` in');
+w('   `src/lib/i18n.ts` to `[\'en\']` and the switcher disappears on its own.');
+w();
+w('Option 2 is the honest choice if translation is not happening soon: a German');
+w('language option that serves English reads as broken rather than multilingual.');
+w();
+w('Note the UI language is separate from a product\'s card language — a');
+w('German-speaking collector often wants Japanese cards, and the catalogue filters');
+w('on that independently.');
+w();
+
+/* Config. */
+w('---');
+w();
+w('## Configuration');
+w();
+w('| What | Where | Currently |');
+w('|---|---|---|');
+w(`| Canonical domain | \`src/data/site.ts\` → \`url\` | \`${site.url}\` |`);
+w('| Contact form endpoint | `VITE_CONTACT_ENDPOINT` | unset — form is stubbed |');
+w('| Newsletter endpoint | `VITE_NEWSLETTER_ENDPOINT` | unset — form is stubbed |');
+w('| Instagram feed | `VITE_INSTAGRAM_ENDPOINT` | unset — nine fixed image slots |');
+w();
+w('Both forms validate and show their success and error states today; they just do');
+w('not send anywhere. See `src/lib/contact.ts` and `src/lib/newsletter.ts` — each');
+w('lists suitable providers and the one line that needs changing.');
+w();
+w('The canonical domain feeds `sitemap.xml`, the canonical tags and the JSON-LD, so');
+w('it must be right before the site is submitted to any search engine.');
+w();
+
+writeFileSync(join(root, 'CLIENT-CONTENT-NEEDED.md'), out.join('\n'), 'utf8');
+
+console.log(
+  `[generate-content-needed] ${imagesNeeded.length} images, ${legalPlaceholders.length} legal sections, ` +
+    `${faqPlaceholders.length} FAQ answers, ${untranslated.filter((l) => l.stubbed).length} locales → CLIENT-CONTENT-NEEDED.md`,
+);

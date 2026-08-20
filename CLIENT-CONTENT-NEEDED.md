@@ -1,0 +1,183 @@
+# PokéBoost — content still needed from the client
+
+> Generated from the code by `pnpm content:needed`. Do not edit by hand —
+> fill a placeholder in and re-run, and it drops off this list.
+
+Everything below is scaffolded and working. It is showing placeholder content
+until you supply the real thing. Items marked **launch blocker** should not go
+live as they stand.
+
+## Launch blockers
+
+### 1. Reviews are invented — **launch blocker**
+
+`src/data/reviews.ts` contains 8 placeholder testimonials. They were
+written to show the shape and tone of a real review, **not** to be published as
+genuine customer feedback.
+
+Publishing invented testimonials as real is misleading, and in Switzerland it
+falls under the UWG rules on unfair commercial practices. Replace them with
+actual feedback from your Cardmarket and Ricardo seller pages — both publish
+buyer ratings you can quote with attribution.
+
+### 2. Impressum fields are empty — **launch blocker**
+
+Swiss businesses are legally required to publish these, and the page is
+reachable from every route. All fields live in `src/data/site.ts` under
+`impressum`.
+
+| Field | Where | Note |
+|---|---|---|
+| `legalName` | site.ts:16 | client to supply registered legal name |
+| `url` | site.ts:22 | client to confirm final domain |
+| `email` | site.ts:33 | — |
+| `phone` | site.ts:34 | — |
+| `street` | site.ts:38 | — |
+| `postalCode` | site.ts:39 | — |
+| `city` | site.ts:40 | — |
+| `canton` | site.ts:41 | — |
+| `url` | site.ts:54 | client's seller page |
+| `url` | site.ts:69 | client's seller page |
+| `handle` | site.ts:85 | — |
+| `url` | site.ts:86 | — |
+| `impressum.legalName` | site.ts | [PLACEHOLDER — registered legal name] |
+| `impressum.legalForm` | site.ts | [PLACEHOLDER — e.g. Einzelunternehmen / GmbH] |
+| `impressum.representative` | site.ts | [PLACEHOLDER — name of owner or managing director] |
+| `impressum.uid` | site.ts | [PLACEHOLDER — CHE-000.000.000] |
+| `impressum.vatNumber` | site.ts | [PLACEHOLDER — CHE-000.000.000 MWST, or "not VAT registered"] |
+| `impressum.commercialRegister` | site.ts | [PLACEHOLDER — register office and entry number, if registered] |
+
+### 3. Storefront and contact URLs point at generic pages — **launch blocker**
+
+`src/data/site.ts` → `storefronts.cardmarket.url` and `storefronts.ricardo.url`
+currently point at the marketplaces' homepages, not at your seller pages. Every
+outbound call to action on the site uses these, so they are the commercial path
+through the entire build.
+
+The same file holds the contact email, phone number, address and Instagram
+handle, all placeholders.
+
+Product-level links matter too: each entry in `src/data/products.ts` has its own
+`cardmarketUrl` / `ricardoUrl`, currently generic. A product with neither will
+fail the check that runs in development.
+
+---
+
+## Photography
+
+**89 images needed.** The full brief — what each shot should
+show, at what size — is in `public/images/README.md`, which is also generated
+and is the file to send to whoever is taking the photographs.
+
+Start with these; they load first and carry the most weight:
+
+- `home-hero-primary` — Hero — headline product shot (1600×900)
+
+Breakdown by page:
+
+- product: 56
+- home: 18
+- category: 6
+- about: 4
+- where-to-buy: 3
+- global: 2
+
+Until they arrive, every position renders a labelled box showing what belongs
+there. Nothing is broken and no layout will shift when the real files land.
+
+---
+
+## Copy to review or supply
+
+### Legal documents
+
+Structure and headings are in place; the operative wording needs you (or your
+lawyer). These live in `src/locales/en.json` under `legal`.
+
+| Document | Section | What is needed |
+|---|---|---|
+| privacy | What we collect | Client to confirm the exact analytics setup, if any, and name the provider and retention period here. |
+| privacy | Contact form | Client to name the form provider and where the data is stored once chosen — see src/lib/contact.ts. |
+| privacy | Newsletter | Client to name the newsletter provider and its data location — see src/lib/newsletter.ts. |
+| privacy | Changes | Client to add a "last updated" date once the final copy is approved. |
+| terms | Scope | Client or their lawyer to confirm this scoping is correct for the business structure. |
+| terms | Limitation of liability | Client or their lawyer to supply the operative liability wording for Swiss law. |
+| terms | Governing law | Client to confirm the place of jurisdiction (usually the company seat). |
+| shipping | Rates | Client to confirm rates, and to add tracked and express options if offered. |
+| shipping | Returns | Client to confirm the returns window and any conditions beyond the platform policies. |
+
+All four legal pages are set to `noindex` while they are drafts. Flip
+`draft={false}` on each page component once the copy is final.
+
+### FAQ answers
+
+2 answer(s) in `src/data/faqs.ts` need a decision from you:
+
+- **Can you submit cards for grading on my behalf?** — [PLACEHOLDER — client to confirm whether a grading submission service is offered, and on what terms.]
+- **Can I return something I simply changed my mind about?** — [PLACEHOLDER — client to confirm the returns window and conditions.]
+
+### About page
+
+`about.founder.signature` in `src/locales/en.json` is a placeholder for your
+name and a line about you. The rest of the About copy is written but is our
+interpretation of the business — read it and correct anything that is not true.
+
+The stats row (years collecting, orders shipped, cards graded) is switched off
+in `src/data/site.ts` → `stats.enabled: false`. Turn it on **only** if you can
+supply real numbers. Invented figures on the page whose job is trust would work
+against the rest of it.
+
+### Product catalogue
+
+`src/data/products.ts` holds 28 products across all six categories. They are
+realistic in shape — real set codes, plausible prices, correctly formatted cert
+numbers — but **none of them are real listings**. Every one needs to be replaced
+with or confirmed against your actual stock before launch.
+
+Cert numbers especially: the page tells buyers to verify them on the grading
+company database, so a number that does not resolve is worse than no number.
+
+---
+
+## Translation
+
+`en.json` holds **390 strings**, fully written. Both other locales are stubbed
+with the English text and carry a `_todo` marker at the top of the file.
+
+| Locale | Status |
+|---|---|
+| `de` | ⬜ untranslated — all 390 strings |
+| `fr` | ⬜ untranslated — all 390 strings |
+
+The language switcher works today and will show German and French — it just
+shows English text under those labels. Two options:
+
+1. **Translate before launch.** Send `src/locales/en.json` to a translator; they
+   return `de.json` and `fr.json` with the same keys. Delete the `_todo` line.
+2. **Hide the switcher until then.** Trim `SUPPORTED_LOCALES` in
+   `src/lib/i18n.ts` to `['en']` and the switcher disappears on its own.
+
+Option 2 is the honest choice if translation is not happening soon: a German
+language option that serves English reads as broken rather than multilingual.
+
+Note the UI language is separate from a product's card language — a
+German-speaking collector often wants Japanese cards, and the catalogue filters
+on that independently.
+
+---
+
+## Configuration
+
+| What | Where | Currently |
+|---|---|---|
+| Canonical domain | `src/data/site.ts` → `url` | `https://pokeboost.ch` |
+| Contact form endpoint | `VITE_CONTACT_ENDPOINT` | unset — form is stubbed |
+| Newsletter endpoint | `VITE_NEWSLETTER_ENDPOINT` | unset — form is stubbed |
+| Instagram feed | `VITE_INSTAGRAM_ENDPOINT` | unset — nine fixed image slots |
+
+Both forms validate and show their success and error states today; they just do
+not send anywhere. See `src/lib/contact.ts` and `src/lib/newsletter.ts` — each
+lists suitable providers and the one line that needs changing.
+
+The canonical domain feeds `sitemap.xml`, the canonical tags and the JSON-LD, so
+it must be right before the site is submitted to any search engine.

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-image-readme.mjs && tsc -b && vite build && node scripts/generate-sitemap.mjs",
+    "build": "node scripts/generate-image-readme.mjs && node scripts/generate-content-needed.mjs && tsc -b && vite build && node scripts/generate-sitemap.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -20,7 +20,9 @@
     "test:watch": "vitest",
     "qa": "node scripts/qa.mjs",
     "assets:manifest": "node scripts/generate-image-readme.mjs",
-    "sitemap": "node scripts/generate-sitemap.mjs"
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "content:needed": "node scripts/generate-content-needed.mjs",
+    "audit": "node scripts/audit.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

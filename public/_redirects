@@ -1,0 +1,2 @@
+# Netlify SPA fallback. Real files win; everything else is a client route.
+/*  /index.html  200
