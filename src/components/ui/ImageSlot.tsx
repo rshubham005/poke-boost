@@ -96,6 +96,15 @@ export function ImageSlot({
     );
   }
 
+  /*
+   * The placeholder is deliberately flat — a fill, a dashed border and three
+   * lines of mono. An earlier version layered two gradients under a radial
+   * mask-image to suggest a grid; masks and multi-stop gradients are among
+   * the more expensive things a compositor can be asked to do, and with 89
+   * slots across the site it showed up as real rendering time on the
+   * homepage. Scaffolding should not cost more than the thing it stands in
+   * for, and all of this disappears the moment real photography lands.
+   */
   return (
     <div
       data-image-slot={id}
@@ -110,19 +119,6 @@ export function ImageSlot({
       )}
       style={fill ? undefined : { aspectRatio: ratio }}
     >
-      {/* Faint crosshair so empty boxes read as deliberate scaffolding,
-          not as a broken image. Purely decorative. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, var(--color-edge) 1px, transparent 1px), linear-gradient(to bottom, var(--color-edge) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-          maskImage: 'radial-gradient(ellipse at center, #000 0%, transparent 75%)',
-        }}
-      />
-
       <div
         className={cn(
           'absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-3 text-center',
@@ -133,7 +129,10 @@ export function ImageSlot({
         <span className="text-mono-s text-faint font-mono">
           {width && height ? `${width}×${height}` : 'size TBC'} · {ratio}
         </span>
-        <span className="text-mono-s text-faint/80 font-mono break-all">{id}</span>
+        {/* No opacity modifier here: text-faint/80 computed to #677087 and
+            measured 3.6:1, below AA. The token already is the quietest
+            readable step — dimming it further just breaks it. */}
+        <span className="text-mono-s text-faint font-mono break-all">{id}</span>
       </div>
     </div>
   );

@@ -396,7 +396,8 @@
       "title": "Nothing matches those filters",
       "body": "Try widening the price range or clearing a card language. If you are after something specific we do not list, ask — we can usually source singles within two to three weeks.",
       "browseAll": "Browse everything"
-    }
+    },
+    "resultsHeading": "Products"
   },
   "product": {
     "setCode": "Set",

@@ -27,7 +27,7 @@ export interface ProductRailProps {
 
 export function ProductRail({ products, label, className }: ProductRailProps) {
   const { t } = useTranslation();
-  const scrollerRef = useRef<HTMLUListElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -91,7 +91,16 @@ export function ProductRail({ products, label, className }: ProductRailProps) {
         })}
       </div>
 
-      <ul
+      {/*
+        The scroll region is this wrapper, not the <ul>.
+
+        Putting role="group" on the list itself replaces its implicit
+        role="list", which orphans every child <li> — axe reports "list items
+        are not contained within a list" and screen readers lose the item
+        count. So the wrapper carries the role, the accessible name and the
+        focusability, and the list stays a list.
+      */}
+      <div
         ref={scrollerRef}
         /*
          * A scrollable region must be keyboard focusable, or a keyboard-only
@@ -103,17 +112,19 @@ export function ProductRail({ products, label, className }: ProductRailProps) {
         role="group"
         aria-label={label}
         className={cn(
-          'flex snap-x snap-mandatory scrollbar-none gap-3 overflow-x-auto pb-1 sm:gap-4',
+          'scrollbar-none overflow-x-auto pb-1',
           // Full-bleed on mobile: the rail should run to the screen edge.
           '-mx-gutter px-gutter md:mx-0 md:px-0',
         )}
       >
-        {products.map((product) => (
-          <li key={product.id} className="flex">
-            <ProductCard product={product} variant="rail" />
-          </li>
-        ))}
-      </ul>
+        <ul className="flex snap-x snap-mandatory gap-3 sm:gap-4">
+          {products.map((product) => (
+            <li key={product.id} className="flex">
+              <ProductCard product={product} variant="rail" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -34,7 +34,7 @@ export function GradedSpotlight() {
   return (
     <section
       aria-labelledby="graded-spotlight-heading"
-      className="border-edge bg-slab-sunk py-section border-y"
+      className="border-edge bg-slab-sunk py-section defer-paint border-y"
     >
       <Container>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-14">
@@ -56,7 +56,7 @@ export function GradedSpotlight() {
           {gradedSpotlight.map((product, index) => (
             <li key={product.id} className="w-[17rem] shrink-0 snap-start md:w-auto">
               <Reveal index={index}>
-                <article className="group rounded-slab border-edge-strong bg-slab shadow-slab flex h-full flex-col border">
+                <article className="group rounded-slab border-edge-strong bg-slab shadow-card flex h-full flex-col border">
                   {/* Slab label header — larger and louder than on a grid card. */}
                   <div className="rounded-t-slab border-edge bg-slab-sunk flex h-10 items-center justify-between gap-2 border-b px-3.5">
                     <span className="text-mono-s text-mute font-mono uppercase">

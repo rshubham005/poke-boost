@@ -27,7 +27,12 @@
    * ------------------------------------------------------------------ */
   --color-bone: #f2efe9; /* primary text — 16.9:1 on ink */
   --color-mute: #8b94a7; /* secondary text — 6.4:1 on ink, 5.8:1 on slab */
-  --color-faint: #5c6579; /* disabled / decorative only — never body text */
+  /* Raised from #5C6579, which measured 3.0-3.3:1 and failed AA on every
+     surface. It was documented as decorative-only, but it legitimately
+     carries real content — compare-at prices, the footer disclaimer, cert
+     footnotes — so the token had to meet the bar rather than the usage
+     being policed. Now 5.3:1 on ink, 4.9:1 on slab, 5.1:1 on slab-sunk. */
+  --color-faint: #7c86a0; /* tertiary text — quietest readable step */
 
   /* ------------------------------------------------------------------ *
    * COLOUR — action. Exactly one accent. Nothing else is clickable-gold.
@@ -95,7 +100,10 @@
   --text-mono-m--letter-spacing: 0.04em;
   --text-mono-m--font-weight: 500;
 
-  --text-mono-s: 0.6875rem;
+  /* 12px, not 11px. Lighthouse flags sub-12px text as illegible on mobile and
+     it is a fair call — this size carries set codes and grades, which are the
+     identifiers collectors actually read. */
+  --text-mono-s: 0.75rem;
   --text-mono-s--line-height: 1.1;
   --text-mono-s--letter-spacing: 0.08em;
   --text-mono-s--font-weight: 600;
@@ -141,8 +149,12 @@
   /* ------------------------------------------------------------------ *
    * ELEVATION — light comes from above; shadows stay near-black so they
    * read on --color-ink rather than greying it out.
+   *
+   * Named `card`, not `slab`: `slab` is also a colour token, and
+   * `shadow-slab` would then be ambiguous between a shadow size and a shadow
+   * colour — which stops tailwind-merge from deduping it.
    * ------------------------------------------------------------------ */
-  --shadow-slab: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 40px -16px rgb(0 0 0 / 0.75);
   --shadow-panel: 0 24px 64px -24px rgb(0 0 0 / 0.85);
 

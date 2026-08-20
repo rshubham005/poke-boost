@@ -79,8 +79,25 @@ export function HeroBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Static base. Always painted, so there is never a bare background. */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_15%_0%,#181d2b_0%,transparent_55%),radial-gradient(90%_70%_at_85%_20%,#1a1526_0%,transparent_60%)]" />
+      {/*
+        One element, one paint.
+        This was four stacked full-viewport gradient layers — two radial
+        washes, a bottom vignette and a left fade. Each is a separate large
+        paint the compositor has to finish before the hero text lands, and at
+        4x CPU throttling that is measurable. Collapsing them into a single
+        multi-layer background costs nothing visually and paints once.
+      */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: [
+            'linear-gradient(to right, var(--color-ink) 0%, transparent 45%)',
+            'linear-gradient(to bottom, transparent 55%, var(--color-ink) 100%)',
+            'radial-gradient(120% 90% at 15% 0%, #181d2b 0%, transparent 55%)',
+            'radial-gradient(90% 70% at 85% 20%, #1a1526 0%, transparent 60%)',
+          ].join(','),
+        }}
+      />
 
       {useAurora && (
         <Suspense fallback={null}>
@@ -96,10 +113,6 @@ export function HeroBackground() {
           </div>
         </Suspense>
       )}
-
-      {/* Vignette: keeps the headline readable over whatever is behind it. */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,transparent_55%,var(--color-ink)_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-ink)_0%,transparent_45%)] lg:bg-[linear-gradient(to_right,var(--color-ink)_0%,transparent_38%)]" />
     </div>
   );
 }

@@ -271,6 +271,13 @@ export function CatalogueView({ catalogue, hideCategories = false }: CatalogueVi
           </div>
         )}
 
+        {/*
+          The results grid needs its own heading. Product card titles are h3,
+          and on mobile the sidebar carrying the only h2 is display:none — so
+          without this the outline skips h1 -> h3 and fails heading-order.
+        */}
+        <h2 className="sr-only">{t('shop.resultsHeading')}</h2>
+
         {/* Results */}
         {pending ? (
           <ul className={cn('grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4')}>

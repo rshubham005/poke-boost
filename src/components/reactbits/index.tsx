@@ -1,9 +1,8 @@
+import { Suspense, lazy } from 'react';
 import type { ReactNode } from 'react';
-import { LazyMotion, domAnimation } from 'motion/react';
 
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import BlurTextBase from './BlurText';
-import ScrollVelocityBase from './ScrollVelocity';
+import { useDeferredMount } from '@/hooks/useDeferredMount';
 import SpotlightCardBase from './SpotlightCard';
 import ClickSparkBase from './ClickSpark';
 
@@ -12,22 +11,30 @@ import ClickSparkBase from './ClickSpark';
  * components.
  *
  * Everything in the app imports from here, never from the raw component files.
- * Two reasons: the raw components ship their own default palettes (React Bits
- * blues and purples), and none of them read prefers-reduced-motion.
+ * Three reasons:
  *
- * Guard pattern throughout: when motion is reduced we render the *content*, not
+ *  1. The raw components ship their own default palettes (React Bits blues and
+ *     purples). These wrappers pass our tokens instead.
+ *  2. None of them read prefers-reduced-motion.
+ *  3. The two motion-backed ones are lazy-loaded here, which keeps the `motion`
+ *     vendor chunk (~30 KB gzipped) off the critical path. That matters: the
+ *     hero headline is the largest paint on the page, and gating it behind an
+ *     animation library cost real LCP on throttled mobile. The Suspense
+ *     fallback is the *actual content*, unanimated — so the text is on screen
+ *     at first paint either way, and the animation is an upgrade rather than a
+ *     prerequisite.
+ *
+ * Guard pattern throughout: when motion is reduced we render the content, not
  * a zero-duration animation. An animation that "completes instantly" can still
  * leave an element at opacity 0 if its trigger never fires.
  *
- * Both motion-backed components render inside a LazyMotion boundary using `m`
+ * Inside those lazy chunks, both components use `m` with a LazyMotion boundary
  * rather than `motion`, which loads only the DOM animation features instead of
  * motion's whole feature set — see the note at the top of each vendored file.
  */
 
-/** Shared LazyMotion boundary. Nesting these is safe and cheap. */
-function Motion({ children }: { children: ReactNode }) {
-  return <LazyMotion features={domAnimation}>{children}</LazyMotion>;
-}
+const LazyBlurText = lazy(() => import('./BlurTextMotion'));
+const LazyMarquee = lazy(() => import('./MarqueeMotion'));
 
 /* ==================================================================== *
  * BlurText — hero headline.
@@ -43,23 +50,17 @@ export interface HeroTextProps {
 
 export function HeroText({ text, className, delay = 90, animateBy = 'words' }: HeroTextProps) {
   const reducedMotion = useReducedMotion();
+  const ready = useDeferredMount();
+  const plain = <span className={className}>{text}</span>;
 
-  if (reducedMotion) {
-    return <span className={className}>{text}</span>;
-  }
+  // Held back until the page has loaded and the browser is idle. The headline
+  // is the hero's largest paint and must never wait on an animation chunk.
+  if (reducedMotion || !ready) return plain;
 
   return (
-    <Motion>
-      <BlurTextBase
-        text={text}
-        delay={delay}
-        animateBy={animateBy}
-        direction="bottom"
-        className={className}
-        stepDuration={0.32}
-        easing={[0.2, 0.8, 0.2, 1]}
-      />
-    </Motion>
+    <Suspense fallback={plain}>
+      <LazyBlurText text={text} className={className} delay={delay} animateBy={animateBy} />
+    </Suspense>
   );
 }
 
@@ -76,32 +77,27 @@ export interface MarqueeProps {
 
 export function Marquee({ children, velocity = 22, className, numCopies = 4 }: MarqueeProps) {
   const reducedMotion = useReducedMotion();
+  const ready = useDeferredMount();
 
   // Static, horizontally scrollable row — the content stays reachable.
-  if (reducedMotion) {
-    return (
-      <div className={`flex scrollbar-none gap-8 overflow-x-auto ${className ?? ''}`}>
-        {children}
-      </div>
-    );
-  }
+  const plain = (
+    <div className={`flex scrollbar-none gap-8 overflow-x-auto ${className ?? ''}`}>{children}</div>
+  );
 
-  // ScrollVelocity takes a `texts` array of nodes, not children.
+  if (reducedMotion || !ready) return plain;
+
   return (
-    <Motion>
-      <ScrollVelocityBase
-        texts={[children]}
-        velocity={velocity}
-        numCopies={numCopies}
-        className={className}
-      />
-    </Motion>
+    <Suspense fallback={plain}>
+      <LazyMarquee velocity={velocity} numCopies={numCopies} className={className}>
+        {children}
+      </LazyMarquee>
+    </Suspense>
   );
 }
 
 /* ==================================================================== *
- * SpotlightCard — category tiles.
- * The spotlight is our accent at low alpha, not the component's default blue.
+ * SpotlightCard — category tiles. Zero runtime dependencies, so it stays
+ * in the main bundle.
  * ==================================================================== */
 export interface SpotlightProps {
   children: ReactNode;
@@ -111,9 +107,7 @@ export interface SpotlightProps {
 export function Spotlight({ children, className }: SpotlightProps) {
   const reducedMotion = useReducedMotion();
 
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  if (reducedMotion) return <div className={className}>{children}</div>;
 
   return (
     // --color-accent #E5A94E at 14% — quiet enough to stay a hint, not a glow.

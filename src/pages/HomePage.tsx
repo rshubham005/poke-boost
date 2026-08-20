@@ -54,6 +54,7 @@ export default function HomePage() {
       {/* 4 */}
       <Section
         id="new-arrivals"
+        deferPaint
         eyebrow={t('home.newArrivals.eyebrow')}
         title={t('home.newArrivals.title')}
         lede={t('home.newArrivals.lede')}
@@ -87,7 +88,7 @@ export default function HomePage() {
       {/* 11 */}
       <section
         aria-labelledby="home-newsletter-heading"
-        className="border-edge bg-slab-sunk py-section border-t"
+        className="border-edge bg-slab-sunk py-section defer-paint border-t"
       >
         <Container className="max-w-3xl text-center">
           <h2 id="home-newsletter-heading" className="text-display-l text-bone">

@@ -27,6 +27,7 @@ export function WhereToBuySection() {
   return (
     <Section
       id="where-to-buy"
+      deferPaint
       eyebrow={t('home.whereToBuy.eyebrow')}
       title={t('home.whereToBuy.title')}
       lede={t('home.whereToBuy.lede')}

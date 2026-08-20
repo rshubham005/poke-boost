@@ -25,6 +25,7 @@ export function InstagramGrid() {
   return (
     <Section
       id="instagram"
+      deferPaint
       eyebrow={site.social.instagram.handle}
       title={t('home.instagram.title')}
       lede={t('home.instagram.lede')}

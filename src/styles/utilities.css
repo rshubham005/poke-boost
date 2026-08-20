@@ -30,6 +30,28 @@
 }
 
 /* ------------------------------------------------------------------ *
+ * DEFERRED PAINT
+ *
+ * The homepage renders eleven sections on mount. Laying out and painting all
+ * of them before the hero can appear is what put its LCP at 3.5s while every
+ * other route sat at 2.8s — the largest paint was the hero lede, and its
+ * delay was entirely render, not network.
+ *
+ * `content-visibility: auto` tells the browser to skip layout and paint for
+ * off-screen subtrees until they are scrolled near. Unlike lazy mounting, the
+ * content stays in the DOM, in the accessibility tree, and findable with
+ * ctrl-F — so there is no repeat of the blank-section problem.
+ *
+ * `contain-intrinsic-size` reserves a plausible height so the scrollbar does
+ * not jump; browsers replace it with the real measured height after the
+ * section has been rendered once.
+ * ------------------------------------------------------------------ */
+@utility defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* ------------------------------------------------------------------ *
  * THE SIGNATURE: holo sheen.
  *
  * A masked band of the holo gradient swept diagonally across a card's image
