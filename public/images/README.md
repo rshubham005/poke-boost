@@ -3,7 +3,7 @@
 > Generated from `src/data/imageManifest.ts`. Do not edit by hand —
 > run `pnpm assets:manifest` (or `pnpm build`) to regenerate.
 
-**62 of 89 images still needed.**
+**61 of 89 images still needed.**
 
 ## How to supply an image
 
@@ -45,14 +45,14 @@ Creatures and GAME FREAK and cannot be used in the site design.
 
 **What it should show:** Social share image used when no page-specific OG image exists. Wordmark on a dark ground with two or three sealed displays arranged flat-lay. Leave the right third clear for text overlay.
 
-### PokeBoost wordmark
+### PokeBoost logo lockup
 
 - **Slot id:** `global-logo-wordmark`
-- **Size (1x):** 480 × 160 px — supply 2x at 960 × 320
-- **Aspect ratio:** 3/1
-- **Status:** ⬜ needed
+- **Size (1x):** 1182 × 918 px — supply 2x at 2364 × 1836
+- **Aspect ratio:** 1182/918
+- **Status:** ✅ supplied
 
-**What it should show:** Primary wordmark, SVG preferred, light-on-dark. Must include a transparent-background variant. No Pokemon trade dress.
+**What it should show:** The brand lockup, supplied by the client. Needs a transparent background: the site chrome is #0B0D12, and the original arrived on solid white. An SVG original would be better than this raster if one exists.
 
 ---
 
@@ -873,7 +873,7 @@ Creatures and GAME FREAK and cannot be used in the site design.
 ## Checklist
 
 - [ ] `global-og-default` — Open Graph default (1200×630)
-- [ ] `global-logo-wordmark` — PokeBoost wordmark (480×160)
+- [x] `global-logo-wordmark` — PokeBoost logo lockup (1182×918)
 - [x] `home-hero-primary` — Hero — headline product shot (1600×900)
 - [x] `home-category-displays` — Category tile — Displays (1200×675)
 - [x] `home-category-etbs` — Category tile — Elite Trainer Boxes (800×800)

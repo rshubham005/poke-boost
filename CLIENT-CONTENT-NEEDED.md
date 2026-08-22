@@ -65,16 +65,16 @@ fail the check that runs in development.
 
 ## Photography
 
-**62 images needed.** The full brief — what each shot should
+**61 images needed.** The full brief — what each shot should
 show, at what size — is in `public/images/README.md`, which is also generated
 and is the file to send to whoever is taking the photographs.
 
 Breakdown by page:
 
 - product: 56
-- global: 2
 - home: 2
 - where-to-buy: 2
+- global: 1
 
 Until they arrive, every position renders a labelled box showing what belongs
 there. Nothing is broken and no layout will shift when the real files land.
@@ -93,7 +93,7 @@ there. Nothing is broken and no layout will shift when the real files land.
 
 ### What is already in place, and what it is
 
-27 image slots are filled. **Every one of them is AI-generated** —
+28 image slots are filled. **Every one of them is AI-generated** —
 see `src/assets/images/asset-manifest.md` for the prompt direction used. They were
 produced deliberately brand-safe: generic unbranded card objects, no logos, no
 trade dress, no Pokémon characters or card art.

@@ -48,7 +48,8 @@ export function SiteFooter() {
       {/* Columns */}
       <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
         <div>
-          <Logo />
+          {/* The footer has room the header does not, so the lockup runs larger. */}
+          <Logo className="h-20" />
           <p className="text-body-s text-mute mt-4 max-w-xs">{t('footer.blurb')}</p>
 
           <div className="mt-5 flex items-center gap-2">

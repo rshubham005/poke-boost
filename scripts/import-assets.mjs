@@ -65,7 +65,10 @@ if (!existsSync(sourceDir)) {
 const { imageManifest } = await import(pathToFileURL(manifestPath).href);
 const slotsById = new Map(imageManifest.map((slot) => [slot.id, slot]));
 
-const files = readdirSync(sourceDir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f));
+const files = readdirSync(sourceDir)
+  .filter((f) => /\.(png|jpe?g|webp)$/i.test(f))
+  // logo.png is a lockup, not a slot image — importLogo() handles it below.
+  .filter((f) => f.toLowerCase() !== 'logo.png');
 
 if (files.length === 0) {
   console.error('[import-assets] No images found.');
@@ -162,6 +165,114 @@ for (const file of files.sort()) {
   });
 }
 
+/* ==================================================================== *
+ * LOGO
+ *
+ * `logo.png` does not follow the <slot-id>-<w>x<h> convention and needs
+ * different treatment, so it is handled separately.
+ *
+ * The supplied file has a solid white background, not transparency. Dropped
+ * straight onto the site's #0B0D12 chrome that would be a white box. A plain
+ * near-white-to-transparent threshold is not safe either: the lower half of
+ * the ball and the whole "BOOST" wordmark are white, and a threshold would
+ * punch holes straight through them. So the background is removed by flood
+ * fill from the edges, which only clears the *connected outer* region, then
+ * feathered so the anti-aliased pixels along the outline do not leave a pale
+ * halo.
+ * ==================================================================== */
+
+async function importLogo() {
+  const logoPath = join(sourceDir, 'logo.png');
+  if (!existsSync(logoPath)) return null;
+
+  const { data, info } = await sharp(logoPath).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  const at = (x, y) => (y * width + x) * channels;
+
+  const isBackgroundish = (i) => {
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const min = Math.min(r, g, b);
+    return min > 224 && Math.max(r, g, b) - min < 22;
+  };
+
+  const isBg = new Uint8Array(width * height);
+  const stack = [];
+  for (let x = 0; x < width; x++) stack.push([x, 0], [x, height - 1]);
+  for (let y = 0; y < height; y++) stack.push([0, y], [width - 1, y]);
+
+  while (stack.length) {
+    const [x, y] = stack.pop();
+    if (x < 0 || y < 0 || x >= width || y >= height) continue;
+    const p = y * width + x;
+    if (isBg[p] || !isBackgroundish(at(x, y))) continue;
+    isBg[p] = 1;
+    stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+  }
+
+  for (let p = 0; p < width * height; p++) {
+    if (isBg[p]) data[p * channels + 3] = 0;
+  }
+
+  // Feather the anti-aliased boundary.
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const p = y * width + x;
+      if (isBg[p]) continue;
+      if (!(isBg[p - 1] || isBg[p + 1] || isBg[p - width] || isBg[p + width])) continue;
+      const i = at(x, y);
+      const lum = (data[i] + data[i + 1] + data[i + 2]) / 3;
+      if (lum > 150) data[i + 3] = Math.round(255 * Math.max(0, (224 - lum) / 74));
+    }
+  }
+
+  const transparent = await sharp(data, { raw: { width, height, channels } }).png().toBuffer();
+  const trimmedBuffer = await sharp(transparent).trim({ threshold: 1 }).png().toBuffer();
+  const trimmed = await sharp(trimmedBuffer).metadata();
+
+  const widths = [120, 240, trimmed.width].filter((w, i, a) => w <= trimmed.width && a.indexOf(w) === i);
+  let bytes = 0;
+  for (const w of widths) {
+    const name = w === trimmed.width ? 'logo.webp' : `logo-${w}.webp`;
+    await sharp(trimmedBuffer)
+      .resize({ width: w, withoutEnlargement: true })
+      .webp({ quality: 90, effort: 6 })
+      .toFile(join(outDir, name));
+    bytes += statSync(join(outDir, name)).size;
+  }
+
+  // Favicon and apple-touch icon, padded to a square so the lockup is not
+  // cropped by the browser's rounding.
+  const square = Math.max(trimmed.width, trimmed.height);
+  const padded = await sharp(trimmedBuffer)
+    .extend({
+      top: Math.round((square - trimmed.height) / 2),
+      bottom: square - trimmed.height - Math.round((square - trimmed.height) / 2),
+      left: Math.round((square - trimmed.width) / 2),
+      right: square - trimmed.width - Math.round((square - trimmed.width) / 2),
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .png()
+    .toBuffer();
+
+  for (const [size, name] of [[180, 'apple-touch-icon.png'], [32, 'favicon-32.png'], [16, 'favicon-16.png']]) {
+    await sharp(padded).resize(size, size).png().toFile(join(root, 'public', name));
+    bytes += statSync(join(root, 'public', name)).size;
+  }
+
+  return {
+    width: trimmed.width,
+    height: trimmed.height,
+    widths,
+    sourceKB: statSync(logoPath).size / 1024,
+    outKB: bytes / 1024,
+    clearedPct: (isBg.reduce((n, v) => n + v, 0) / (width * height)) * 100,
+  };
+}
+
+const logo = await importLogo();
+
 /* ---- Report ------------------------------------------------------- */
 
 console.log(`\n[import-assets] ${imported.length} of ${files.length} files imported\n`);
@@ -171,6 +282,15 @@ for (const entry of imported) {
     `  ${entry.slotId.padEnd(34)} ${entry.sourceKB.toFixed(0).padStart(5)} KB PNG -> ` +
       `${entry.outKB.toFixed(0).padStart(4)} KB WebP  (-${savings.toFixed(0)}%)  ` +
       `widths ${entry.widths.join('/')}`,
+  );
+}
+
+if (logo) {
+  console.log(
+    `\n  ${'logo.png'.padEnd(34)} ${logo.sourceKB.toFixed(0).padStart(5)} KB PNG -> ` +
+      `${logo.outKB.toFixed(0).padStart(4)} KB WebP  ${logo.width}x${logo.height}  ` +
+      `widths ${logo.widths.join('/')}\n` +
+      `  ${' '.repeat(34)} ${logo.clearedPct.toFixed(0)}% white background flood-filled away, + favicons`,
   );
 }
 

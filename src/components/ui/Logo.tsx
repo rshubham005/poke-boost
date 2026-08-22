@@ -2,19 +2,27 @@ import { cn } from '@/lib/cn';
 import { getImageSlot } from '@/data/imageManifest';
 
 /**
- * Logo — wordmark placeholder today, one file swap later.
+ * Logo — renders the client's supplied brand lockup.
  *
- * When the client supplies a real wordmark, set `src` on the
- * `global-logo-wordmark` entry in src/data/imageManifest.ts and this component
- * renders that asset instead. No call sites change.
+ * The asset sits on the `global-logo-wordmark` slot in
+ * src/data/imageManifest.ts and is produced by `pnpm assets:import`, which
+ * flood-fills away the white background the original arrived on (the chrome is
+ * #0B0D12, so a white box would be glaring) and emits a small responsive set.
  *
- * The placeholder mark is deliberately PokeBoost's own: an abstract slab
- * silhouette (label bar over a window) echoing the site's signature container.
- * It contains no Pokemon logos, characters, or trade dress.
+ * The lockup already contains the words "POKE BOOST", so no text wordmark is
+ * drawn beside it — that would print the brand name twice, once as pixels and
+ * once as text. The image carries the accessible name via `alt`.
+ *
+ * With no `src` on the slot, this falls back to the drawn mark below, which is
+ * PokeBoost's own abstract slab and carries no third-party trade dress.
  */
 
 export interface LogoProps {
-  /** Wordmark + mark, or mark alone (used in tight spots like the mobile bar). */
+  /**
+   * `full` is the header/footer size; `mark` is the compact size for tight
+   * spots. Both render the same lockup — the client supplied one asset, not a
+   * separate icon.
+   */
   variant?: 'full' | 'mark';
   className?: string;
   /** Rendered as the accessible name. */
@@ -24,16 +32,35 @@ export interface LogoProps {
 export function Logo({ variant = 'full', className, title = 'PokéBoost' }: LogoProps) {
   const asset = getImageSlot('global-logo-wordmark');
 
-  if (asset?.src && variant === 'full') {
+  if (asset?.src) {
+    const widths = asset.widths ?? [];
+    const largest = widths.length ? widths[widths.length - 1] : undefined;
+
     return (
       <img
         src={asset.src}
-        srcSet={asset.src2x ? `${asset.src} 1x, ${asset.src2x} 2x` : undefined}
+        srcSet={
+          widths.length
+            ? widths.map((w) => `/images/logo${w === largest ? '' : `-${w}`}.webp ${w}w`).join(', ')
+            : undefined
+        }
+        // The lockup is ~1.29:1, so height drives layout and width follows.
+        // These are the rendered CSS widths, not the intrinsic ones.
+        sizes={variant === 'full' ? '68px' : '50px'}
         alt={title}
         width={asset.width}
         height={asset.height}
+        // In the header on every route, above the fold.
+        loading="eager"
+        fetchPriority="high"
         decoding="async"
-        className={cn('h-8 w-auto', className)}
+        /*
+         * A stacked lockup (ball over two lines of text) needs height to stay
+         * legible — a horizontal wordmark would not. h-13 in a 72px bar leaves
+         * 10px of breathing room top and bottom, which is about the limit
+         * before the bar feels crowded.
+         */
+        className={cn('w-auto', variant === 'full' ? 'h-13' : 'h-10', className)}
         data-image-slot={asset.id}
       />
     );
@@ -58,7 +85,10 @@ export function Logo({ variant = 'full', className, title = 'PokéBoost' }: Logo
   );
 }
 
-/** The mark alone. Abstract slab: label bar, window, holo edge. */
+/**
+ * Fallback mark, used only when the logo slot has no asset.
+ * Abstract slab: label bar, window, holo edge. PokeBoost's own.
+ */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false" className={className}>

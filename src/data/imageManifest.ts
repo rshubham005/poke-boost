@@ -21,7 +21,14 @@
 // directly under Node, which does not resolve extensionless specifiers.
 import { products, PRODUCT_IMAGE_INTENTS } from './products.ts';
 
-export type ImageRatio = '16/9' | '4/5' | '1/1' | '3/4' | '3/1' | '21/9' | '1.91/1';
+/**
+ * Aspect ratio as a CSS `aspect-ratio` value. The named ratios below are the
+ * ones the design uses; the template literal allows a real asset's own ratio,
+ * because a supplied logo or photograph should be described accurately rather
+ * than resampled to fit a tidier number.
+ */
+export type ImageRatio =
+  '16/9' | '4/5' | '1/1' | '3/4' | '3/1' | '21/9' | '1.91/1' | `${number}/${number}`;
 
 export type ImagePage =
   'global' | 'home' | 'shop' | 'category' | 'product' | 'about' | 'where-to-buy' | 'contact';
@@ -72,12 +79,20 @@ const GLOBAL_SLOTS: ImageSlotSpec[] = [
   {
     id: 'global-logo-wordmark',
     page: 'global',
-    ratio: '3/1',
-    width: 480,
-    height: 160,
-    label: 'PokeBoost wordmark',
+    /*
+     * Dimensions are the client's supplied lockup after its white background
+     * was flood-filled away and the result trimmed — see importLogo() in
+     * scripts/import-assets.mjs. Not a round ratio, because a logo must never
+     * be resampled to fit a tidier number.
+     */
+    ratio: '1182/918',
+    width: 1182,
+    height: 918,
+    label: 'PokeBoost logo lockup',
     intent:
-      'Primary wordmark, SVG preferred, light-on-dark. Must include a transparent-background variant. No Pokemon trade dress.',
+      'The brand lockup, supplied by the client. Needs a transparent background: the site chrome is #0B0D12, and the original arrived on solid white. An SVG original would be better than this raster if one exists.',
+    src: '/images/logo.webp',
+    widths: [120, 240, 1182],
   },
 ];
 
