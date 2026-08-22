@@ -83,8 +83,10 @@ there. Nothing is broken and no layout will shift when the real files land.
 
 - **All product photography** — every `product-*` slot must use the client's own
   photography or a supplier asset pack licensed for resale use.
-- **Logo and favicon set** — PokéBoost wordmark, primary mark, favicon, and app icons
-  need real design work; they must not be invented by the image generator.
+- **Logo source file** — the lockup is supplied and in use, and the favicon and
+  app-icon set are generated from it by `pnpm assets:import`. A vector original
+  would still be an improvement on the 1182px raster: an SVG stays crisp at any
+  size and would sharpen the favicon in particular.
 - **Real founder/team photography** — the About-page portrait must depict the actual
   people involved. No fabricated employee likenesses.
 - **Third-party brand marks** — source Cardmarket, Ricardo, TWINT, Visa, Mastercard,
