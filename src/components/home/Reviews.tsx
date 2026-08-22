@@ -43,7 +43,6 @@ export function Reviews() {
   return (
     <Section
       id="reviews"
-      deferPaint
       eyebrow={t('home.reviews.eyebrow')}
       title={t('home.reviews.title')}
       lede={t('home.reviews.lede')}

@@ -45,7 +45,13 @@ export interface ImageSlotSpec {
   priority?: boolean;
   /** Set this when the real asset lands. Everything else keeps working. */
   src?: string;
-  /** Optional 2x asset. Falls back to `src` when absent. */
+  /**
+   * Responsive widths available as `/images/<id>-<width>.webp`, written by
+   * scripts/import-assets.mjs. ImageSlot turns these into a `srcset` with `w`
+   * descriptors so a phone does not download a 1680px hero.
+   */
+  widths?: number[];
+  /** Legacy 2x asset. Prefer `widths`. */
   src2x?: string;
 }
 
@@ -89,6 +95,8 @@ const HOME_SLOTS: ImageSlotSpec[] = [
     intent:
       'The single most important photograph on the site. Three to five sealed displays stacked and angled under hard directional light on a dark surface, one graded slab leaning in the foreground. Shot dark and moody, warm key light from the upper left to echo the gold accent. Must survive a text overlay on the left third at mobile widths.',
     priority: true,
+    src: '/images/home-hero-primary.webp',
+    widths: [400, 640, 880, 1200, 1600],
   },
 
   /* -- Featured categories: asymmetric grid, ratios differ deliberately -- */
@@ -101,6 +109,8 @@ const HOME_SLOTS: ImageSlotSpec[] = [
     label: 'Category tile — Displays',
     intent:
       'Hero tile, spans two rows. A row of sealed booster boxes shot straight on, edges aligned, filling the frame. Dark background, no props.',
+    src: '/images/home-category-displays.webp',
+    widths: [300, 480, 660, 900, 1200],
   },
   {
     id: 'home-category-etbs',
@@ -110,6 +120,8 @@ const HOME_SLOTS: ImageSlotSpec[] = [
     height: 800,
     label: 'Category tile — Elite Trainer Boxes',
     intent: 'One sealed ETB at a three-quarter angle, centred, dark ground, single soft key light.',
+    src: '/images/home-category-etbs.webp',
+    widths: [320, 440, 600, 800],
   },
   {
     id: 'home-category-boosters',
@@ -119,6 +131,8 @@ const HOME_SLOTS: ImageSlotSpec[] = [
     height: 800,
     label: 'Category tile — Booster packs',
     intent: 'A loose fan of sealed booster packs overlapping, shot from directly above.',
+    src: '/images/home-category-boosters.webp',
+    widths: [320, 440, 600, 800],
   },
   {
     id: 'home-category-singles',
@@ -129,6 +143,8 @@ const HOME_SLOTS: ImageSlotSpec[] = [
     label: 'Category tile — Single cards',
     intent:
       'Three or four sleeved single cards in a slight overlapping stack on a dark mat, shot from above, backs or edges visible rather than character art.',
+    src: '/images/home-category-singles.webp',
+    widths: [320, 440, 600, 800],
   },
   {
     id: 'home-category-accessories',
@@ -138,6 +154,8 @@ const HOME_SLOTS: ImageSlotSpec[] = [
     height: 800,
     label: 'Category tile — Accessories',
     intent: 'Sleeves, a deck box and a playmat corner arranged as a flat-lay on a dark surface.',
+    src: '/images/home-category-accessories.webp',
+    widths: [320, 440, 600, 800],
   },
   {
     id: 'home-category-graded',
@@ -148,6 +166,8 @@ const HOME_SLOTS: ImageSlotSpec[] = [
     label: 'Category tile — Graded cards',
     intent:
       'Tall tile, spans two rows. Two or three graded slabs standing upright, slightly overlapping, lit so the acrylic catches a highlight down one edge. Label headers must be legible.',
+    src: '/images/home-category-graded.webp',
+    widths: [320, 440, 600, 800],
   },
 
   /* -- Where to buy -- */
@@ -182,6 +202,8 @@ const HOME_SLOTS: ImageSlotSpec[] = [
     label: `Instagram tile ${i + 1}`,
     intent:
       'Square crop of a recent Instagram post — new stock arrivals, pack openings, packed orders ready for dispatch. Replace with a live feed later; see src/lib/instagram.ts.',
+    src: `/images/home-instagram-${i + 1}.webp`,
+    widths: [330, 450, 600],
   })),
 ];
 
@@ -205,6 +227,8 @@ const CATEGORY_SLOTS: ImageSlotSpec[] = CATEGORY_SHOTS.map(([slug, name, shot]) 
   height: 720,
   label: `Category hero — ${name}`,
   intent: `Wide hero band for the ${name} category page. ${shot} Dark ground, warm directional light, composition weighted to the right so the heading sits clear on the left.`,
+  src: `/images/category-${slug}-hero.webp`,
+  widths: [420, 672, 924, 1260, 1680],
 }));
 
 /* ==================================================================== *
@@ -220,6 +244,8 @@ const ABOUT_SLOTS: ImageSlotSpec[] = [
     label: 'About — origin band',
     intent:
       "Personal, not product. The owner's own early collection: a well-thumbed binder open on a table, or childhood cards in a shoebox. Warm, slightly imperfect, natural light. This is the image that makes the brand feel like a person.",
+    src: '/images/about-story-origin.webp',
+    widths: [360, 495, 675, 900],
   },
   {
     id: 'about-story-sourcing',
@@ -230,6 +256,8 @@ const ABOUT_SLOTS: ImageSlotSpec[] = [
     label: 'About — sourcing band',
     intent:
       'Sealed cases still on the pallet or in shipping cartons, being opened and checked. Shows where stock comes from.',
+    src: '/images/about-story-sourcing.webp',
+    widths: [360, 495, 675, 900],
   },
   {
     id: 'about-founder-portrait',
@@ -240,6 +268,8 @@ const ABOUT_SLOTS: ImageSlotSpec[] = [
     label: 'About — founder portrait',
     intent:
       'Half-length portrait of the owner in the workspace, holding or standing beside stock. Direct eye contact, natural light, no studio backdrop. Candid beats corporate.',
+    src: '/images/about-founder-portrait.webp',
+    widths: [360, 495, 675, 900],
   },
   {
     id: 'about-workspace',
@@ -250,6 +280,8 @@ const ABOUT_SLOTS: ImageSlotSpec[] = [
     label: 'About — packing bench',
     intent:
       'The dispatch bench mid-work: mailers, bubble wrap, a stack of orders labelled and ready. Evidence of a real operation.',
+    src: '/images/about-workspace.webp',
+    widths: [350, 560, 770, 1050, 1400],
   },
 ];
 
@@ -286,6 +318,8 @@ const WHERE_TO_BUY_SLOTS: ImageSlotSpec[] = [
     label: 'Packed order',
     intent:
       'A dispatched order as the buyer receives it: card in a sleeve and toploader, taped into a rigid mailer. Proves the packing standard claimed in the copy.',
+    src: '/images/wtb-packed-order.webp',
+    widths: [360, 495, 675, 900],
   },
 ];
 
@@ -367,6 +401,7 @@ export function slot(id: string) {
     priority: spec.priority,
     src: spec.src,
     src2x: spec.src2x,
+    widths: spec.widths,
   };
 }
 

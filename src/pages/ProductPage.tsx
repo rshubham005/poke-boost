@@ -100,7 +100,8 @@ export default function ProductPage() {
         description={truncate(plainText(product.shortDescription), 158)}
         path={path}
         type="product"
-        ogImage={`/images/${product.imageSlots[0]}.webp`}
+        // Slot id, not a path: Seo falls back when a product has no photo yet.
+        ogImage={product.imageSlots[0]}
         jsonLd={[productJsonLd, breadcrumbJsonLd(crumbs)]}
       />
 

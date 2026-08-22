@@ -26,8 +26,14 @@ export interface ImageSlotProps {
   intent?: string;
   /** Real asset path. When present, renders an <img> instead of the box. */
   src?: string;
-  /** Optional 2x asset for the srcSet. Falls back to `src`. */
+  /** Optional 2x asset. Superseded by `widths`; kept for hand-written slots. */
   src2x?: string;
+  /**
+   * Responsive widths available as `/images/<id>-<width>.webp`. Turned into a
+   * `srcset` with `w` descriptors, which — paired with `sizes` — lets the
+   * browser pick a file matched to the box rather than to the device.
+   */
+  widths?: number[];
   /** Explicit alt text. Falls back to `intent`, then `label`. */
   alt?: string;
   /** Target intrinsic width in px — set on the <img> to reserve layout space. */
@@ -58,6 +64,7 @@ export function ImageSlot({
   intent,
   src,
   src2x,
+  widths,
   alt,
   width,
   height,
@@ -80,8 +87,20 @@ export function ImageSlot({
       >
         <img
           src={src}
-          srcSet={src2x ? `${src} 1x, ${src2x} 2x` : undefined}
-          sizes={sizes}
+          /*
+           * Width descriptors when the responsive set exists, falling back to
+           * a 1x/2x pair for hand-written slots. Without `sizes` the browser
+           * assumes 100vw and over-fetches, so every call site that renders
+           * into less than the full width should pass one.
+           */
+          srcSet={
+            widths?.length
+              ? widths.map((w) => `/images/${id}${w === widths.at(-1) ? '' : `-${w}`}.webp ${w}w`).join(', ')
+              : src2x
+                ? `${src} 1x, ${src2x} 2x`
+                : undefined
+          }
+          sizes={widths?.length || src2x ? (sizes ?? '100vw') : undefined}
           alt={altText}
           width={width}
           height={height}

@@ -34,7 +34,7 @@ export function GradedSpotlight() {
   return (
     <section
       aria-labelledby="graded-spotlight-heading"
-      className="border-edge bg-slab-sunk py-section defer-paint border-y"
+      className="border-edge bg-slab-sunk py-section border-y"
     >
       <Container>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-14">

@@ -51,7 +51,6 @@ export function FeaturedCategories() {
   return (
     <Section
       id="categories"
-      deferPaint
       eyebrow={t('home.categories.eyebrow')}
       title={t('home.categories.title')}
       lede={t('home.categories.lede')}

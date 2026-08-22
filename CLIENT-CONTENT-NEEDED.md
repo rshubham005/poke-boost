@@ -65,25 +65,52 @@ fail the check that runs in development.
 
 ## Photography
 
-**89 images needed.** The full brief — what each shot should
+**62 images needed.** The full brief — what each shot should
 show, at what size — is in `public/images/README.md`, which is also generated
 and is the file to send to whoever is taking the photographs.
-
-Start with these; they load first and carry the most weight:
-
-- `home-hero-primary` — Hero — headline product shot (1600×900)
 
 Breakdown by page:
 
 - product: 56
-- home: 18
-- category: 6
-- about: 4
-- where-to-buy: 3
 - global: 2
+- home: 2
+- where-to-buy: 2
 
 Until they arrive, every position renders a labelled box showing what belongs
 there. Nothing is broken and no layout will shift when the real files land.
+
+### Assets that must come from the client or official sources
+
+- **All product photography** — every `product-*` slot must use the client's own
+  photography or a supplier asset pack licensed for resale use.
+- **Logo and favicon set** — PokéBoost wordmark, primary mark, favicon, and app icons
+  need real design work; they must not be invented by the image generator.
+- **Real founder/team photography** — the About-page portrait must depict the actual
+  people involved. No fabricated employee likenesses.
+- **Third-party brand marks** — source Cardmarket, Ricardo, TWINT, Visa, Mastercard,
+  Apple Pay, Klarna, Instagram, and TikTok marks from official brand kits and follow
+  their usage guidelines.
+
+### What is already in place, and what it is
+
+27 image slots are filled. **Every one of them is AI-generated** —
+see `src/assets/images/asset-manifest.md` for the prompt direction used. They were
+produced deliberately brand-safe: generic unbranded card objects, no logos, no
+trade dress, no Pokémon characters or card art.
+
+They are good enough to launch on, and they are honest as *decorative* imagery.
+Two carry a caveat you should act on:
+
+- **`about-founder-portrait`** is a fictional stand-in, not a real person. An About
+  page whose whole job is "here is the actual human you are buying from" is
+  undermined by a synthetic face. **Replace before launch.**
+- **The nine Instagram tiles** are generated scenes, not real posts. If the section
+  implies a live feed, either swap in real screenshots or wire the feed up — see
+  `src/lib/instagram.ts`.
+
+Everything else (category tiles, heroes, workspace, packed order) is generic
+product photography standing in for the real thing. Replacing it with photographs
+of actual stock will improve the site, but nothing is misleading as it stands.
 
 ---
 

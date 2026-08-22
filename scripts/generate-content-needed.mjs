@@ -82,7 +82,11 @@ for (const [key, doc] of Object.entries(en.legal ?? {})) {
   if (doc && typeof doc === 'object' && Array.isArray(doc.sections)) {
     for (const section of doc.sections) {
       if (section.placeholder) {
-        legalPlaceholders.push({ doc: key.replace('Doc', ''), heading: section.heading, note: section.placeholder });
+        legalPlaceholders.push({
+          doc: key.replace('Doc', ''),
+          heading: section.heading,
+          note: section.placeholder,
+        });
       }
     }
   }
@@ -138,7 +142,7 @@ if (commentedPlaceholders.length || sitePlaceholders.length) {
 w('### 3. Storefront and contact URLs point at generic pages — **launch blocker**');
 w();
 w('`src/data/site.ts` → `storefronts.cardmarket.url` and `storefronts.ricardo.url`');
-w('currently point at the marketplaces\' homepages, not at your seller pages. Every');
+w("currently point at the marketplaces' homepages, not at your seller pages. Every");
 w('outbound call to action on the site uses these, so they are the commercial path');
 w('through the entire build.');
 w();
@@ -180,6 +184,44 @@ w();
 w('Until they arrive, every position renders a labelled box showing what belongs');
 w('there. Nothing is broken and no layout will shift when the real files land.');
 w();
+w('### Assets that must come from the client or official sources');
+w();
+w("- **All product photography** — every `product-*` slot must use the client's own");
+w('  photography or a supplier asset pack licensed for resale use.');
+w('- **Logo and favicon set** — PokéBoost wordmark, primary mark, favicon, and app icons');
+w('  need real design work; they must not be invented by the image generator.');
+w('- **Real founder/team photography** — the About-page portrait must depict the actual');
+w('  people involved. No fabricated employee likenesses.');
+w('- **Third-party brand marks** — source Cardmarket, Ricardo, TWINT, Visa, Mastercard,');
+w('  Apple Pay, Klarna, Instagram, and TikTok marks from official brand kits and follow');
+w('  their usage guidelines.');
+w();
+
+/* Provenance of what is already in place. */
+const supplied = imageManifest.filter((slot) => slot.src);
+if (supplied.length) {
+  w('### What is already in place, and what it is');
+  w();
+  w(`${supplied.length} image slots are filled. **Every one of them is AI-generated** —`);
+  w('see `src/assets/images/asset-manifest.md` for the prompt direction used. They were');
+  w('produced deliberately brand-safe: generic unbranded card objects, no logos, no');
+  w('trade dress, no Pokémon characters or card art.');
+  w();
+  w('They are good enough to launch on, and they are honest as *decorative* imagery.');
+  w('Two carry a caveat you should act on:');
+  w();
+  w('- **`about-founder-portrait`** is a fictional stand-in, not a real person. An About');
+  w('  page whose whole job is "here is the actual human you are buying from" is');
+  w('  undermined by a synthetic face. **Replace before launch.**');
+  w('- **The nine Instagram tiles** are generated scenes, not real posts. If the section');
+  w('  implies a live feed, either swap in real screenshots or wire the feed up — see');
+  w('  `src/lib/instagram.ts`.');
+  w();
+  w('Everything else (category tiles, heroes, workspace, packed order) is generic');
+  w('product photography standing in for the real thing. Replacing it with photographs');
+  w('of actual stock will improve the site, but nothing is misleading as it stands.');
+  w();
+}
 
 /* Copy. */
 w('---');
@@ -248,7 +290,9 @@ w();
 w('| Locale | Status |');
 w('|---|---|');
 for (const entry of untranslated) {
-  w(`| \`${entry.locale}\` | ${entry.stubbed ? `⬜ untranslated — all ${stringCount} strings` : '✅ translated'} |`);
+  w(
+    `| \`${entry.locale}\` | ${entry.stubbed ? `⬜ untranslated — all ${stringCount} strings` : '✅ translated'} |`,
+  );
 }
 w();
 w('The language switcher works today and will show German and French — it just');
@@ -257,12 +301,12 @@ w();
 w('1. **Translate before launch.** Send `src/locales/en.json` to a translator; they');
 w('   return `de.json` and `fr.json` with the same keys. Delete the `_todo` line.');
 w('2. **Hide the switcher until then.** Trim `SUPPORTED_LOCALES` in');
-w('   `src/lib/i18n.ts` to `[\'en\']` and the switcher disappears on its own.');
+w("   `src/lib/i18n.ts` to `['en']` and the switcher disappears on its own.");
 w();
 w('Option 2 is the honest choice if translation is not happening soon: a German');
 w('language option that serves English reads as broken rather than multilingual.');
 w();
-w('Note the UI language is separate from a product\'s card language — a');
+w("Note the UI language is separate from a product's card language — a");
 w('German-speaking collector often wants Japanese cards, and the catalogue filters');
 w('on that independently.');
 w();

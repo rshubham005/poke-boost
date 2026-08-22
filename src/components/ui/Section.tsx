@@ -35,11 +35,6 @@ export interface SectionProps {
   bleed?: boolean;
   /** Hairline above the section. */
   divided?: boolean;
-  /**
-   * Skip layout and paint until scrolled near. Use for below-the-fold
-   * sections only — see the .defer-paint note in styles/utilities.css.
-   */
-  deferPaint?: boolean;
   className?: string;
   /** Classes on the inner content wrapper. */
   contentClassName?: string;
@@ -56,7 +51,6 @@ export function Section({
   surface = 'ink',
   bleed = false,
   divided = false,
-  deferPaint = false,
   className,
   contentClassName,
   children,
@@ -73,7 +67,6 @@ export function Section({
         'py-section',
         SURFACES[surface],
         divided && 'border-edge border-t',
-        deferPaint && 'defer-paint',
         className,
       )}
     >

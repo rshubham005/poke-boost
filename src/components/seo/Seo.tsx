@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 
 import { site } from '@/data/site';
+import { getImageSlot } from '@/data/imageManifest';
 import { SUPPORTED_LOCALES, currentLocale } from '@/lib/i18n';
 import { truncate } from '@/lib/format';
 
@@ -21,7 +22,11 @@ export interface SeoProps {
   description: string;
   /** Absolute path, e.g. "/shop/graded". Defaults to the current location. */
   path?: string;
-  /** Image slot id or absolute path for the OG image. */
+  /**
+   * Image slot id (preferred) or absolute path for the social preview.
+   * A slot with no real asset yet falls back to one that has one — pointing
+   * og:image at a 404 is worse than pointing it at a generic image.
+   */
   ogImage?: string;
   /** "website" for pages, "article" for content, "product" for detail pages. */
   type?: 'website' | 'article' | 'product';
@@ -53,9 +58,28 @@ export function Seo({
   // "PokéBoost — … — PokéBoost".
   const fullTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
   const metaDescription = truncate(description, 158);
-  const image = ogImage?.startsWith('http')
-    ? ogImage
-    : `${site.url}${ogImage ?? '/images/global-og-default.webp'}`;
+  /*
+   * Resolve the social image through the manifest so we never advertise a file
+   * that does not exist. Order: the requested slot if it has a real asset →
+   * the dedicated OG image if it has one → the hero, which does. The hero is
+   * 16/9 against Open Graph's preferred 1.91/1, close enough to crop well.
+   */
+  const resolveImage = (): string => {
+    if (ogImage?.startsWith('http')) return ogImage;
+    if (ogImage?.startsWith('/')) return `${site.url}${ogImage}`;
+
+    const candidates = [ogImage, 'global-og-default', 'home-hero-primary'].filter(
+      Boolean,
+    ) as string[];
+
+    for (const id of candidates) {
+      const slot = getImageSlot(id);
+      if (slot?.src) return `${site.url}${slot.src}`;
+    }
+    return `${site.url}/images/home-hero-primary.webp`;
+  };
+
+  const image = resolveImage();
 
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -82,8 +106,6 @@ export function Seo({
       <meta property="og:description" content={metaDescription} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={image} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
       <meta property="og:locale" content={locale} />
 
       {/* Twitter */}

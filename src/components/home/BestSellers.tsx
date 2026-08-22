@@ -35,7 +35,6 @@ export function BestSellers() {
   return (
     <Section
       id="best-sellers"
-      deferPaint
       eyebrow={t('home.bestSellers.eyebrow')}
       title={t('home.bestSellers.title')}
       lede={t('home.bestSellers.lede')}

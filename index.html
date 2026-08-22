@@ -47,6 +47,22 @@
     />
 
     <!--
+      No hero image preload here.
+
+      It was tried: a <link rel="preload" imagesrcset=...> for the homepage
+      hero. It saved roughly one round trip on the homepage and cost every
+      other route a wasted image fetch, because index.html is shared by all of
+      them and the preload fires regardless of which route renders. Measured
+      net effect was negative — the seven routes that do not use the image lost
+      more than the homepage gained.
+
+      The hero image is marked `priority` in the manifest, so ImageSlot renders
+      it with loading="eager" and fetchpriority="high" the moment the hero
+      mounts. That is the correct discovery point for a route-scoped asset in
+      a client-rendered app.
+    -->
+
+    <!--
       Paint the page background before the CSS bundle lands so there is no
       white flash on a dark site.
     -->

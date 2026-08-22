@@ -26,7 +26,6 @@ export function WhyPokeBoost() {
   return (
     <Section
       id="why"
-      deferPaint
       eyebrow={t('home.why.eyebrow')}
       title={t('home.why.title')}
       lede={t('home.why.lede')}

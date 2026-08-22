@@ -15,7 +15,7 @@ pnpm build
 Requires **Node 20+** (the generators use native TypeScript type stripping,
 which needs 22.6+; CI images on Node 22 or 24 are safest) and **pnpm 10**.
 
-Output is `dist/`, roughly 1.5 MB before compression:
+Output is `dist/`, roughly 4.5 MB, most of it photography:
 
 ```
 dist/
@@ -24,6 +24,7 @@ dist/
   robots.txt             generated
   favicon.svg
   fonts/*.woff2          6 files, ~160 KB total
+  images/*.webp          63 files, ~3.1 MB — five responsive widths per photo
   images/README.md       the asset brief (harmless to ship; can be excluded)
   assets/*.js            hashed, code-split per route
   assets/*.css           one file, ~11 KB gzipped
@@ -219,8 +220,10 @@ Links shared into chat will therefore show a generic preview. Search engines
 render JavaScript and are unaffected — the SEO work is fine as it stands.
 
 **2. Homepage Lighthouse score.** Performance is 91–93 on every route except
-the homepage at 88, because first paint waits for React to mount and build an
-eleven-section page. Prerendering removes that wait entirely.
+the homepage at 89. Its largest contentful paint is the hero image, whose
+trace reads `Load Time 0ms, Render Delay ~3s` — the image is ready immediately
+and is waiting for React to mount. Prerendering removes that wait entirely and
+is the only thing that will.
 
 The lightest option is `vite-plugin-prerender` or `react-snap`, run over the
 route list already exported from `src/routes/paths.ts`:

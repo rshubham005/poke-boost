@@ -30,26 +30,19 @@
 }
 
 /* ------------------------------------------------------------------ *
- * DEFERRED PAINT
+ * A note on content-visibility, which used to live here.
  *
- * The homepage renders eleven sections on mount. Laying out and painting all
- * of them before the hero can appear is what put its LCP at 3.5s while every
- * other route sat at 2.8s — the largest paint was the hero lede, and its
- * delay was entirely render, not network.
+ * The below-the-fold homepage sections carried `content-visibility: auto`.
+ * Before real photography existed it was worth about 70ms of total blocking
+ * time. Once the images landed it inverted — measured over three runs each,
+ * the homepage scored 84 with it and 86 without, and TBT was *higher* with it
+ * on (179ms vs 122ms), because the browser pays for relevance checks and
+ * late-discovers the images inside skipped subtrees.
  *
- * `content-visibility: auto` tells the browser to skip layout and paint for
- * off-screen subtrees until they are scrolled near. Unlike lazy mounting, the
- * content stays in the DOM, in the accessibility tree, and findable with
- * ctrl-F — so there is no repeat of the blank-section problem.
- *
- * `contain-intrinsic-size` reserves a plausible height so the scrollbar does
- * not jump; browsers replace it with the real measured height after the
- * section has been rendered once.
+ * It also had costs that never showed up in a Lighthouse score: skipped
+ * subtrees do not render for print or for full-page screenshots, and their
+ * innerText reads as empty. Slower, and less correct. Removed.
  * ------------------------------------------------------------------ */
-@utility defer-paint {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
 
 /* ------------------------------------------------------------------ *
  * THE SIGNATURE: holo sheen.

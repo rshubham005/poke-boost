@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
@@ -26,3 +29,6 @@ dist-ssr
 # TypeScript incremental build info
 *.tsbuildinfo
 node_modules/.tmp
+
+# Regenerable OpenAI image source cache (can be large and may contain API metadata)
+scripts/generate-images/.raw/

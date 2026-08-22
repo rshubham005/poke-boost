@@ -39,6 +39,7 @@ pnpm preview      # serve dist/ locally on :4173
 | `pnpm test` / `test:watch` | Vitest — catalogue logic and the `cn()` config |
 | `pnpm qa` | Headless: routes, 360px+ overflow, reduced motion, console |
 | `pnpm audit` | Headless: headings, alt text, ARIA names, SEO tags, JSON-LD, keyboard |
+| `pnpm assets:import` | Convert `src/assets/images/*.png` → responsive WebP in `public/images/` |
 | `pnpm assets:manifest` | Regenerate `public/images/README.md` |
 | `pnpm content:needed` | Regenerate `CLIENT-CONTENT-NEEDED.md` |
 | `pnpm sitemap` | Regenerate `dist/sitemap.xml` and `robots.txt` |
@@ -180,23 +181,46 @@ There is deliberately no stock count. Cardmarket and Ricardo are the source of
 truth for what is actually available; a stale number here would be worse than
 no number.
 
-### Adding a real image
+### Adding real photography
 
-Every image position on the site is an `<ImageSlot />` reading from
-`src/data/imageManifest.ts`. To swap a placeholder for a real photograph, add
-two lines to its manifest entry:
+Every image position is an `<ImageSlot />` reading from
+`src/data/imageManifest.ts`. There are two ways in.
+
+**The pipeline (preferred).** Drop source files into `src/assets/images/`
+named `<slot-id>-<width>x<height>.png`, then:
+
+```bash
+pnpm assets:import          # convert + validate, report only
+pnpm assets:import --write  # also patch imageManifest.ts
+```
+
+The importer checks the slot id exists, that the real pixel dimensions match
+both the filename and the manifest spec, and that the aspect ratio agrees —
+then writes five WebP widths per image and wires `src` + `widths` into the
+manifest. It refuses anything that does not match rather than silently
+producing a stretched image.
+
+`ImageSlot` turns `widths` into a `srcset` with `w` descriptors, so a phone
+takes a 400px hero and a desktop takes the 1600px one. Every call site passes
+a `sizes` attribute describing its box; if you add a new one, pass `sizes` too
+or the browser assumes `100vw` and over-fetches.
+
+The 27 supplied source PNGs are 26.8 MB; the generated WebP set is 3.1 MB.
+Source masters stay in `src/assets/images/` and are never served.
+
+**By hand.** For a one-off, add two lines to the manifest entry:
 
 ```ts
 src: '/images/home-hero-primary.webp',
-src2x: '/images/home-hero-primary@2x.webp',
+widths: [400, 640, 880, 1200, 1600],
 ```
 
-That is the whole change. No component edits, and no layout shift, because the
-dimensions are already reserved.
+Either way, no component changes and no layout shift — the dimensions are
+already reserved.
 
-`public/images/README.md` is generated from the manifest and lists every image
-with its target size and a description of what it should show. That file is the
-brief to send to whoever is taking the photographs.
+`public/images/README.md` is generated from the manifest and lists every
+outstanding image with its target size and a description of what it should
+show. That file is the brief to send to whoever is taking the photographs.
 
 ### Changing business details
 
@@ -213,11 +237,13 @@ carry a `_todo` marker — see `CLIENT-CONTENT-NEEDED.md`.
 
 ## Environment variables
 
-All optional. Without them, both forms validate and show their success and
-error states but do not send anywhere.
+The three `VITE_*` values are optional. Without them, both forms validate and
+show their success and error states but do not send anywhere. `OPENAI_API_KEY`
+is only required when running the local image-generation tool.
 
 | Variable | Purpose |
 |---|---|
+| `OPENAI_API_KEY` | Local batch image generation; never exposed to the app bundle |
 | `VITE_CONTACT_ENDPOINT` | Contact form POST target |
 | `VITE_NEWSLETTER_ENDPOINT` | Newsletter POST target |
 | `VITE_INSTAGRAM_ENDPOINT` | JSON feed for the Instagram grid |
@@ -249,13 +275,29 @@ JavaScript, so they see the placeholder `<title>` in `index.html` rather than
 the per-route Open Graph tags. Search engines render JS and are fine. The fix
 is prerendering — see `DEPLOYMENT.md`.
 
-**Lighthouse mobile.** Accessibility, Best Practices and SEO are 100 on every
-route. Performance is 91–93 everywhere except the homepage, which sits at 88 on
-Lighthouse's throttled mobile profile. That last gap is the cost of a
-client-rendered eleven-section page: first paint waits on React mounting, and
-under 4× CPU throttling that is roughly a second of script evaluation. It is
-not fixable by shipping fewer bytes — the whole payload arrives in under 100 ms
-in the trace. Prerendering the homepage would close it; see `DEPLOYMENT.md`.
+**Lighthouse mobile.** Accessibility, Best Practices and SEO are **100 on
+every route**. Performance is 91–93 everywhere except the homepage at **89**.
+
+That last point is the cost of a client-rendered eleven-section page: the
+largest paint is the hero image, and its Lighthouse trace reads
+`Load Time 0ms, Render Delay ~3s` — the image is ready immediately and is
+waiting on React to mount. It is not a bytes problem; the whole payload
+arrives in under 100 ms in the trace. Prerendering the homepage closes it, and
+`DEPLOYMENT.md` explains how.
+
+Two things were tried and removed because measurement contradicted the
+intuition, both documented at the point they used to live:
+
+- `content-visibility: auto` on below-fold sections helped before real
+  photography existed and *hurt* afterwards (84 vs 86 median over three runs
+  each, with higher total blocking time). It also stopped those sections
+  rendering for print and screenshots.
+- A `<link rel="preload">` for the hero image in `index.html` saved about one
+  round trip on the homepage and cost all seven other routes a wasted image
+  fetch, because `index.html` is shared. `/faq` went from 93 to 88 with it in.
+
+Note Lighthouse's own run-to-run spread on this machine is about 4 points, so
+single runs are not evidence. The numbers above are medians.
 
 **Vendored animation components.** `src/components/reactbits/` holds five
 components installed from reactbits.dev as source. They are restyled to our
