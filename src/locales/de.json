@@ -1,101 +1,100 @@
 {
-  "_todo": "TODO: translate - English values copied from en.json. See CLIENT-CONTENT-NEEDED.md",
   "meta": {
     "titleTemplate": "{{title}} — PokéBoost",
-    "defaultTitle": "PokéBoost — Pokémon TCG sealed product & graded cards in Switzerland",
-    "defaultDescription": "Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Cardmarket and Ricardo storefronts."
+    "defaultTitle": "PokéBoost — Pokémon TCG Sealed Product & gegradete Karten in der Schweiz",
+    "defaultDescription": "Schweizer Sammler-Adresse für versiegelte Pokémon TCG Displays, Elite Trainer Boxen, Booster und gegradete Einzelkarten. Kauf über unsere Cardmarket- und Ricardo-Shops."
   },
   "brand": {
     "name": "PokéBoost",
-    "tagline": "Sealed product and graded singles, shipped from Switzerland."
+    "tagline": "Sealed Product und gegradete Einzelkarten, versandt aus der Schweiz."
   },
   "common": {
-    "loading": "Loading",
-    "of": "of",
-    "and": "and",
-    "close": "Close",
-    "open": "Open",
-    "back": "Back",
-    "more": "More",
-    "menu": "Menu",
-    "search": "Search",
+    "loading": "Lädt",
+    "of": "von",
+    "and": "und",
+    "close": "Schliessen",
+    "open": "Öffnen",
+    "back": "Zurück",
+    "more": "Mehr",
+    "menu": "Menü",
+    "search": "Suchen",
     "currency": "CHF",
-    "new": "New",
+    "new": "Neu",
     "sale": "Sale",
-    "save": "Save {{percent}}%",
-    "from": "From",
-    "results": "{{count}} result",
-    "results_other": "{{count}} results",
-    "viewAll": "View all",
-    "learnMore": "Learn more",
-    "readMore": "Read more",
-    "required": "required",
+    "save": "{{percent}}% sparen",
+    "from": "Ab",
+    "results": "{{count}} Ergebnis",
+    "results_other": "{{count}} Ergebnisse",
+    "viewAll": "Alle ansehen",
+    "learnMore": "Mehr erfahren",
+    "readMore": "Weiterlesen",
+    "required": "erforderlich",
     "optional": "optional",
-    "opensInNewTab": "opens in a new tab"
+    "opensInNewTab": "öffnet in einem neuen Tab"
   },
   "actions": {
-    "browseCollection": "Browse the collection",
-    "buyOnCardmarket": "Buy on Cardmarket",
-    "buyOnRicardo": "Buy on Ricardo",
-    "openCardmarket": "Open our Cardmarket storefront",
-    "openRicardo": "Open our Ricardo storefront",
-    "askAboutItem": "Ask about this item",
-    "seeAllGraded": "See all graded cards",
-    "followInstagram": "Follow on Instagram",
-    "subscribe": "Subscribe",
-    "sendMessage": "Send message",
-    "clearAll": "Clear all",
-    "clearFilter": "Clear {{filter}} filter",
-    "applyFilters": "Apply filters",
-    "previous": "Previous",
-    "next": "Next",
-    "scrollLeft": "Scroll left",
-    "scrollRight": "Scroll right"
+    "browseCollection": "Sortiment ansehen",
+    "buyOnCardmarket": "Auf Cardmarket kaufen",
+    "buyOnRicardo": "Auf Ricardo kaufen",
+    "openCardmarket": "Unseren Cardmarket-Shop öffnen",
+    "openRicardo": "Unseren Ricardo-Shop öffnen",
+    "askAboutItem": "Frage zu diesem Artikel",
+    "seeAllGraded": "Alle gegradeten Karten",
+    "followInstagram": "Auf Instagram folgen",
+    "subscribe": "Abonnieren",
+    "sendMessage": "Nachricht senden",
+    "clearAll": "Alle zurücksetzen",
+    "clearFilter": "Filter {{filter}} entfernen",
+    "applyFilters": "Filter anwenden",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "scrollLeft": "Nach links scrollen",
+    "scrollRight": "Nach rechts scrollen"
   },
   "a11y": {
-    "skipToContent": "Skip to content",
-    "mainNavigation": "Main navigation",
-    "footerNavigation": "Footer navigation",
+    "skipToContent": "Zum Inhalt springen",
+    "mainNavigation": "Hauptnavigation",
+    "footerNavigation": "Fussnavigation",
     "breadcrumb": "Breadcrumb",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "openSearch": "Open search",
-    "closeSearch": "Close search",
-    "changeLanguage": "Change language",
-    "dismissAnnouncement": "Dismiss announcement",
-    "productGallery": "Product image gallery",
-    "openLightbox": "View larger image",
-    "closeLightbox": "Close image viewer"
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schliessen",
+    "openSearch": "Suche öffnen",
+    "closeSearch": "Suche schliessen",
+    "changeLanguage": "Sprache wechseln",
+    "dismissAnnouncement": "Hinweis schliessen",
+    "productGallery": "Produktbildergalerie",
+    "openLightbox": "Grösseres Bild ansehen",
+    "closeLightbox": "Bildansicht schliessen"
   },
   "announcement": {
-    "shipping": "Dispatched from Switzerland · 2–3 working days · free over CHF {{threshold}}"
+    "shipping": "Versand aus der Schweiz · 2–3 Werktage · gratis ab CHF {{threshold}}"
   },
   "nav": {
-    "home": "Home",
+    "home": "Start",
     "shop": "Shop",
-    "about": "About",
-    "whereToBuy": "Where to buy",
-    "contact": "Contact",
+    "about": "Über uns",
+    "whereToBuy": "Wo kaufen",
+    "contact": "Kontakt",
     "faq": "FAQ",
-    "allCategories": "All categories",
-    "shopByLanguage": "Shop by language",
-    "featured": "Featured"
+    "allCategories": "Alle Kategorien",
+    "shopByLanguage": "Nach Sprache",
+    "featured": "Empfohlen"
   },
   "categories": {
     "displays": "Displays",
-    "etbs": "Elite Trainer Boxes",
+    "etbs": "Elite Trainer Boxen",
     "boosters": "Booster Packs",
-    "accessories": "Accessories",
-    "singles": "Single Cards",
-    "graded": "Graded Cards"
+    "accessories": "Zubehör",
+    "singles": "Einzelkarten",
+    "graded": "Gegradete Karten"
   },
   "languages": {
-    "EN": "English",
-    "DE": "German",
-    "FR": "French",
-    "JP": "Japanese",
-    "IT": "Italian",
-    "ES": "Spanish"
+    "EN": "Englisch",
+    "DE": "Deutsch",
+    "FR": "Französisch",
+    "JP": "Japanisch",
+    "IT": "Italienisch",
+    "ES": "Spanisch"
   },
   "locale": {
     "en": "English",
@@ -103,499 +102,499 @@
     "fr": "Français"
   },
   "availability": {
-    "in-stock": "In stock",
-    "low-stock": "Low stock",
-    "sold-out": "Sold out",
-    "pre-order": "Pre-order",
-    "restocking": "Restocking"
+    "in-stock": "An Lager",
+    "low-stock": "Wenig Lager",
+    "sold-out": "Ausverkauft",
+    "pre-order": "Vorbestellung",
+    "restocking": "Nachschub folgt"
   },
   "search": {
-    "placeholder": "Search products, sets or set codes",
-    "hint": "Press {{key}} to search",
-    "emptyTitle": "Nothing matched that",
-    "emptyBody": "Try a set code like SV10, or browse a category.",
-    "startTitle": "Search the catalogue",
-    "startBody": "Product names, set names and set codes.",
-    "resultsFor": "Results for “{{query}}”",
-    "navigateHint": "↑↓ to navigate · ↵ to open · esc to close"
+    "placeholder": "Produkte, Sets oder Set-Codes suchen",
+    "hint": "{{key}} drücken zum Suchen",
+    "emptyTitle": "Dazu haben wir nichts gefunden",
+    "emptyBody": "Versuch einen Set-Code wie SV10, oder stöbere in einer Kategorie.",
+    "startTitle": "Katalog durchsuchen",
+    "startBody": "Produktnamen, Set-Namen und Set-Codes.",
+    "resultsFor": "Ergebnisse für «{{query}}»",
+    "navigateHint": "↑↓ navigieren · ↵ öffnen · esc schliessen"
   },
   "footer": {
-    "blurb": "A Swiss collector-run source for sealed Pokémon TCG product and graded singles. Every order is checked, packed and dispatched by hand.",
+    "blurb": "Schweizer Sammler-Adresse für versiegeltes Pokémon TCG Product und gegradete Einzelkarten. Jede Bestellung wird von Hand geprüft, verpackt und versandt.",
     "shopHeading": "Shop",
-    "companyHeading": "Company",
-    "legalHeading": "Legal",
-    "newsletterHeading": "New stock, first",
-    "newsletterBody": "Occasional emails when displays land or graded cards are listed. No spam.",
-    "emailPlaceholder": "you@example.com",
-    "rights": "All rights reserved.",
-    "disclaimer": "PokéBoost is an independent retailer and is not affiliated with, endorsed by, or sponsored by Nintendo, Creatures Inc. or GAME FREAK inc."
+    "companyHeading": "Unternehmen",
+    "legalHeading": "Rechtliches",
+    "newsletterHeading": "Neue Ware zuerst",
+    "newsletterBody": "Gelegentliche E-Mails, wenn Displays eintreffen oder gegradete Karten gelistet werden. Kein Spam.",
+    "emailPlaceholder": "name@beispiel.ch",
+    "rights": "Alle Rechte vorbehalten.",
+    "disclaimer": "PokéBoost ist ein unabhängiger Händler und steht in keiner Verbindung zu Nintendo, Creatures Inc. oder GAME FREAK inc., wird von diesen weder unterstützt noch gesponsert."
   },
   "newsletter": {
-    "success": "You're on the list. Watch your inbox.",
-    "error": "Something went wrong. Please try again.",
-    "invalidEmail": "Enter a valid email address."
+    "success": "Du bist dabei. Schau in dein Postfach.",
+    "error": "Da ist etwas schiefgelaufen. Bitte versuch es nochmals.",
+    "invalidEmail": "Bitte eine gültige E-Mail-Adresse eingeben."
   },
   "notFound": {
     "code": "404",
-    "title": "This page slipped out of the binder",
-    "body": "The page you were after doesn't exist, or it moved. Try a search, or start from a category.",
-    "backHome": "Back to home",
-    "codeLabel": "Not found"
+    "title": "Diese Seite ist aus dem Ordner gerutscht",
+    "body": "Die gesuchte Seite gibt es nicht, oder sie ist umgezogen. Probier die Suche, oder starte bei einer Kategorie.",
+    "backHome": "Zurück zur Startseite",
+    "codeLabel": "Nicht gefunden"
   },
   "legal": {
     "impressum": "Impressum",
-    "privacy": "Privacy policy",
-    "terms": "Terms & conditions",
-    "shipping": "Shipping & returns",
-    "placeholderNotice": "This section is awaiting final copy from PokéBoost.",
-    "impressumMeta": "Legal entity details for PokéBoost as required under Swiss law.",
-    "privacyMeta": "How PokéBoost handles personal data.",
-    "termsMeta": "Terms and conditions for the PokéBoost catalogue site.",
-    "shippingMeta": "Dispatch times, packing standards, shipping rates and returns.",
-    "impressumEntity": "Legal entity",
-    "impressumDisclaimer": "Trade marks and content",
-    "impressumDisclaimerBody": "All product photography and site content is © PokéBoost unless stated otherwise. Product names and set names are used descriptively to identify goods offered for sale.",
-    "impressumLiability": "Liability for links",
-    "impressumLiabilityBody": "This site links to external marketplaces (Cardmarket, Ricardo) and to grading company databases. We have no control over the content of those sites and accept no liability for them. Purchases made on those platforms are governed by their own terms.",
+    "privacy": "Datenschutzerklärung",
+    "terms": "AGB",
+    "shipping": "Versand & Rückgabe",
+    "placeholderNotice": "Für diesen Abschnitt steht der definitive Text von PokéBoost noch aus.",
+    "impressumMeta": "Angaben zum Unternehmen PokéBoost gemäss Schweizer Recht.",
+    "privacyMeta": "Wie PokéBoost mit Personendaten umgeht.",
+    "termsMeta": "Allgemeine Geschäftsbedingungen für die PokéBoost-Katalogseite.",
+    "shippingMeta": "Versandzeiten, Verpackungsstandards, Versandkosten und Rückgabe.",
+    "impressumEntity": "Unternehmen",
+    "impressumDisclaimer": "Marken und Inhalte",
+    "impressumDisclaimerBody": "Sämtliche Produktfotografie und Inhalte dieser Website sind © PokéBoost, sofern nicht anders angegeben. Produkt- und Set-Namen werden beschreibend verwendet, um die angebotene Ware zu bezeichnen.",
+    "impressumLiability": "Haftung für Links",
+    "impressumLiabilityBody": "Diese Website verlinkt auf externe Marktplätze (Cardmarket, Ricardo) und auf Datenbanken von Grading-Unternehmen. Wir haben keinen Einfluss auf die Inhalte dieser Seiten und übernehmen dafür keine Haftung. Für Käufe auf diesen Plattformen gelten deren eigene Bedingungen.",
     "fields": {
-      "legalName": "Legal name",
-      "legalForm": "Legal form",
-      "representative": "Represented by",
-      "address": "Address",
-      "email": "Email",
-      "phone": "Phone",
+      "legalName": "Firmenname",
+      "legalForm": "Rechtsform",
+      "representative": "Vertreten durch",
+      "address": "Adresse",
+      "email": "E-Mail",
+      "phone": "Telefon",
       "uid": "UID",
-      "vat": "VAT number",
-      "register": "Commercial register"
+      "vat": "MWST-Nummer",
+      "register": "Handelsregister"
     },
     "privacyDoc": {
       "sections": [
         {
-          "heading": "What we collect",
-          "body": "This site has no accounts, no cart and no tracking cookies. The only personal data it can receive is what you type into the contact form or the newsletter field.",
-          "placeholder": "Client to confirm the exact analytics setup, if any, and name the provider and retention period here."
+          "heading": "Was wir erheben",
+          "body": "Diese Website hat keine Benutzerkonten, keinen Warenkorb und keine Tracking-Cookies. Die einzigen Personendaten, die sie erhalten kann, sind jene, die du im Kontaktformular oder im Newsletter-Feld einträgst.",
+          "placeholder": "Kunde bestätigt das genaue Analytics-Setup, falls vorhanden, und nennt hier Anbieter und Aufbewahrungsdauer."
         },
         {
-          "heading": "Contact form",
-          "body": "Your name, email address and message are sent to the form provider and forwarded to us by email. They are used to answer your enquiry and for nothing else.",
-          "placeholder": "Client to name the form provider and where the data is stored once chosen — see src/lib/contact.ts."
+          "heading": "Kontaktformular",
+          "body": "Name, E-Mail-Adresse und Nachricht werden an den Formularanbieter übermittelt und uns per E-Mail weitergeleitet. Sie dienen ausschliesslich der Beantwortung deiner Anfrage.",
+          "placeholder": "Kunde nennt den Formularanbieter und den Speicherort der Daten, sobald gewählt — siehe src/lib/contact.ts."
         },
         {
           "heading": "Newsletter",
-          "body": "If you subscribe, your email address is stored by our newsletter provider until you unsubscribe. Every email includes a one-click unsubscribe link.",
-          "placeholder": "Client to name the newsletter provider and its data location — see src/lib/newsletter.ts."
+          "body": "Bei einer Anmeldung wird deine E-Mail-Adresse bis zur Abmeldung beim Newsletter-Anbieter gespeichert. Jede E-Mail enthält einen Abmeldelink mit einem Klick.",
+          "placeholder": "Kunde nennt den Newsletter-Anbieter und dessen Datenstandort — siehe src/lib/newsletter.ts."
         },
         {
-          "heading": "Purchases",
-          "body": "Orders are placed on Cardmarket or Ricardo, not here. Those platforms collect and process your payment and delivery details under their own privacy policies, and we only receive what is needed to fulfil the order."
+          "heading": "Käufe",
+          "body": "Bestellungen laufen über Cardmarket oder Ricardo, nicht über diese Seite. Diese Plattformen erheben und verarbeiten deine Zahlungs- und Lieferdaten nach ihren eigenen Datenschutzerklärungen; wir erhalten nur, was zur Ausführung der Bestellung nötig ist."
         },
         {
-          "heading": "Your rights",
-          "body": "Under the Swiss Federal Act on Data Protection you may request access to the data we hold about you, ask for it to be corrected, or ask for it to be deleted. Write to the email address in the Impressum."
+          "heading": "Deine Rechte",
+          "body": "Nach dem Schweizer Datenschutzgesetz kannst du Auskunft über die zu dir gespeicherten Daten verlangen sowie deren Berichtigung oder Löschung. Schreib an die im Impressum genannte E-Mail-Adresse."
         },
         {
-          "heading": "Changes",
-          "body": "If this policy changes materially, the updated version will be posted here with a revised date.",
-          "placeholder": "Client to add a \"last updated\" date once the final copy is approved."
+          "heading": "Änderungen",
+          "body": "Bei wesentlichen Änderungen dieser Erklärung wird die aktualisierte Fassung hier mit neuem Datum veröffentlicht.",
+          "placeholder": "Kunde ergänzt ein «Zuletzt aktualisiert»-Datum, sobald der finale Text freigegeben ist."
         }
       ]
     },
     "termsDoc": {
       "sections": [
         {
-          "heading": "Scope",
-          "body": "These terms cover the use of this website. They do not cover purchases — those are governed by the terms of the marketplace you buy through (Cardmarket or Ricardo).",
-          "placeholder": "Client or their lawyer to confirm this scoping is correct for the business structure."
+          "heading": "Geltungsbereich",
+          "body": "Diese Bedingungen regeln die Nutzung dieser Website. Sie regeln nicht die Käufe — dafür gelten die Bedingungen des Marktplatzes, über den du kaufst (Cardmarket oder Ricardo).",
+          "placeholder": "Kunde oder dessen Anwalt bestätigt, dass dieser Geltungsbereich zur Unternehmensstruktur passt."
         },
         {
-          "heading": "Catalogue accuracy",
-          "body": "We keep listings accurate, but availability and pricing on this site may lag behind the marketplaces. The listing on Cardmarket or Ricardo is authoritative for both price and stock at the moment of purchase."
+          "heading": "Richtigkeit des Katalogs",
+          "body": "Wir halten die Angaben aktuell, doch Verfügbarkeit und Preise auf dieser Seite können den Marktplätzen hinterherhinken. Massgebend für Preis und Lagerbestand im Kaufzeitpunkt ist das Inserat auf Cardmarket oder Ricardo."
         },
         {
-          "heading": "Product descriptions",
-          "body": "Condition assessments are our honest opinion, made by hand against the scale published in the FAQ. Grading opinions issued by PSA, BGS, CGC or ACE are theirs, not ours; we report the grade the card carries."
+          "heading": "Produktbeschreibungen",
+          "body": "Zustandsbeurteilungen sind unsere ehrliche Einschätzung, von Hand nach der im FAQ veröffentlichten Skala vorgenommen. Grading-Urteile von PSA, BGS, CGC oder ACE stammen von diesen Unternehmen, nicht von uns; wir geben die Note wieder, die die Karte trägt."
         },
         {
-          "heading": "Intellectual property",
-          "body": "Site design, text and photography belong to PokéBoost. Pokémon and all associated names and artwork are the property of Nintendo, Creatures Inc. and GAME FREAK inc. PokéBoost is an independent retailer with no affiliation to them."
+          "heading": "Geistiges Eigentum",
+          "body": "Gestaltung, Texte und Fotografie dieser Website gehören PokéBoost. Pokémon und alle zugehörigen Namen und Artworks sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. PokéBoost ist ein unabhängiger Händler ohne Verbindung zu diesen Unternehmen."
         },
         {
-          "heading": "Limitation of liability",
-          "body": "This site is provided as-is. We are not liable for losses arising from decisions made on the basis of information published here.",
-          "placeholder": "Client or their lawyer to supply the operative liability wording for Swiss law."
+          "heading": "Haftungsbeschränkung",
+          "body": "Diese Website wird ohne Gewähr bereitgestellt. Für Schäden aus Entscheidungen, die auf hier veröffentlichten Informationen beruhen, haften wir nicht.",
+          "placeholder": "Kunde oder dessen Anwalt liefert den massgebenden Haftungstext nach Schweizer Recht."
         },
         {
-          "heading": "Governing law",
-          "body": "Swiss law applies.",
-          "placeholder": "Client to confirm the place of jurisdiction (usually the company seat)."
+          "heading": "Anwendbares Recht",
+          "body": "Es gilt Schweizer Recht.",
+          "placeholder": "Kunde bestätigt den Gerichtsstand (in der Regel der Sitz des Unternehmens)."
         }
       ]
     },
     "shippingDoc": {
       "sections": [
         {
-          "heading": "Dispatch times",
-          "body": "Orders are dispatched from Switzerland within 2–3 working days. Orders placed on a Friday afternoon usually go out on the Monday. Pre-orders ship within 48 hours of the Swiss release date."
+          "heading": "Versandzeiten",
+          "body": "Bestellungen verlassen die Schweiz innert 2–3 Werktagen. Bestellungen von Freitagnachmittag gehen üblicherweise am Montag raus. Vorbestellungen versenden wir innert 48 Stunden nach dem Schweizer Erscheinungsdatum."
         },
         {
-          "heading": "Rates",
-          "body": "Flat rate CHF 7.00 within Switzerland, free on orders over CHF 150.00. Shipping is charged and collected by Cardmarket or Ricardo at checkout, so the exact amount is shown before you confirm.",
-          "placeholder": "Client to confirm rates, and to add tracked and express options if offered."
+          "heading": "Kosten",
+          "body": "Pauschal CHF 7.00 innerhalb der Schweiz, gratis ab CHF 150.00. Der Versand wird von Cardmarket oder Ricardo beim Checkout verrechnet, der genaue Betrag wird dir also vor der Bestätigung angezeigt.",
+          "placeholder": "Kunde bestätigt die Tarife und ergänzt Tracking- und Express-Optionen, falls angeboten."
         },
         {
-          "heading": "Where we ship",
-          "body": "Switzerland and Liechtenstein directly. For the rest of Europe, order through Cardmarket — they handle cross-border shipping and the customs paperwork."
+          "heading": "Wohin wir liefern",
+          "body": "Direkt in die Schweiz und nach Liechtenstein. Für das übrige Europa bestellst du über Cardmarket — dort werden grenzüberschreitender Versand und Zollpapiere abgewickelt."
         },
         {
-          "heading": "How orders are packed",
-          "body": "Singles ship sleeved, in a toploader, taped inside a rigid mailer. Graded slabs ship sleeved and double-boxed. Sealed displays and ETBs are wrapped with corner protection inside an oversized box, because corner damage in transit is the most common way sealed product loses value."
+          "heading": "Wie wir verpacken",
+          "body": "Einzelkarten gehen in Sleeve und Toploader, festgeklebt in einem stabilen Versandkarton. Gegradete Slabs versenden wir gesleevt und doppelt verpackt. Versiegelte Displays und ETBs werden mit Eckenschutz in einer grösseren Schachtel versandt, weil Eckenschäden auf dem Transportweg der häufigste Grund für Wertverlust bei Sealed Product sind."
         },
         {
-          "heading": "Damage in transit",
-          "body": "Photograph the packaging before unpacking further and contact us the same day. A damaged corner on a sealed display is a real loss of value and we treat it as one."
+          "heading": "Transportschäden",
+          "body": "Fotografiere die Verpackung, bevor du weiter auspackst, und melde dich gleichentags. Eine beschädigte Ecke an einem versiegelten Display ist ein echter Wertverlust und wird von uns auch so behandelt."
         },
         {
-          "heading": "Returns",
-          "body": "Returns are handled under the policy of the marketplace you ordered through. Sealed product that has been opened cannot be returned.",
-          "placeholder": "Client to confirm the returns window and any conditions beyond the platform policies."
+          "heading": "Rückgabe",
+          "body": "Rückgaben richten sich nach den Bedingungen des Marktplatzes, über den du bestellt hast. Geöffnetes Sealed Product kann nicht zurückgegeben werden.",
+          "placeholder": "Kunde bestätigt die Rückgabefrist und allfällige Bedingungen über die Plattformrichtlinien hinaus."
         }
       ]
     }
   },
   "home": {
     "hero": {
-      "eyebrow": "Swiss-based · Collector-run",
-      "headlineA": "Sealed product,",
-      "headlineB": "graded properly.",
-      "lede": "Displays, Elite Trainer Boxes and graded singles, sourced from official distribution and checked by hand. Every cert number published up front.",
-      "footnote": "Dispatch in 2–3 working days · Checkout on Cardmarket or Ricardo"
+      "eyebrow": "Aus der Schweiz · Von einem Sammler",
+      "headlineA": "Sealed Product,",
+      "headlineB": "richtig gegradet.",
+      "lede": "Displays, Elite Trainer Boxen und gegradete Einzelkarten aus offizieller Distribution, von Hand geprüft. Jede Zertifikatsnummer steht offen im Inserat.",
+      "footnote": "Versand in 2–3 Werktagen · Kauf über Cardmarket oder Ricardo"
     },
     "trust": {
-      "label": "Why buy from PokéBoost",
+      "label": "Warum bei PokéBoost kaufen",
       "swiss-dispatch": {
-        "label": "Swiss dispatch",
-        "detail": "Packed and posted from Switzerland in 2–3 working days."
+        "label": "Versand aus der Schweiz",
+        "detail": "In 2–3 Werktagen in der Schweiz verpackt und aufgegeben."
       },
       "authenticity": {
-        "label": "Authenticity guaranteed",
-        "detail": "Sealed product sourced from official distribution only."
+        "label": "Echtheit garantiert",
+        "detail": "Sealed Product ausschliesslich aus offizieller Distribution."
       },
       "collector-run": {
-        "label": "Collector-run",
-        "detail": "Bought, checked and packed by one collector, not a warehouse."
+        "label": "Von einem Sammler",
+        "detail": "Von einer Person eingekauft, geprüft und verpackt, nicht von einem Lager."
       },
       "secure-checkout": {
-        "label": "Secure checkout",
-        "detail": "Payment and buyer protection handled by Cardmarket and Ricardo."
+        "label": "Sicherer Checkout",
+        "detail": "Zahlung und Käuferschutz laufen über Cardmarket und Ricardo."
       }
     },
     "categories": {
-      "eyebrow": "The catalogue",
-      "title": "Shop by category",
-      "lede": "Six categories, from sealed displays down to the sleeves you store them in."
+      "eyebrow": "Das Sortiment",
+      "title": "Nach Kategorie einkaufen",
+      "lede": "Sechs Kategorien, vom versiegelten Display bis zu den Sleeves, in denen du es aufbewahrst."
     },
     "newArrivals": {
-      "eyebrow": "Just landed",
-      "title": "New arrivals",
-      "lede": "The most recent stock to reach the shelf. Sealed product moves fast — graded singles less so."
+      "eyebrow": "Gerade eingetroffen",
+      "title": "Neuheiten",
+      "lede": "Die jüngsten Zugänge im Regal. Sealed Product ist schnell weg — gegradete Einzelkarten etwas weniger."
     },
     "graded": {
       "eyebrow": "PSA · BGS · CGC · ACE",
-      "title": "Graded cards, cert published",
-      "lede": "Every slab we list carries its certification number on the listing, not on request. Look it up on the grader’s own population database before you spend anything.",
-      "cert": "Cert",
-      "footnote": "Verify at psacard.com/cert · beckett.com · cgccards.com · acegrading.com"
+      "title": "Gegradete Karten, Zertifikat offen",
+      "lede": "Jeder Slab, den wir listen, trägt seine Zertifikatsnummer direkt im Inserat, nicht erst auf Anfrage. Prüf sie in der Datenbank des Grading-Unternehmens, bevor du Geld ausgibst.",
+      "cert": "Zert.",
+      "footnote": "Prüfen unter psacard.com/cert · beckett.com · cgccards.com · acegrading.com"
     },
     "bestSellers": {
-      "eyebrow": "Moving fastest",
-      "title": "Best sellers",
-      "lede": "What Swiss collectors actually bought this month, in order."
+      "eyebrow": "Am schnellsten weg",
+      "title": "Bestseller",
+      "lede": "Was Schweizer Sammler diesen Monat tatsächlich gekauft haben, der Reihe nach."
     },
     "why": {
-      "eyebrow": "How we work",
-      "title": "Why PokéBoost",
-      "lede": "Three things we do differently, all of which you can check.",
+      "eyebrow": "Wie wir arbeiten",
+      "title": "Warum PokéBoost",
+      "lede": "Drei Dinge, die wir anders machen — alle nachprüfbar.",
       "sourcing": {
-        "title": "Sourced, not resold",
-        "body": "Sealed product comes from official distribution, never from the secondary market. Loose booster packs are only ever ones we opened a display for ourselves — resealed packs are a real problem and there is no way to verify a pack you did not open the box for.",
-        "stat": "100% of sealed stock from official distribution"
+        "title": "Bezogen, nicht weiterverkauft",
+        "body": "Sealed Product kommt aus offizieller Distribution, nie vom Sekundärmarkt. Lose Booster stammen ausschliesslich aus Displays, die wir selbst geöffnet haben — wieder versiegelte Packs sind ein reales Problem, und ein Pack, dessen Display man nicht selbst geöffnet hat, lässt sich nicht überprüfen.",
+        "stat": "100% des Sealed Product aus offizieller Distribution"
       },
       "condition": {
-        "title": "Graded against a published scale",
-        "body": "Every raw single is checked under a loupe against a condition scale we publish on the FAQ. Where a card sits between two grades we list the lower one, and any specific flaw is named in the description and photographed close up.",
-        "stat": "Borderline cards always listed at the lower grade"
+        "title": "Nach veröffentlichter Skala beurteilt",
+        "body": "Jede rohe Einzelkarte wird unter der Lupe gegen eine Zustandsskala geprüft, die wir im FAQ veröffentlichen. Liegt eine Karte zwischen zwei Stufen, listen wir die tiefere. Jeder konkrete Mangel wird in der Beschreibung benannt und aus der Nähe fotografiert.",
+        "stat": "Grenzfälle immer in der tieferen Stufe gelistet"
       },
       "dispatch": {
-        "title": "Packed to survive the post",
-        "body": "Singles ship sleeved, in a toploader, taped into a rigid mailer. Slabs ship double-boxed. Sealed displays get corner protection inside a box a size up, because corner damage in transit is the fastest way sealed product loses value.",
-        "stat": "Dispatched in 2–3 working days"
+        "title": "Verpackt für den Postweg",
+        "body": "Einzelkarten gehen in Sleeve und Toploader, festgeklebt in einem stabilen Versandkarton. Slabs versenden wir doppelt verpackt. Versiegelte Displays erhalten Eckenschutz in einer grösseren Schachtel, denn Eckenschäden auf dem Transportweg sind der schnellste Weg, wie Sealed Product an Wert verliert.",
+        "stat": "Versand in 2–3 Werktagen"
       }
     },
     "whereToBuy": {
-      "eyebrow": "No cart here — on purpose",
-      "title": "Where to buy",
-      "lede": "Every order goes through Cardmarket or Ricardo. Both hold your payment, run their own buyer protection and publish our full seller history. You are better protected than you would be buying direct.",
-      "compare": "Compare the two platforms in full",
+      "eyebrow": "Kein Warenkorb — mit Absicht",
+      "title": "Wo kaufen",
+      "lede": "Jede Bestellung läuft über Cardmarket oder Ricardo. Beide halten deine Zahlung zurück, betreiben ihren eigenen Käuferschutz und veröffentlichen unsere vollständige Verkäufer-Historie. Du bist damit besser geschützt als beim Direktkauf.",
+      "compare": "Beide Plattformen im Vergleich",
       "cardmarket": {
-        "expect": "Europe’s largest TCG marketplace. Buyer protection on every order, tracked shipping, and our full seller history in one place.",
-        "strength1": "Buyer protection on every transaction",
-        "strength2": "Full public seller rating and order history",
-        "strength3": "Best for singles and graded cards",
-        "strength4": "Ships across Europe, not just Switzerland"
+        "expect": "Europas grösster TCG-Marktplatz. Käuferschutz bei jeder Bestellung, verfolgbarer Versand und unsere komplette Verkäufer-Historie an einem Ort.",
+        "strength1": "Käuferschutz bei jeder Transaktion",
+        "strength2": "Öffentliche Bewertung und vollständige Bestellhistorie",
+        "strength3": "Am besten für Einzelkarten und gegradete Karten",
+        "strength4": "Versand in ganz Europa, nicht nur in der Schweiz"
       },
       "ricardo": {
-        "expect": "Switzerland’s own marketplace. Pay with TWINT, buy now or bid, and keep the whole transaction domestic.",
-        "strength1": "TWINT and Swiss payment methods",
-        "strength2": "Domestic shipping, no customs",
-        "strength3": "Auction and buy-now listings",
-        "strength4": "Best for sealed displays and bundles"
+        "expect": "Der Schweizer Marktplatz. Zahlung mit TWINT, sofort kaufen oder bieten — und alles bleibt im Inland.",
+        "strength1": "TWINT und Schweizer Zahlungsmittel",
+        "strength2": "Inlandversand, kein Zoll",
+        "strength3": "Auktionen und Sofort-Kaufen",
+        "strength4": "Am besten für versiegelte Displays und Bundles"
       }
     },
     "instagram": {
-      "title": "From the bench",
-      "lede": "New stock, pack openings and orders going out the door."
+      "title": "Aus der Werkstatt",
+      "lede": "Neue Ware, Pack-Openings und Bestellungen auf dem Weg zur Post."
     },
     "reviews": {
-      "eyebrow": "From buyers",
-      "title": "What collectors say",
-      "lede": "Feedback left on our Cardmarket and Ricardo storefronts, and sent to us directly.",
-      "count": "{{count}} review",
-      "count_other": "{{count}} reviews",
-      "ratedBy": "Rated {{rating}} out of 5 by"
+      "eyebrow": "Von Käufern",
+      "title": "Was Sammler sagen",
+      "lede": "Bewertungen auf unseren Cardmarket- und Ricardo-Shops sowie direkt an uns gerichtete Rückmeldungen.",
+      "count": "{{count}} Bewertung",
+      "count_other": "{{count}} Bewertungen",
+      "ratedBy": "Mit {{rating}} von 5 bewertet von"
     }
   },
   "shop": {
     "meta": {
-      "title": "Shop all",
-      "description": "Browse every sealed display, Elite Trainer Box, booster, single and graded card we currently hold. Filter by card language, availability and price."
+      "title": "Alles im Shop",
+      "description": "Stöbere durch alle versiegelten Displays, Elite Trainer Boxen, Booster, Einzelkarten und gegradeten Karten an Lager. Filter nach Kartensprache, Verfügbarkeit und Preis."
     },
-    "eyebrow": "Everything in stock",
-    "title": "The catalogue",
-    "lede": "Filter by card language, availability and price. Every listing links straight through to Cardmarket or Ricardo.",
-    "showResults": "Show {{count}} result",
-    "showResults_other": "Show {{count}} results",
+    "eyebrow": "Alles an Lager",
+    "title": "Das Sortiment",
+    "lede": "Filter nach Kartensprache, Verfügbarkeit und Preis. Jedes Inserat führt direkt zu Cardmarket oder Ricardo.",
+    "showResults": "{{count}} Ergebnis anzeigen",
+    "showResults_other": "{{count}} Ergebnisse anzeigen",
     "filters": {
-      "title": "Filters",
-      "category": "Category",
-      "language": "Card language",
-      "availability": "Availability",
-      "price": "Price",
-      "maxPrice": "Maximum price",
-      "anyPrice": "Any price",
-      "upTo": "Up to CHF {{price}}",
+      "title": "Filter",
+      "category": "Kategorie",
+      "language": "Kartensprache",
+      "availability": "Verfügbarkeit",
+      "price": "Preis",
+      "maxPrice": "Höchstpreis",
+      "anyPrice": "Beliebiger Preis",
+      "upTo": "Bis CHF {{price}}",
       "grading": "Grading",
-      "gradedOnly": "Graded cards only"
+      "gradedOnly": "Nur gegradete Karten"
     },
     "sort": {
-      "label": "Sort",
-      "newest": "Newest",
-      "price-asc": "Price, low to high",
-      "price-desc": "Price, high to low",
+      "label": "Sortieren",
+      "newest": "Neuste",
+      "price-asc": "Preis, aufsteigend",
+      "price-desc": "Preis, absteigend",
       "name": "Name, A–Z"
     },
     "empty": {
-      "title": "Nothing matches those filters",
-      "body": "Try widening the price range or clearing a card language. If you are after something specific we do not list, ask — we can usually source singles within two to three weeks.",
-      "browseAll": "Browse everything"
+      "title": "Zu diesen Filtern gibt es nichts",
+      "body": "Erweitere die Preisspanne oder entferne eine Kartensprache. Wenn du etwas Bestimmtes suchst, das wir nicht listen, frag nach — Einzelkarten beschaffen wir meist innert zwei bis drei Wochen.",
+      "browseAll": "Alles ansehen"
     },
-    "resultsHeading": "Products"
+    "resultsHeading": "Produkte"
   },
   "product": {
     "setCode": "Set",
-    "language": "Language",
-    "grade": "Grade",
-    "cert": "Cert",
-    "checkoutNote": "Payment and buyer protection handled by the marketplace",
-    "related": "You might also like",
-    "relatedLede": "More from {{category}}.",
-    "noSpecs": "No specifications listed for this item.",
+    "language": "Sprache",
+    "grade": "Note",
+    "cert": "Zert.",
+    "checkoutNote": "Zahlung und Käuferschutz werden vom Marktplatz abgewickelt",
+    "related": "Könnte dir auch gefallen",
+    "relatedLede": "Mehr aus {{category}}.",
+    "noSpecs": "Für diesen Artikel sind keine Spezifikationen hinterlegt.",
     "tabs": {
-      "description": "Description",
-      "specs": "Specifications",
-      "shipping": "Shipping"
+      "description": "Beschreibung",
+      "specs": "Spezifikationen",
+      "shipping": "Versand"
     },
     "trust": {
-      "authenticity": "Sourced from official distribution",
-      "dispatch": "Dispatched from Switzerland in 2–3 working days",
-      "packing": "Sleeved, protected and double-boxed"
+      "authenticity": "Aus offizieller Distribution bezogen",
+      "dispatch": "Versand aus der Schweiz in 2–3 Werktagen",
+      "packing": "Gesleevt, geschützt und doppelt verpackt"
     },
-    "shippingBody": "Dispatched from Switzerland within 2–3 working days. Flat rate CHF 7, free over CHF 150.\n\nShipping is charged by Cardmarket or Ricardo at checkout, so the exact figure is shown before you confirm.\n\n- Singles ship sleeved, in a toploader, inside a rigid mailer\n- Graded slabs ship sleeved and double-boxed\n- Sealed displays get corner protection inside an oversized box"
+    "shippingBody": "Versand aus der Schweiz innert 2–3 Werktagen. Pauschal CHF 7, gratis ab CHF 150.\n\nDer Versand wird von Cardmarket oder Ricardo beim Checkout verrechnet, der genaue Betrag wird dir also vor der Bestätigung angezeigt.\n\n- Einzelkarten gehen in Sleeve und Toploader in einem stabilen Versandkarton\n- Gegradete Slabs werden gesleevt und doppelt verpackt versandt\n- Versiegelte Displays erhalten Eckenschutz in einer grösseren Schachtel"
   },
   "about": {
     "meta": {
-      "title": "About",
-      "description": "PokéBoost is a Swiss collector-run source for sealed Pokémon TCG product and graded singles. How we source, how we grade, and who is behind it."
+      "title": "Über uns",
+      "description": "PokéBoost ist eine Schweizer Sammler-Adresse für versiegeltes Pokémon TCG Product und gegradete Einzelkarten. Woher wir beziehen, wie wir beurteilen und wer dahintersteckt."
     },
-    "eyebrow": "For collectors, by a collector",
-    "title": "One person, a lot of cardboard",
-    "lede": "PokéBoost is not a warehouse. It is one collector in Switzerland who buys sealed product from official distribution, checks every card by hand, and packs every order personally. That has limits, and it has advantages — this page is honest about both.",
+    "eyebrow": "Von einem Sammler, für Sammler",
+    "title": "Eine Person, sehr viel Karton",
+    "lede": "PokéBoost ist kein Lager. Es ist ein Sammler in der Schweiz, der Sealed Product aus offizieller Distribution kauft, jede Karte von Hand prüft und jede Bestellung persönlich verpackt. Das hat Grenzen und es hat Vorteile — diese Seite ist bei beidem ehrlich.",
     "origin": {
-      "title": "It started with a binder",
-      "body1": "Like most people in this hobby, the collection came before the business. A binder in the late nineties, a long gap, and then the realisation in 2020 that the cards in the loft were worth more than the loft.",
-      "body2": "What followed was two years of buying badly — overpaying at the top of a bubble, getting a resealed pack, learning what a print line does to a grade. Most of what PokéBoost does differently comes directly from those mistakes."
+      "title": "Angefangen hat es mit einem Ordner",
+      "body1": "Wie bei den meisten in diesem Hobby war die Sammlung vor dem Geschäft da. Ein Ordner in den späten Neunzigern, eine lange Pause, und dann 2020 die Erkenntnis, dass die Karten auf dem Dachboden mehr wert waren als der Dachboden.",
+      "body2": "Danach folgten zwei Jahre schlechter Käufe — auf dem Höhepunkt einer Blase zu viel bezahlt, ein wieder versiegeltes Pack erwischt, gelernt, was eine Drucklinie mit einer Note macht. Das meiste, was PokéBoost anders macht, kommt direkt aus diesen Fehlern."
     },
     "sourcing": {
-      "title": "Where the stock comes from",
-      "body1": "Sealed product comes from official distribution, not the secondary market. That is a harder way to buy — allocations are limited, and popular sets sell out before they are announced — but it is the only way to stand behind a seal.",
-      "body2": "Singles come from displays opened in-house, from collections bought directly, and occasionally from other collectors we know. Every one is checked before it is listed, and if provenance is unclear it does not get listed at all."
+      "title": "Woher die Ware kommt",
+      "body1": "Sealed Product kommt aus offizieller Distribution, nicht vom Sekundärmarkt. Das ist der schwierigere Weg — Kontingente sind begrenzt, und beliebte Sets sind ausverkauft, bevor sie angekündigt werden — aber nur so kann man für ein Siegel geradestehen.",
+      "body2": "Einzelkarten stammen aus selbst geöffneten Displays, aus direkt angekauften Sammlungen und gelegentlich von Sammlern, die wir kennen. Jede wird vor dem Listen geprüft, und wenn die Herkunft unklar ist, wird sie gar nicht erst gelistet."
     },
     "founder": {
-      "eyebrow": "Who you are buying from",
-      "title": "The person packing your order",
-      "body1": "Every message to this site is answered by the same person who bought the stock, graded it, listed it and will put it in the post. There is no support team and no queue.",
-      "body2": "The practical upside is that you can ask a real question and get a real answer — whether a card is likely to grade, whether a sealed box is worth holding, whether you should buy it at all. We have talked people out of purchases more than once.",
-      "body3": "The practical downside is capacity. Replies come within a day on working days, not within minutes, and during a big release they can take longer.",
-      "signature": "[PLACEHOLDER — owner name and a line about them]"
+      "eyebrow": "Bei wem du kaufst",
+      "title": "Die Person, die deine Bestellung packt",
+      "body1": "Jede Nachricht an diese Seite beantwortet dieselbe Person, die die Ware eingekauft, beurteilt und gelistet hat und sie zur Post bringen wird. Es gibt kein Support-Team und keine Warteschlange.",
+      "body2": "Der praktische Vorteil: Du kannst eine echte Frage stellen und bekommst eine echte Antwort — ob eine Karte gut graden dürfte, ob sich ein versiegeltes Display zum Halten lohnt, ob du überhaupt kaufen solltest. Wir haben Leuten schon mehr als einmal von einem Kauf abgeraten.",
+      "body3": "Der praktische Nachteil ist die Kapazität. Antworten kommen an Werktagen innert eines Tages, nicht innert Minuten, und bei einem grossen Release kann es länger dauern.",
+      "signature": "[PLATZHALTER — Name der Inhaberin oder des Inhabers und ein Satz dazu]"
     },
     "values": {
-      "eyebrow": "What we stand for",
-      "title": "Four commitments",
-      "lede": "These are checkable claims, not slogans. If we break one, tell us.",
+      "eyebrow": "Wofür wir stehen",
+      "title": "Vier Zusagen",
+      "lede": "Das sind überprüfbare Aussagen, keine Slogans. Wenn wir eine brechen, sag es uns.",
       "honest": {
-        "title": "We will talk you out of a purchase",
-        "body": "If a sealed box is overpriced this month, or a raw single will not grade the way you are hoping, we say so before you buy rather than after."
+        "title": "Wir reden dir einen Kauf auch aus",
+        "body": "Wenn ein versiegeltes Display diesen Monat zu teuer ist oder eine rohe Einzelkarte nicht so graden wird, wie du hoffst, sagen wir das vor dem Kauf und nicht danach."
       },
       "condition": {
-        "title": "Condition is described, not implied",
-        "body": "Every flaw is named in the listing and photographed close up. Borderline cards are always listed at the lower of the two grades."
+        "title": "Zustand wird beschrieben, nicht angedeutet",
+        "body": "Jeder Mangel wird im Inserat benannt und aus der Nähe fotografiert. Grenzfälle listen wir immer in der tieferen der beiden Stufen."
       },
       "provenance": {
-        "title": "Cert numbers up front",
-        "body": "Every graded card carries its certification number in the listing so you can verify it on the grader own database before spending anything."
+        "title": "Zertifikatsnummern offen im Inserat",
+        "body": "Jede gegradete Karte trägt ihre Zertifikatsnummer im Inserat, damit du sie in der Datenbank des Grading-Unternehmens prüfen kannst, bevor du Geld ausgibst."
       },
       "pricing": {
-        "title": "One price, both platforms",
-        "body": "Where an item is listed on Cardmarket and Ricardo, the price is the same. Pick whichever you already have an account with."
+        "title": "Ein Preis, beide Plattformen",
+        "body": "Ist ein Artikel auf Cardmarket und Ricardo gelistet, kostet er gleich viel. Nimm die Plattform, bei der du bereits ein Konto hast."
       }
     },
     "cta": {
-      "title": "Have a look at what is in stock",
-      "body": "Or get in touch if you are after something specific — sourcing a particular single usually takes two to three weeks."
+      "title": "Schau dir an, was an Lager ist",
+      "body": "Oder melde dich, wenn du etwas Bestimmtes suchst — eine einzelne Karte zu beschaffen dauert meist zwei bis drei Wochen."
     }
   },
   "whereToBuy": {
     "meta": {
-      "title": "Where to buy",
-      "description": "PokéBoost sells through Cardmarket and Ricardo. What each platform is, how buyer protection works on both, and which one to choose."
+      "title": "Wo kaufen",
+      "description": "PokéBoost verkauft über Cardmarket und Ricardo. Was die Plattformen sind, wie der Käuferschutz jeweils funktioniert und welche du wählen solltest."
     },
-    "eyebrow": "No cart here — on purpose",
-    "title": "Where to buy",
-    "lede": "This site is the catalogue. Every purchase happens on our Cardmarket or Ricardo storefront, where the payment is held by the platform and buyer protection applies.",
-    "why": "That is a deliberate choice rather than a limitation. A small independent seller asking for your card details directly is a worse deal for you than the same seller operating under a marketplace that holds the money, publishes their full rating history, and will refund you if something goes wrong.",
+    "eyebrow": "Kein Warenkorb — mit Absicht",
+    "title": "Wo kaufen",
+    "lede": "Diese Seite ist der Katalog. Gekauft wird in unserem Cardmarket- oder Ricardo-Shop, wo die Plattform die Zahlung hält und der Käuferschutz greift.",
+    "why": "Das ist eine bewusste Entscheidung und keine Einschränkung. Ein kleiner unabhängiger Verkäufer, der direkt nach deinen Kartendaten fragt, ist für dich das schlechtere Geschäft als derselbe Verkäufer auf einem Marktplatz, der das Geld hält, die vollständige Bewertungshistorie veröffentlicht und dich entschädigt, wenn etwas schiefgeht.",
     "cardmarket": {
-      "what": "Cardmarket is the largest trading card marketplace in Europe, with several million listings across TCGs. Sellers are rated publicly on every completed order, and that history cannot be reset or hidden.",
-      "protection": "If an item does not arrive, or arrives in a condition other than described, you open a case through Cardmarket. They hold the funds during the dispute and refund you if it is not resolved. Their condition scale is standardised across all sellers, so \"Near Mint\" means the same thing everywhere."
+      "what": "Cardmarket ist der grösste Marktplatz für Sammelkarten in Europa mit mehreren Millionen Inseraten über alle TCGs hinweg. Verkäufer werden nach jeder abgeschlossenen Bestellung öffentlich bewertet, und diese Historie lässt sich weder zurücksetzen noch verbergen.",
+      "protection": "Kommt ein Artikel nicht an oder in einem anderen als dem beschriebenen Zustand, eröffnest du über Cardmarket einen Fall. Die Plattform hält das Geld während der Klärung zurück und erstattet es, wenn keine Lösung zustande kommt. Die Zustandsskala ist über alle Verkäufer hinweg vereinheitlicht — «Near Mint» bedeutet überall dasselbe."
     },
     "ricardo": {
-      "what": "Ricardo is Switzerland own marketplace — the domestic equivalent of eBay, with both auction and buy-now listings. Everything stays inside Switzerland, which means no customs, no import VAT and no three-week waits.",
-      "protection": "Ricardo holds payment until delivery is confirmed and runs its own dispute process. You can pay with TWINT, which most Swiss buyers prefer to entering card details anywhere."
+      "what": "Ricardo ist der Schweizer Marktplatz — das inländische Pendant zu eBay, mit Auktionen und Sofort-Kaufen. Alles bleibt in der Schweiz, das heisst kein Zoll, keine Einfuhrsteuer und keine dreiwöchigen Wartezeiten.",
+      "protection": "Ricardo hält die Zahlung zurück, bis die Lieferung bestätigt ist, und betreibt ein eigenes Schlichtungsverfahren. Bezahlen kannst du mit TWINT, was die meisten Schweizer Käuferinnen und Käufer lieber tun, als irgendwo Kartendaten einzugeben."
     },
     "compare": {
-      "eyebrow": "Side by side",
-      "title": "Which one should you use?",
-      "lede": "Both are fine. The differences that actually matter:",
-      "aspect": "Aspect",
+      "eyebrow": "Nebeneinander",
+      "title": "Welche solltest du nehmen?",
+      "lede": "Beide sind in Ordnung. Die Unterschiede, auf die es wirklich ankommt:",
+      "aspect": "Aspekt",
       "rows": {
         "payment": {
-          "label": "Payment methods",
-          "cardmarket": "Card, PayPal, bank transfer",
-          "ricardo": "TWINT, card, invoice"
+          "label": "Zahlungsmittel",
+          "cardmarket": "Karte, PayPal, Banküberweisung",
+          "ricardo": "TWINT, Karte, Rechnung"
         },
         "protection": {
-          "label": "Buyer protection",
-          "cardmarket": "Funds held, formal dispute process, standardised condition scale",
-          "ricardo": "Funds held until delivery confirmed, Swiss dispute process"
+          "label": "Käuferschutz",
+          "cardmarket": "Geld wird zurückgehalten, formelles Schlichtungsverfahren, einheitliche Zustandsskala",
+          "ricardo": "Geld wird bis zur bestätigten Lieferung zurückgehalten, Schweizer Schlichtungsverfahren"
         },
         "shipping": {
-          "label": "Shipping",
-          "cardmarket": "Across Europe; customs may apply outside Switzerland",
-          "ricardo": "Domestic only — no customs, no import VAT"
+          "label": "Versand",
+          "cardmarket": "In ganz Europa; ausserhalb der Schweiz kann Zoll anfallen",
+          "ricardo": "Nur Inland — kein Zoll, keine Einfuhrsteuer"
         },
         "bestFor": {
-          "label": "Best for",
-          "cardmarket": "Singles and graded cards; widest selection",
-          "ricardo": "Sealed displays and bundles; Swiss buyers"
+          "label": "Am besten für",
+          "cardmarket": "Einzelkarten und gegradete Karten; grösste Auswahl",
+          "ricardo": "Versiegelte Displays und Bundles; Schweizer Käufer"
         },
         "account": {
-          "label": "Account needed",
-          "cardmarket": "Yes, free",
-          "ricardo": "Yes, free"
+          "label": "Konto nötig",
+          "cardmarket": "Ja, kostenlos",
+          "ricardo": "Ja, kostenlos"
         }
       }
     },
     "dispatch": {
-      "title": "What happens after you order",
-      "body": "Orders are picked, checked against the listing photographs one more time, and packed the same way regardless of which platform they came through. Singles go sleeved into a toploader and taped inside a rigid mailer. Graded slabs are sleeved and double-boxed. Sealed displays get corner protection inside a box a size up, because a knocked corner is the fastest way sealed product loses value.",
-      "timeLabel": "Dispatch",
-      "rateLabel": "Flat rate",
-      "freeLabel": "Free over"
+      "title": "Was nach der Bestellung passiert",
+      "body": "Bestellungen werden zusammengestellt, ein weiteres Mal gegen die Inseratsfotos geprüft und gleich verpackt, unabhängig davon, über welche Plattform sie kamen. Einzelkarten kommen in Sleeve und Toploader, festgeklebt in einem stabilen Versandkarton. Gegradete Slabs werden gesleevt und doppelt verpackt. Versiegelte Displays erhalten Eckenschutz in einer grösseren Schachtel, denn eine angestossene Ecke ist der schnellste Weg, wie Sealed Product an Wert verliert.",
+      "timeLabel": "Versand",
+      "rateLabel": "Pauschale",
+      "freeLabel": "Gratis ab"
     },
     "cta": {
-      "title": "Both storefronts, same stock",
-      "body": "Pick whichever you already have an account with — the price is the same on both.",
-      "contact": "Or ask us a question first"
+      "title": "Beide Shops, dieselbe Ware",
+      "body": "Nimm die Plattform, bei der du bereits ein Konto hast — der Preis ist auf beiden derselbe.",
+      "contact": "Oder stell uns zuerst eine Frage"
     }
   },
   "contact": {
     "meta": {
-      "title": "Contact",
-      "description": "Ask about a product, a bulk order, grading, or selling a collection. Replies within 24 hours on working days."
+      "title": "Kontakt",
+      "description": "Fragen zu einem Produkt, einer Grossbestellung, zum Grading oder zum Verkauf einer Sammlung. Antwort innert 24 Stunden an Werktagen."
     },
-    "eyebrow": "Ask a real question",
-    "title": "Get in touch",
-    "lede": "Product questions, bulk orders, grading advice, or selling a collection — it all comes to the same person. Ask whatever you actually want to know.",
-    "about": "Enquiry about",
-    "prefill": "I have a question about {{product}}:\n\n",
-    "responseTime": "Usually {{time}}",
+    "eyebrow": "Stell eine echte Frage",
+    "title": "Kontakt aufnehmen",
+    "lede": "Produktfragen, Grossbestellungen, Grading-Beratung oder der Verkauf einer Sammlung — alles landet bei derselben Person. Frag, was du wirklich wissen willst.",
+    "about": "Anfrage zu",
+    "prefill": "Ich habe eine Frage zu {{product}}:\n\n",
+    "responseTime": "In der Regel {{time}}",
     "fields": {
-      "name": "Your name",
-      "email": "Email",
-      "subject": "Subject",
-      "message": "Message"
+      "name": "Dein Name",
+      "email": "E-Mail",
+      "subject": "Betreff",
+      "message": "Nachricht"
     },
     "subjects": {
-      "general": "General enquiry",
-      "product": "Product enquiry",
-      "bulk": "Bulk order",
-      "grading": "Grading question"
+      "general": "Allgemeine Anfrage",
+      "product": "Produktanfrage",
+      "bulk": "Grossbestellung",
+      "grading": "Frage zum Grading"
     },
     "errors": {
-      "name": "Please enter your name.",
-      "email": "Please enter a valid email address.",
-      "subject": "Please choose a subject.",
-      "message": "Please write at least a sentence so we can help.",
-      "messageLong": "That message is too long — please keep it under 5000 characters.",
-      "send": "Could not send that. Please try again, or email us directly."
+      "name": "Bitte gib deinen Namen ein.",
+      "email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "subject": "Bitte wähle einen Betreff.",
+      "message": "Bitte schreib mindestens einen Satz, damit wir helfen können.",
+      "messageLong": "Diese Nachricht ist zu lang — bitte halte sie unter 5000 Zeichen.",
+      "send": "Das liess sich nicht senden. Bitte versuch es nochmals, oder schreib uns direkt."
     },
     "success": {
-      "title": "Message sent",
-      "body": "Thanks — we will reply {{time}}.",
-      "again": "Send another message"
+      "title": "Nachricht gesendet",
+      "body": "Danke — wir antworten {{time}}.",
+      "again": "Weitere Nachricht senden"
     },
     "details": {
-      "title": "Direct details",
-      "email": "Email",
+      "title": "Direkte Kontaktdaten",
+      "email": "E-Mail",
       "instagram": "Instagram",
-      "response": "Response time"
+      "response": "Antwortzeit"
     },
     "faq": {
-      "title": "Common questions",
-      "lede": "Worth a look before you write — these come up most often.",
-      "all": "Read all FAQs"
+      "title": "Häufige Fragen",
+      "lede": "Ein Blick lohnt sich vor dem Schreiben — das kommt am häufigsten.",
+      "all": "Alle FAQ lesen"
     }
   },
   "faq": {
     "meta": {
       "title": "FAQ",
-      "description": "How ordering works without a checkout, shipping and packing, our condition scale, what PSA/BGS/CGC/ACE grades mean, and how to verify a cert number."
+      "description": "Wie das Bestellen ohne Checkout funktioniert, Versand und Verpackung, unsere Zustandsskala, was PSA-, BGS-, CGC- und ACE-Noten bedeuten und wie man eine Zertifikatsnummer prüft."
     },
-    "eyebrow": "Before you ask",
-    "title": "Frequently asked questions",
-    "lede": "Ordering, shipping, condition and grading, authenticity and returns. If the answer is not here, ask.",
-    "topics": "FAQ topics",
+    "eyebrow": "Bevor du fragst",
+    "title": "Häufige Fragen",
+    "lede": "Bestellung, Versand, Zustand und Grading, Echtheit und Rückgabe. Wenn die Antwort hier fehlt, frag nach.",
+    "topics": "FAQ-Themen",
     "cta": {
-      "title": "Still not answered?",
-      "body": "Ask directly — questions from buyers are how this page gets written."
+      "title": "Immer noch offen?",
+      "body": "Frag direkt — Fragen von Käufern sind der Grund, warum diese Seite existiert."
     }
   }
 }

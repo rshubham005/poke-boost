@@ -168,24 +168,27 @@ company database, so a number that does not resolve is worse than no number.
 
 ## Translation
 
-`en.json` holds **390 strings**, fully written. Both other locales are stubbed
-with the English text and carry a `_todo` marker at the top of the file.
+`en.json` holds **390 strings**.
 
 | Locale | Status |
 |---|---|
-| `de` | ⬜ untranslated — all 390 strings |
-| `fr` | ⬜ untranslated — all 390 strings |
+| `en` | ✅ source |
+| `de` | ✅ translated — 390 strings |
+| `fr` | ✅ translated — 390 strings |
 
-The language switcher works today and will show German and French — it just
-shows English text under those labels. Two options:
+All locales are translated. Two things worth knowing if you edit them:
 
-1. **Translate before launch.** Send `src/locales/en.json` to a translator; they
-   return `de.json` and `fr.json` with the same keys. Delete the `_todo` line.
-2. **Hide the switcher until then.** Trim `SUPPORTED_LOCALES` in
-   `src/lib/i18n.ts` to `['en']` and the switcher disappears on its own.
+- **German uses Swiss orthography** — `ss` throughout, never `ß`. A German
+  reader will not mind; a Swiss one notices immediately.
+- **Keys must stay in step.** Every `{{placeholder}}` and every `_other`
+  plural key has to survive translation, or that string renders broken. If
+  you add a string to `en.json`, add it to `de.json` and `fr.json` too —
+  a missing key silently falls back to English.
 
-Option 2 is the honest choice if translation is not happening soon: a German
-language option that serves English reads as broken rather than multilingual.
+Terms left in English on purpose: platform names (Cardmarket, Ricardo,
+TWINT), graders (PSA, BGS, CGC, ACE), and the TCG vocabulary both language
+communities actually use — display, booster, Elite Trainer Box, toploader,
+sleeve, slab, Near Mint.
 
 Note the UI language is separate from a product's card language — a
 German-speaking collector often wants Japanese cards, and the catalogue filters

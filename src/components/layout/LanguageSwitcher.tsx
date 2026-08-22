@@ -24,7 +24,7 @@ export interface LanguageSwitcherProps {
 }
 
 export function LanguageSwitcher({ variant = 'dropdown', className }: LanguageSwitcherProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const active = currentLocale();
@@ -124,14 +124,6 @@ export function LanguageSwitcher({ variant = 'dropdown', className }: LanguageSw
             </li>
           ))}
         </ul>
-      )}
-
-      {/*
-        Untranslated locales are flagged in dev only, so the gap is impossible
-        to forget before launch but never reaches a visitor.
-      */}
-      {import.meta.env.DEV && i18n.resolvedLanguage !== 'en' && (
-        <span className="sr-only">Untranslated locale — English strings shown.</span>
       )}
     </div>
   );

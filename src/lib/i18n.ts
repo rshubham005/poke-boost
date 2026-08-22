@@ -12,9 +12,8 @@ import en from '@/locales/en.json';
  * which keeps roughly 18 KB gzipped of translation JSON out of the initial
  * payload for the majority of visitors who never switch.
  *
- * `de` and `fr` are currently stubbed with English values and carry a `_todo`
- * marker at the root of each file; every untranslated key is listed in
- * CLIENT-CONTENT-NEEDED.md.
+ * All three locales are fully translated. German uses Swiss orthography — `ss`
+ * throughout, never `ß`, which is what a Swiss reader expects.
  *
  * Detection order: localStorage first (an explicit choice sticks), then the
  * browser's Accept-Language, then English.
@@ -29,8 +28,12 @@ export type Locale = (typeof SUPPORTED_LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_STORAGE_KEY = 'pokeboost.locale';
 
-/** Locales still awaiting translation. Surfaced in CLIENT-CONTENT-NEEDED.md. */
-export const UNTRANSLATED_LOCALES: Locale[] = ['de', 'fr'];
+/**
+ * Locales still awaiting translation. Surfaced in CLIENT-CONTENT-NEEDED.md.
+ * Empty: de and fr are fully translated. Add a locale here if one is ever
+ * introduced as a stub again.
+ */
+export const UNTRANSLATED_LOCALES: Locale[] = [];
 
 const LAZY_LOCALES: Record<string, () => Promise<{ default: unknown }>> = {
   de: () => import('@/locales/de.json'),
@@ -55,7 +58,17 @@ async function ensureLocaleLoaded(locale: string): Promise<void> {
   }
 }
 
-void i18n
+/**
+ * Resolves once i18next has initialised *and* the detected locale's bundle is
+ * in memory. main.tsx awaits this before the first render.
+ *
+ * Without it, a returning German visitor got a visible flash of English: the
+ * detector reads `de` from localStorage synchronously, but only `en` is
+ * bundled, so the first paint rendered fallback copy and the German swapped in
+ * whenever the chunk happened to land. English visitors wait for nothing —
+ * their bundle is already in the entry chunk.
+ */
+export const i18nReady: Promise<void> = i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
@@ -76,10 +89,28 @@ void i18n
     },
     returnEmptyString: false,
     debug: false,
+    react: {
+      /*
+       * Re-render when a resource bundle is added, not only when the language
+       * changes. de/fr arrive via addResourceBundle after a dynamic import; the
+       * default binding ('languageChanged' only) meant a bundle could land
+       * without anything re-rendering, so whether the page showed German
+       * depended on whether the route chunk resolved first.
+       */
+      bindI18nStore: 'added',
+    },
   })
-  .then(() => {
+  .then(async () => {
     // The detector may have selected de/fr before its bundle existed.
-    void ensureLocaleLoaded(i18n.language);
+    await ensureLocaleLoaded(i18n.language);
+    /*
+     * Set <html lang> here, not at module scope. init() is async, so at module
+     * scope resolvedLanguage is still undefined and currentLocale() answers
+     * 'en'. And because the detected language never *changes* on a reload,
+     * languageChanged never fires to correct it — leaving lang="en" on a page
+     * of German text, which is wrong for screen readers and for search engines.
+     */
+    document.documentElement.lang = currentLocale();
   });
 
 /** Change locale, load its bundle if needed, and keep <html lang> in sync. */
@@ -89,15 +120,28 @@ export async function setLocale(locale: Locale): Promise<void> {
   document.documentElement.lang = locale;
 }
 
-/** The active locale, narrowed to a supported one. */
+/**
+ * The active locale, narrowed to a supported one.
+ *
+ * Reads `language` (what was asked for) before `resolvedLanguage` (what
+ * i18next decided it could serve). That order matters here because bundles are
+ * lazy: at init only `en` exists, so i18next resolves a detected `de` down to
+ * the fallback and never re-resolves once the German bundle is added. Reading
+ * `resolvedLanguage` first therefore reported 'en' for a page rendering German
+ * — which put lang="en" on the <html> element and mispronounced the whole site
+ * for screen readers.
+ *
+ * `language` is still filtered through SUPPORTED_LOCALES, so an unsupported
+ * browser language falls back correctly.
+ */
 export function currentLocale(): Locale {
-  const resolved = i18n.resolvedLanguage ?? i18n.language ?? DEFAULT_LOCALE;
-  const base = resolved.split('-')[0] as Locale;
+  const active = i18n.language ?? i18n.resolvedLanguage ?? DEFAULT_LOCALE;
+  const base = active.split('-')[0] as Locale;
   return SUPPORTED_LOCALES.includes(base) ? base : DEFAULT_LOCALE;
 }
 
-// Keep <html lang> correct on first paint and on every later change.
-document.documentElement.lang = currentLocale();
+// Keep <html lang> in step with every later change. The initial value is set
+// in the init().then() above, once the detected language is actually known.
 i18n.on('languageChanged', (lng) => {
   document.documentElement.lang = lng.split('-')[0];
 });

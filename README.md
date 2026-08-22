@@ -230,8 +230,15 @@ thresholds, Instagram handle, Impressum fields, the trust-strip claims.
 ### Changing copy
 
 All user-facing text is in `src/locales/en.json`. There are no hardcoded
-strings in components. `de.json` and `fr.json` are stubbed with English and
-carry a `_todo` marker — see `CLIENT-CONTENT-NEEDED.md`.
+strings in components.
+
+All three locales are fully translated. German uses **Swiss orthography** —
+`ss` throughout, never `ß`. If you add a string to `en.json`, add it to
+`de.json` and `fr.json` too: a missing key silently falls back to English, and
+every `{{placeholder}}` and `_other` plural key must survive translation.
+
+`en` is bundled in the entry chunk; `de` and `fr` are dynamically imported the
+first time they are selected, so most visitors never download them.
 
 ---
 
