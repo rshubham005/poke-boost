@@ -27,6 +27,7 @@ const FONT_SIZES = [
   'mono-m',
   'mono-s',
   'price',
+  'price-s',
 ];
 
 const COLORS = [

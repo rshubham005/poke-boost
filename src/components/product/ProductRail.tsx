@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/cn';
+import { prefersReducedMotion } from '@/lib/motion';
 import { Icon } from '@/components/ui/Icon';
 import { ProductCard } from './ProductCard';
 import type { Product } from '@/data/products';
@@ -30,6 +31,8 @@ export function ProductRail({ products, label, className }: ProductRailProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
+  /** Timestamp of the last hover-triggered scroll; see revealOnHover. */
+  const lastRevealRef = useRef(0);
 
   const sync = useCallback(() => {
     const node = scrollerRef.current;
@@ -55,6 +58,62 @@ export function ProductRail({ products, label, className }: ProductRailProps) {
     if (!node) return;
     // Roughly one card plus its gap.
     node.scrollBy({ left: direction * (node.clientWidth * 0.6), behavior: 'smooth' });
+  }
+
+  /**
+   * Bring a partially-clipped card fully into view when the pointer lands on
+   * it, sliding the rail rather than the card.
+   *
+   * A rail always cuts one card off at the edge — that overflow is what tells
+   * you there is more to scroll. But hovering a card you can only half see is
+   * an odd state: the sheen runs, the price is cut off. So on hover the rail
+   * slides just far enough to show the whole card, and stops.
+   *
+   * Deliberately narrow:
+   *  - pointer only, via onPointerEnter with a `fine` pointer check, so a
+   *    touch scroll does not fight the user for control of the rail
+   *  - only when the card is actually clipped; a fully visible card does
+   *    nothing, so moving the mouse across the rail does not make it crawl
+   *  - `behavior: 'smooth'` unless prefers-reduced-motion, where it jumps
+   */
+  function revealOnHover(event: React.PointerEvent<HTMLLIElement>) {
+    const node = scrollerRef.current;
+    if (!node) return;
+    if (event.pointerType !== 'mouse') return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    const card = event.currentTarget;
+    const railBox = node.getBoundingClientRect();
+    const cardBox = card.getBoundingClientRect();
+
+    /*
+     * Trigger on genuine clipping only, then add the breathing room — not the
+     * other way round. Folding the margin into the test made a fully visible
+     * card sitting within 16px of the edge count as clipped, so sweeping the
+     * pointer along the rail nudged it repeatedly.
+     */
+    const clippedRight = cardBox.right - railBox.right;
+    const clippedLeft = railBox.left - cardBox.left;
+    const margin = 16;
+
+    let delta = 0;
+    if (clippedRight > 1) delta = clippedRight + margin;
+    else if (clippedLeft > 1) delta = -(clippedLeft + margin);
+    if (delta === 0) return;
+
+    /*
+     * Cards slide under a stationary pointer while the rail animates, firing
+     * more pointerenter events and chaining the scroll onwards. Ignore enters
+     * for the length of the animation so one hover moves the rail once.
+     */
+    const now = performance.now();
+    if (now - lastRevealRef.current < 400) return;
+    lastRevealRef.current = now;
+
+    node.scrollBy({
+      left: delta,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
   }
 
   if (products.length === 0) return null;
@@ -119,7 +178,21 @@ export function ProductRail({ products, label, className }: ProductRailProps) {
       >
         <ul className="flex snap-x snap-mandatory gap-3 sm:gap-4">
           {products.map((product) => (
-            <li key={product.id} className="flex">
+            <li
+              key={product.id}
+              onPointerEnter={revealOnHover}
+              /*
+               * shrink-0 is load-bearing. The <li> is the flex item here, not
+               * the card — so without it the list items collapsed to ~89px
+               * while the 280px card inside overflowed, leaving the rail's
+               * cards overlapping and their titles wrapping to four lines.
+               * The card's own shrink-0 could not help; it was not the flex
+               * child.
+               *
+               * hover:z-1 keeps the lifted card's shadow above its neighbour.
+               */
+              className="flex shrink-0 transition-[z-index] hover:z-1"
+            >
               <ProductCard product={product} variant="rail" />
             </li>
           ))}

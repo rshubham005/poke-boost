@@ -107,7 +107,7 @@ export function SiteHeader() {
           if (event.key === 'Escape' && openCategory) setOpenCategory(null);
         }}
       >
-        <Container className="flex h-16 items-center justify-between gap-4 md:h-18">
+        <Container className="flex h-16 items-center justify-between gap-3 !px-4 md:h-18 lg:!px-5 xl:!px-6">
           <Link
             to={PATHS.home}
             className="shrink-0 rounded-sm"
@@ -117,8 +117,16 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label={t('a11y.mainNavigation')} className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+          {/*
+            Desktop nav starts at xl, not lg.
+
+            Eight top-level items (six categories plus Where to buy and About)
+            need about 860px. At 1024 that left them colliding with each other
+            and with the utility cluster. Below xl the full-screen drawer is
+            the better answer — it shows the same items with room to read them.
+          */}
+          <nav aria-label={t('a11y.mainNavigation')} className="hidden xl:block">
+            <ul className="flex items-center gap-0.5">
               {sortedCategories.map((category) => {
                 const panelId = `megamenu-${category.slug}`;
                 const isOpen = openCategory === category.slug;
@@ -132,7 +140,10 @@ export function SiteHeader() {
                       onFocus={() => openMenu(category.slug)}
                       className={({ isActive }) =>
                         cn(
-                          'text-body-s duration-quick flex h-10 items-center gap-1 rounded-sm px-3 transition-colors',
+                          // whitespace-nowrap is the actual fix here: without it every
+                          // two-word category ("Elite Trainer Boxes", "Booster Packs")
+                          // broke onto a second line and the header grew to 80px.
+                          'text-body-s duration-quick flex h-10 items-center gap-0.5 rounded-sm px-2 whitespace-nowrap transition-colors',
                           isActive || isOpen ? 'text-accent' : 'text-bone hover:text-accent',
                         )
                       }
@@ -141,7 +152,7 @@ export function SiteHeader() {
                       <Icon
                         name="chevron-down"
                         className={cn(
-                          'duration-quick h-3 w-3 transition-transform',
+                          'duration-quick -mr-0.5 h-3 w-3 shrink-0 transition-transform',
                           isOpen && 'rotate-180',
                         )}
                       />
@@ -150,12 +161,12 @@ export function SiteHeader() {
                 );
               })}
 
-              <li className="border-edge ml-2 border-l pl-2">
+              <li className="border-edge ml-1.5 border-l pl-1.5">
                 <NavLink
                   to={PATHS.whereToBuy}
                   className={({ isActive }) =>
                     cn(
-                      'text-body-s duration-quick flex h-10 items-center rounded-sm px-3 transition-colors',
+                      'text-body-s duration-quick flex h-10 items-center rounded-sm px-2 whitespace-nowrap transition-colors',
                       isActive ? 'text-accent' : 'text-bone hover:text-accent',
                     )
                   }
@@ -168,7 +179,7 @@ export function SiteHeader() {
                   to={PATHS.about}
                   className={({ isActive }) =>
                     cn(
-                      'text-body-s duration-quick flex h-10 items-center rounded-sm px-3 transition-colors',
+                      'text-body-s duration-quick flex h-10 items-center rounded-sm px-2 whitespace-nowrap transition-colors',
                       isActive ? 'text-accent' : 'text-bone hover:text-accent',
                     )
                   }
@@ -210,7 +221,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="text-bone duration-quick hover:text-accent grid h-9 w-9 place-items-center rounded-sm transition-colors lg:hidden"
+              className="text-bone duration-quick hover:text-accent grid h-9 w-9 place-items-center rounded-sm transition-colors xl:hidden"
             >
               <Icon name="menu" />
               <span className="sr-only">{t('a11y.openMenu')}</span>
@@ -221,7 +232,7 @@ export function SiteHeader() {
         {/* Mega-menu panel */}
         {openCategory && (
           <div
-            className="hidden lg:block"
+            className="hidden xl:block"
             onMouseEnter={() => openMenu(openCategory)}
             onMouseLeave={scheduleClose}
           >

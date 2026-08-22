@@ -95,7 +95,9 @@ export function ImageSlot({
            */
           srcSet={
             widths?.length
-              ? widths.map((w) => `/images/${id}${w === widths.at(-1) ? '' : `-${w}`}.webp ${w}w`).join(', ')
+              ? widths
+                  .map((w) => `/images/${id}${w === widths.at(-1) ? '' : `-${w}`}.webp ${w}w`)
+                  .join(', ')
               : src2x
                 ? `${src} 1x, ${src2x} 2x`
                 : undefined

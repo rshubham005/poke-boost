@@ -121,7 +121,13 @@ export function ProductCard({
 
       {/* ---- Body ---- */}
       <div className={cn('flex flex-1 flex-col gap-2 p-3', isSpotlight && 'p-4')}>
-        <h3 className={cn('text-title text-bone', isSpotlight ? 'line-clamp-3' : 'line-clamp-2')}>
+        {/* Geist, not the display face — see the text-title note in base.css. */}
+        <h3
+          className={cn(
+            'text-title text-bone font-sans',
+            isSpotlight ? 'line-clamp-3' : 'line-clamp-2',
+          )}
+        >
           {/*
             Stretched link: the whole card is the hit target, but only the
             product name is in the accessibility tree as a link, so screen
@@ -143,9 +149,11 @@ export function ProductCard({
 
         <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1.5 pt-1">
           <p className="flex items-baseline gap-2">
-            <span className="text-price text-bone font-mono">{formatPrice(product.priceCHF)}</span>
+            <span className="text-price-s text-bone font-mono">
+              {formatPrice(product.priceCHF)}
+            </span>
             {product.comparePriceCHF && (
-              <span className="text-mono-m text-faint font-mono line-through">
+              <span className="text-mono-s text-faint font-mono line-through">
                 {formatPrice(product.comparePriceCHF)}
               </span>
             )}

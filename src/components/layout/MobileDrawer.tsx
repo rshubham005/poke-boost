@@ -39,7 +39,7 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-70 lg:hidden" role="presentation">
+    <div className="fixed inset-0 z-70 xl:hidden" role="presentation">
       <button
         type="button"
         aria-label={t('a11y.closeMenu')}

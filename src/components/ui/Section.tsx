@@ -63,12 +63,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={title && headingId ? headingId : undefined}
-      className={cn(
-        'py-section',
-        SURFACES[surface],
-        divided && 'border-edge border-t',
-        className,
-      )}
+      className={cn('py-section', SURFACES[surface], divided && 'border-edge border-t', className)}
     >
       {hasHeader && (
         <Container className="mb-10 md:mb-14">

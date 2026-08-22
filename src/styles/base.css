@@ -33,6 +33,13 @@
     overflow-x: clip;
   }
 
+  /*
+   * Headings default to the display family — but `text-title` is defined as a
+   * *body* role (product names, card headings), and every use of it happens to
+   * be on a heading element. Without the opt-out below, those all rendered in
+   * Bricolage at 18px, which is not what the token means and reads badly at
+   * small sizes. The utility now wins over the element default.
+   */
   h1,
   h2,
   h3,
@@ -41,6 +48,15 @@
     font-weight: 600;
     text-wrap: balance;
     margin: 0;
+  }
+
+  /* `title` is a body-font role; see the note above. */
+  h1.text-title,
+  h2.text-title,
+  h3.text-title,
+  h4.text-title {
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
   }
 
   p {
