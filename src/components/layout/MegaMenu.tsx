@@ -56,7 +56,9 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
               {t(`categories.${category.slug}`)}
             </span>
           </Link>
-          <p className="text-body-s text-mute mt-3 max-w-xs">{category.blurb}</p>
+          <p className="text-body-s text-mute mt-3 max-w-xs">
+            {t(`categoryCopy.${category.slug}.blurb`)}
+          </p>
           <Link
             to={PATHS.category(category.slug)}
             onClick={onNavigate}
@@ -72,18 +74,17 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
           <p className="text-mono-s text-mute mb-4 font-mono uppercase">{t('nav.allCategories')}</p>
           <ul className="space-y-1">
             {category.subcategories.map((sub) => (
-              <li key={sub.label}>
+              <li key={sub.id}>
                 <Link
-                  to={`${PATHS.category(category.slug)}?sub=${encodeURIComponent(sub.label)}`}
+                  to={`${PATHS.category(category.slug)}?sub=${encodeURIComponent(sub.id)}`}
                   onClick={onNavigate}
                   className="text-body-s text-bone duration-quick hover:text-accent flex items-baseline gap-2 rounded-sm py-1 transition-colors"
                 >
-                  {sub.label}
-                  {sub.setCodes && (
-                    <span className="text-mono-s text-faint font-mono uppercase">
-                      {sub.setCodes.slice(0, 2).join(' ')}
-                    </span>
-                  )}
+                  {/* The set-code hint that used to sit here ("SV10 SV09") was
+                      removed at the client's request — it read as noise beside
+                      the label rather than as a useful identifier. The codes are
+                      still on the category data and still drive search. */}
+                  {t(`categoryCopy.${category.slug}.subs.${sub.id}`)}
                 </Link>
               </li>
             ))}

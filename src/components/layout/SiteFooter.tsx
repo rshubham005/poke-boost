@@ -8,7 +8,7 @@ import { Icon } from '@/components/ui/Icon';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { NewsletterForm } from './NewsletterForm';
 import { sortedCategories } from '@/data/categories';
-import { site } from '@/data/site';
+import { site, channels } from '@/data/site';
 
 /**
  * Site footer.
@@ -124,30 +124,20 @@ export function SiteFooter() {
 
           {/* The outbound seam again — a buyer should never be more than one click away. */}
           <ul className="border-edge mt-5 space-y-2.5 border-t pt-5">
-            <li>
-              <a
-                href={site.storefronts.cardmarket.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-body-s text-bone duration-quick hover:text-accent inline-flex items-center gap-1.5 transition-colors"
-              >
-                {site.storefronts.cardmarket.name}
-                <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
-                <span className="sr-only">({t('common.opensInNewTab')})</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.storefronts.ricardo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-body-s text-bone duration-quick hover:text-accent inline-flex items-center gap-1.5 transition-colors"
-              >
-                {site.storefronts.ricardo.name}
-                <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
-                <span className="sr-only">({t('common.opensInNewTab')})</span>
-              </a>
-            </li>
+            {channels.map((channel) => (
+              <li key={channel.name}>
+                <a
+                  href={channel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-body-s text-bone duration-quick hover:text-accent inline-flex items-center gap-1.5 transition-colors"
+                >
+                  {channel.name}
+                  <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
+                  <span className="sr-only">({t('common.opensInNewTab')})</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
 

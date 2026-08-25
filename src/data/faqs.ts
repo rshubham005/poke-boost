@@ -46,20 +46,19 @@ export const faqs: Faq[] = [
     question: 'Why can’t I buy directly on this site?',
     answer: `Because you are better protected if you don’t.
 
-Every order goes through our Cardmarket or Ricardo storefront. Both platforms hold the payment, run their own buyer protection, and keep a public record of our seller history. If something goes wrong, you have a third party on your side rather than just our word.
+Every order goes through our Ricardo storefront. Ricardo holds the payment, runs its own buyer protection and keeps a public record of our seller history. If something goes wrong, you have a third party on your side rather than just our word.
 
 This site is the catalogue and the reference — it is where you see what we have, what condition it is in and what it costs. The transaction happens where it is safest.`,
   },
   {
     id: 'faq-order-2',
     topic: 'ordering',
-    question: 'Should I use Cardmarket or Ricardo?',
-    answer: `Both are fine. The short version:
+    question: 'Where do I actually buy — Ricardo or Instagram?',
+    answer: `Ricardo. That is where the listings live, where you pay, and where buyer protection applies.
 
-- **Ricardo** if you want to pay with TWINT, want everything to stay inside Switzerland, or are buying sealed displays and bundles.
-- **Cardmarket** if you are buying singles or graded cards, want the widest selection, or are ordering from elsewhere in Europe.
+Instagram is where new stock goes up first, often a day or two before it reaches the shop. You can ask about condition there, or reserve something by DM — but the payment still happens on Ricardo, because that is what protects you.
 
-Where a product is listed on both, the price is the same. Pick whichever you already have an account with.`,
+So: follow on Instagram to see it early, buy on Ricardo.`,
   },
   {
     id: 'faq-order-3',
@@ -95,15 +94,15 @@ That is dispatch, not delivery — Swiss Post adds one to two days on top depend
     question: 'What does shipping cost?',
     answer: `Flat rate CHF 7 within Switzerland, free on orders over CHF 150.
 
-Shipping is charged and collected by Cardmarket or Ricardo at checkout, so the exact figure you pay is shown there before you confirm.`,
+Shipping is charged and collected by Ricardo at checkout, so the exact figure you pay is shown there before you confirm.`,
   },
   {
     id: 'faq-ship-3',
     topic: 'shipping',
     question: 'Do you ship outside Switzerland?',
-    answer: `Switzerland and Liechtenstein directly.
+    answer: `Switzerland and Liechtenstein only.
 
-For the rest of Europe, order through Cardmarket — they handle cross-border shipping and the customs paperwork that comes with it.`,
+Ricardo is a domestic marketplace, so that is the whole footprint at the moment. If you are elsewhere in Europe and want something specific, message us on Instagram — we will tell you honestly whether we can make it work rather than quietly adding customs paperwork to your order.`,
   },
   {
     id: 'faq-ship-4',
@@ -164,10 +163,14 @@ If you have a card you are thinking about submitting, get in touch — we can at
   {
     id: 'faq-auth-1',
     topic: 'authenticity',
-    question: 'Where does your sealed product come from?',
-    answer: `Official distribution, not the secondary market.
+    question: 'Where does your stock come from?',
+    answer: `Both official distribution and the secondary market — and the listing always tells you which.
 
-That is the whole reason we can stand behind it. Sealed product that has passed through several hands is impossible to verify — resealing equipment is cheap and the results are convincing.`,
+New sealed product comes from official distribution wherever we can get an allocation. That is the version we can stand behind hardest, because it has not passed through anyone else's hands.
+
+We also carry pre-owned and second-hand stock: collections bought in directly, singles pulled from displays we opened ourselves, and sealed product from out-of-print sets that can only ever come from the secondary market. Those are checked more carefully, not less — sealed vintage in particular is weighed and inspected before it goes up, because resealing equipment is cheap and the results are convincing.
+
+If provenance is not clear, it does not get listed at all.`,
   },
   {
     id: 'faq-auth-2',
@@ -198,7 +201,7 @@ We publish cert numbers on the listing itself rather than sending them on reques
     id: 'faq-ret-1',
     topic: 'returns',
     question: 'What if the item is not as described?',
-    answer: `Open a case through Cardmarket or Ricardo — whichever you ordered on. Both run a formal buyer protection process, and both will hold or return your money while it is resolved.
+    answer: `Open a case through Ricardo. It runs a formal buyer protection process and will hold or return your money while the case is resolved.
 
 You are also welcome to contact us directly first. Most issues are faster to fix that way, and it does not affect your right to use the platform's process afterwards.`,
   },
@@ -208,7 +211,7 @@ You are also welcome to contact us directly first. Most issues are faster to fix
     question: 'Can I return something I simply changed my mind about?',
     answer: `[PLACEHOLDER — client to confirm the returns window and conditions.]
 
-Returns are handled under the policy of the platform you ordered through. Note that sealed product which has been opened cannot be returned, for reasons that are probably obvious.`,
+Returns are handled under Ricardo's policy for the order. Note that sealed product which has been opened cannot be returned, for reasons that are probably obvious.`,
   },
   {
     id: 'faq-ret-3',
@@ -223,3 +226,19 @@ Everything is packed to survive normal handling, but Swiss Post occasionally get
 export function getFaqsByTopic(topic: FaqTopic): Faq[] {
   return faqs.filter((faq) => faq.topic === topic);
 }
+
+/** An answer still awaiting copy from the client. Listed in CLIENT-CONTENT-NEEDED.md. */
+export function isPlaceholderFaq(faq: Faq): boolean {
+  return faq.answer.includes('[PLACEHOLDER');
+}
+
+/**
+ * The FAQs that may be published as structured data.
+ *
+ * Placeholder answers stay on the page — the client needs to see what is still
+ * outstanding — but they must never reach the FAQPage JSON-LD. /faq is indexed,
+ * so without this filter Google was free to surface
+ * "[PLACEHOLDER — client to confirm the returns window and conditions.]"
+ * as the answer in a rich result.
+ */
+export const publishableFaqs: Faq[] = faqs.filter((faq) => !isPlaceholderFaq(faq));

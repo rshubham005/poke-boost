@@ -101,6 +101,14 @@ Allow: /
 
 # Filtered catalogue views are the same content as /shop and add nothing
 # to an index; the canonical tag says so too, this just saves the crawl.
+#
+# The Allow line is load-bearing and must stay above the Disallow rules it
+# overrides: the WebSite JSON-LD in src/components/seo/SiteSeo.tsx declares a
+# SearchAction targeting /shop?q={search_term_string}, and Google only grants a
+# sitelinks search box if it can actually crawl that target. Blanket-blocking
+# ?q= made the SearchAction inert. Longest matching rule wins, so "/shop?q="
+# beats both Disallow patterns below for exactly the search URL and nothing else.
+Allow: /shop?q=
 Disallow: /shop?
 Disallow: /*?q=
 

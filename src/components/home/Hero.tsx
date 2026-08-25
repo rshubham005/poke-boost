@@ -63,8 +63,8 @@ export function Hero() {
                   {t('actions.browseCollection')}
                 </Button>
               </Spark>
-              <Button href={site.storefronts.cardmarket.url} variant="ghost" size="lg">
-                {t('actions.buyOnCardmarket')}
+              <Button href={site.storefronts.ricardo.url} variant="ghost" size="lg">
+                {t('actions.buyOnRicardo')}
               </Button>
             </div>
 

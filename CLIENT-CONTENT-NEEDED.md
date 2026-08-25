@@ -17,8 +17,9 @@ genuine customer feedback.
 
 Publishing invented testimonials as real is misleading, and in Switzerland it
 falls under the UWG rules on unfair commercial practices. Replace them with
-actual feedback from your Cardmarket and Ricardo seller pages — both publish
-buyer ratings you can quote with attribution.
+actual feedback from your Ricardo seller page, which publishes buyer ratings
+you can quote with attribution, or from Instagram comments and DMs with the
+buyer's permission.
 
 ### 2. Impressum fields are empty — **launch blocker**
 
@@ -36,10 +37,6 @@ reachable from every route. All fields live in `src/data/site.ts` under
 | `postalCode` | site.ts:39 | — |
 | `city` | site.ts:40 | — |
 | `canton` | site.ts:41 | — |
-| `url` | site.ts:54 | client's seller page |
-| `url` | site.ts:69 | client's seller page |
-| `handle` | site.ts:85 | — |
-| `url` | site.ts:86 | — |
 | `impressum.legalName` | site.ts | [PLACEHOLDER — registered legal name] |
 | `impressum.legalForm` | site.ts | [PLACEHOLDER — e.g. Einzelunternehmen / GmbH] |
 | `impressum.representative` | site.ts | [PLACEHOLDER — name of owner or managing director] |
@@ -47,19 +44,22 @@ reachable from every route. All fields live in `src/data/site.ts` under
 | `impressum.vatNumber` | site.ts | [PLACEHOLDER — CHE-000.000.000 MWST, or "not VAT registered"] |
 | `impressum.commercialRegister` | site.ts | [PLACEHOLDER — register office and entry number, if registered] |
 
-### 3. Storefront and contact URLs point at generic pages — **launch blocker**
+### 3. Product links all point at the shop front page — **launch blocker**
 
-`src/data/site.ts` → `storefronts.cardmarket.url` and `storefronts.ricardo.url`
-currently point at the marketplaces' homepages, not at your seller pages. Every
-outbound call to action on the site uses these, so they are the commercial path
-through the entire build.
+The Ricardo storefront URL and the Instagram handle you supplied in review are
+now wired in, so the site-level outbound links are correct.
 
-The same file holds the contact email, phone number, address and Instagram
-handle, all placeholders.
+What is still generic is per-product: every entry in `src/data/products.ts`
+carries the same `ricardoUrl` — the shop front page — rather than a link to
+that individual listing. A buyer who clicks "Buy on Ricardo" from a specific
+card lands on the shop and has to find it again, which is where most of them
+will give up. These are placeholder products, so this resolves itself as you
+replace them with real stock: paste each listing URL into its `ricardoUrl`.
 
-Product-level links matter too: each entry in `src/data/products.ts` has its own
-`cardmarketUrl` / `ricardoUrl`, currently generic. A product with neither will
-fail the check that runs in development.
+`src/data/site.ts` still holds the contact email, phone number and address as
+placeholders, and they are published in the Organization structured data on
+every route — so search engines are currently being told the business is at
+Musterstrasse 1 on +41 00 000 00 00.
 
 ---
 
@@ -89,7 +89,7 @@ there. Nothing is broken and no layout will shift when the real files land.
   size and would sharpen the favicon in particular.
 - **Real founder/team photography** — the About-page portrait must depict the actual
   people involved. No fabricated employee likenesses.
-- **Third-party brand marks** — source Cardmarket, Ricardo, TWINT, Visa, Mastercard,
+- **Third-party brand marks** — source Ricardo, Instagram, TWINT, Visa, Mastercard,
   Apple Pay, Klarna, Instagram, and TikTok marks from official brand kits and follow
   their usage guidelines.
 
@@ -170,13 +170,13 @@ company database, so a number that does not resolve is worse than no number.
 
 ## Translation
 
-`en.json` holds **390 strings**.
+`en.json` holds **415 strings**.
 
 | Locale | Status |
 |---|---|
 | `en` | ✅ source |
-| `de` | ✅ translated — 390 strings |
-| `fr` | ✅ translated — 390 strings |
+| `de` | ✅ translated — 415 strings |
+| `fr` | ✅ translated — 415 strings |
 
 All locales are translated. Two things worth knowing if you edit them:
 
@@ -187,7 +187,7 @@ All locales are translated. Two things worth knowing if you edit them:
   you add a string to `en.json`, add it to `de.json` and `fr.json` too —
   a missing key silently falls back to English.
 
-Terms left in English on purpose: platform names (Cardmarket, Ricardo,
+Terms left in English on purpose: platform names (Ricardo, Instagram,
 TWINT), graders (PSA, BGS, CGC, ACE), and the TCG vocabulary both language
 communities actually use — display, booster, Elite Trainer Box, toploader,
 sleeve, slab, Near Mint.

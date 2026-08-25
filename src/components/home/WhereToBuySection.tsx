@@ -6,20 +6,24 @@ import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
 import { Icon } from '@/components/ui/Icon';
 import { slot } from '@/data/imageManifest';
-import { storefronts } from '@/data/site';
+import { channels } from '@/data/site';
 import { PATHS } from '@/routes/paths';
 
 /**
  * Where to buy — the section that carries the site's commercial job.
  *
  * There is no cart here, so this is the conversion point: two large cards, one
- * per marketplace, each with a logo slot, a line on what to expect and an
- * outbound CTA. Given real weight (large cards, own surface, primary buttons)
- * rather than being treated as a footnote.
+ * per outbound channel, each with a logo slot, a line on what to expect and an
+ * outbound CTA. Given real weight (large cards, own surface) rather than being
+ * treated as a footnote.
  *
- * Both CTAs are `primary` — unusually, two gold buttons side by side. That is
- * deliberate: neither platform is the recommended one, and styling one as
- * secondary would push buyers toward a choice we have no reason to prefer.
+ * The two CTAs are deliberately NOT equal any more. They used to be — two gold
+ * buttons side by side, on the reasoning that neither marketplace was the
+ * recommended one. That reasoning died with Cardmarket: Ricardo is now the only
+ * place a payment can happen, and Instagram is discovery. Styling them the same
+ * would imply you can buy on Instagram, which you cannot. So the storefront gets
+ * the primary button and everything else gets the quiet one — driven off
+ * `channel.kind`, not off the name.
  */
 export function WhereToBuySection() {
   const { t } = useTranslation();
@@ -34,24 +38,25 @@ export function WhereToBuySection() {
       divided
     >
       <ul className="grid gap-4 md:grid-cols-2">
-        {storefronts.map((storefront, index) => {
-          const key = storefront.name.toLowerCase();
+        {channels.map((channel, index) => {
+          const key = channel.name.toLowerCase();
+          const isStorefront = channel.kind === 'storefront';
 
           return (
-            <li key={storefront.name}>
+            <li key={channel.name}>
               <Reveal index={index} className="h-full">
                 <article className="border-edge-strong bg-ink flex h-full flex-col rounded-lg border p-6 md:p-8">
                   <ImageSlot
-                    {...slot(storefront.imageSlot)}
+                    {...slot(channel.imageSlot)}
                     className="w-40 rounded-sm"
                     sizes="160px"
                   />
 
-                  <h3 className="text-display-m text-bone mt-6">{storefront.name}</h3>
+                  <h3 className="text-display-m text-bone mt-6">{channel.name}</h3>
                   <p className="text-body text-mute mt-3">{t(`home.whereToBuy.${key}.expect`)}</p>
 
                   <ul className="mt-6 flex-1 space-y-2.5">
-                    {storefront.strengths.map((strength, strengthIndex) => (
+                    {channel.strengths.map((strength, strengthIndex) => (
                       <li key={strength} className="flex items-start gap-2.5">
                         <Icon
                           name="check"
@@ -66,8 +71,13 @@ export function WhereToBuySection() {
                   </ul>
 
                   <div className="mt-8">
-                    <Button href={storefront.url} size="lg" block>
-                      {t(`actions.open${storefront.name}`)}
+                    <Button
+                      href={channel.url}
+                      variant={isStorefront ? 'primary' : 'ghost'}
+                      size="lg"
+                      block
+                    >
+                      {t(`actions.open${channel.name}`)}
                     </Button>
                   </div>
                 </article>

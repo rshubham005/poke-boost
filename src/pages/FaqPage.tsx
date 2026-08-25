@@ -7,7 +7,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { Markdown } from '@/components/ui/Markdown';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { breadcrumbJsonLd } from '@/lib/breadcrumbs';
-import { faqs, FAQ_TOPICS, getFaqsByTopic } from '@/data/faqs';
+import { FAQ_TOPICS, getFaqsByTopic, publishableFaqs } from '@/data/faqs';
 import { plainText } from '@/lib/format';
 import { PATHS } from '@/routes/paths';
 
@@ -17,6 +17,10 @@ import { PATHS } from '@/routes/paths';
  * Every question is in the DOM whether or not its panel is open (the panels use
  * `hidden`, not conditional rendering), so search engines and in-page find both
  * see the full text.
+ *
+ * The JSON-LD is built from `publishableFaqs`, not `faqs`: answers still
+ * carrying a [PLACEHOLDER] marker render on the page so the outstanding copy
+ * stays visible, but they must not be offered to Google as rich-result answers.
  */
 export default function FaqPage() {
   const { t } = useTranslation();
@@ -25,7 +29,7 @@ export default function FaqPage() {
 
   const faqJsonLd = {
     '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
+    mainEntity: publishableFaqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: { '@type': 'Answer', text: plainText(faq.answer) },
@@ -59,7 +63,7 @@ export default function FaqPage() {
                   href={`#faq-${topic.id}`}
                   className="rounded-pill border-edge text-mono-s text-mute duration-quick hover:border-edge-strong hover:text-bone block border px-3 py-1.5 font-mono uppercase transition-colors"
                 >
-                  {topic.label}
+                  {t(`faq.topicMeta.${topic.id}.label`)}
                 </a>
               </li>
             ))}
@@ -74,9 +78,11 @@ export default function FaqPage() {
             return (
               <section key={topic.id} id={`faq-${topic.id}`} aria-labelledby={`faq-${topic.id}-h`}>
                 <h2 id={`faq-${topic.id}-h`} className="text-display-m text-bone">
-                  {topic.label}
+                  {t(`faq.topicMeta.${topic.id}.label`)}
                 </h2>
-                <p className="text-body-s text-mute mt-2 mb-5">{topic.blurb}</p>
+                <p className="text-body-s text-mute mt-2 mb-5">
+                  {t(`faq.topicMeta.${topic.id}.blurb`)}
+                </p>
                 <Accordion
                   headingLevel={3}
                   items={items.map((faq) => ({

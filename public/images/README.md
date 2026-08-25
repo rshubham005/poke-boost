@@ -124,14 +124,14 @@ Creatures and GAME FREAK and cannot be used in the site design.
 
 **What it should show:** Tall tile, spans two rows. Two or three graded slabs standing upright, slightly overlapping, lit so the acrylic catches a highlight down one edge. Label headers must be legible.
 
-### Cardmarket logo lockup
+### Instagram logo lockup
 
-- **Slot id:** `home-wtb-cardmarket`
+- **Slot id:** `home-wtb-instagram`
 - **Size (1x):** 600 × 200 px — supply 2x at 1200 × 400
 - **Aspect ratio:** 3/1
 - **Status:** ⬜ needed
 
-**What it should show:** Cardmarket logo supplied by the client, cleared for use, light-on-dark or with transparent background. SVG preferred.
+**What it should show:** Instagram wordmark from the official Meta brand kit, light-on-dark or transparent. Follow their brand guidelines — the glyph may not be recoloured or stretched. SVG preferred.
 
 ### Ricardo logo lockup
 
@@ -841,14 +841,14 @@ Creatures and GAME FREAK and cannot be used in the site design.
 
 3 images.
 
-### Cardmarket storefront screenshot
+### Instagram profile screenshot
 
-- **Slot id:** `wtb-cardmarket-storefront`
+- **Slot id:** `wtb-instagram-profile`
 - **Size (1x):** 1400 × 788 px — supply 2x at 2800 × 1576
 - **Aspect ratio:** 16/9
 - **Status:** ⬜ needed
 
-**What it should show:** Screenshot of the client's actual Cardmarket seller page, cropped to the listing area and seller rating. Shows buyers exactly what they will land on.
+**What it should show:** Screenshot of the client's actual Instagram profile (@poke_.boost), cropped to the bio and the top row of posts. Shows buyers what they will land on and that the account is active.
 
 ### Ricardo storefront screenshot
 
@@ -881,7 +881,7 @@ Creatures and GAME FREAK and cannot be used in the site design.
 - [x] `home-category-singles` — Category tile — Single cards (800×800)
 - [x] `home-category-accessories` — Category tile — Accessories (800×800)
 - [x] `home-category-graded` — Category tile — Graded cards (800×1000)
-- [ ] `home-wtb-cardmarket` — Cardmarket logo lockup (600×200)
+- [ ] `home-wtb-instagram` — Instagram logo lockup (600×200)
 - [ ] `home-wtb-ricardo` — Ricardo logo lockup (600×200)
 - [x] `home-instagram-1` — Instagram tile 1 (600×600)
 - [x] `home-instagram-2` — Instagram tile 2 (600×600)
@@ -902,7 +902,7 @@ Creatures and GAME FREAK and cannot be used in the site design.
 - [x] `about-story-sourcing` — About — sourcing band (900×1125)
 - [x] `about-founder-portrait` — About — founder portrait (900×1125)
 - [x] `about-workspace` — About — packing bench (1400×788)
-- [ ] `wtb-cardmarket-storefront` — Cardmarket storefront screenshot (1400×788)
+- [ ] `wtb-instagram-profile` — Instagram profile screenshot (1400×788)
 - [ ] `wtb-ricardo-storefront` — Ricardo storefront screenshot (1400×788)
 - [x] `wtb-packed-order` — Packed order (900×1125)
 - [ ] `product-p-001-main` — Pokémon Destined Rivals Display Box (SV10) — German — main (900×1200)

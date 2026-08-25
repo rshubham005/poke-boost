@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 
-import { site } from '@/data/site';
+import { site, channels } from '@/data/site';
+import { getImageSlot } from '@/data/imageManifest';
 import { PATHS } from '@/routes/paths';
 
 /**
@@ -21,7 +22,13 @@ export function SiteSeo() {
     legalName: site.legalName,
     url: site.url,
     description: site.description,
-    logo: `${site.url}/images/global-logo-wordmark.svg`,
+    /*
+     * Resolved through the manifest rather than hardcoded. This used to point
+     * at /images/global-logo-wordmark.svg, which has never existed — the SPA
+     * rewrite served index.html for it with a 200, so nothing looked broken
+     * while Google was quietly failing to fetch the Organization logo.
+     */
+    logo: `${site.url}${getImageSlot('global-logo-wordmark')?.src ?? '/images/logo.webp'}`,
     email: site.contact.email,
     telephone: site.contact.phone,
     address: {
@@ -33,11 +40,7 @@ export function SiteSeo() {
       addressCountry: site.contact.address.countryCode,
     },
     areaServed: { '@type': 'Country', name: 'Switzerland' },
-    sameAs: [
-      site.social.instagram.url,
-      site.storefronts.cardmarket.url,
-      site.storefronts.ricardo.url,
-    ],
+    sameAs: channels.map((channel) => channel.url),
   };
 
   const website = {

@@ -2,7 +2,7 @@
   "meta": {
     "titleTemplate": "{{title}} — PokéBoost",
     "defaultTitle": "PokéBoost — Pokémon TCG sealed product & graded cards in Switzerland",
-    "defaultDescription": "Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Cardmarket and Ricardo storefronts."
+    "defaultDescription": "Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Ricardo storefront, and see new stock first on Instagram."
   },
   "brand": {
     "name": "PokéBoost",
@@ -34,9 +34,7 @@
   },
   "actions": {
     "browseCollection": "Browse the collection",
-    "buyOnCardmarket": "Buy on Cardmarket",
     "buyOnRicardo": "Buy on Ricardo",
-    "openCardmarket": "Open our Cardmarket storefront",
     "openRicardo": "Open our Ricardo storefront",
     "askAboutItem": "Ask about this item",
     "seeAllGraded": "See all graded cards",
@@ -49,7 +47,8 @@
     "previous": "Previous",
     "next": "Next",
     "scrollLeft": "Scroll left",
-    "scrollRight": "Scroll right"
+    "scrollRight": "Scroll right",
+    "openInstagram": "Open our Instagram"
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -155,7 +154,7 @@
     "impressumDisclaimer": "Trade marks and content",
     "impressumDisclaimerBody": "All product photography and site content is © PokéBoost unless stated otherwise. Product names and set names are used descriptively to identify goods offered for sale.",
     "impressumLiability": "Liability for links",
-    "impressumLiabilityBody": "This site links to external marketplaces (Cardmarket, Ricardo) and to grading company databases. We have no control over the content of those sites and accept no liability for them. Purchases made on those platforms are governed by their own terms.",
+    "impressumLiabilityBody": "This site links to an external marketplace (Ricardo), to Instagram, and to grading company databases. We have no control over the content of those sites and accept no liability for them. Purchases made on those platforms are governed by their own terms.",
     "fields": {
       "legalName": "Legal name",
       "legalForm": "Legal form",
@@ -186,7 +185,7 @@
         },
         {
           "heading": "Purchases",
-          "body": "Orders are placed on Cardmarket or Ricardo, not here. Those platforms collect and process your payment and delivery details under their own privacy policies, and we only receive what is needed to fulfil the order."
+          "body": "Orders are placed on Ricardo, not here. Ricardo collects and processes your payment and delivery details under its own privacy policy, and we only receive what is needed to fulfil the order."
         },
         {
           "heading": "Your rights",
@@ -203,12 +202,12 @@
       "sections": [
         {
           "heading": "Scope",
-          "body": "These terms cover the use of this website. They do not cover purchases — those are governed by the terms of the marketplace you buy through (Cardmarket or Ricardo).",
+          "body": "These terms cover the use of this website. They do not cover purchases — those are governed by the terms of the marketplace you buy through (Ricardo).",
           "placeholder": "Client or their lawyer to confirm this scoping is correct for the business structure."
         },
         {
           "heading": "Catalogue accuracy",
-          "body": "We keep listings accurate, but availability and pricing on this site may lag behind the marketplaces. The listing on Cardmarket or Ricardo is authoritative for both price and stock at the moment of purchase."
+          "body": "We keep listings accurate, but availability and pricing on this site may lag behind the marketplaces. The listing on Ricardo is authoritative for both price and stock at the moment of purchase."
         },
         {
           "heading": "Product descriptions",
@@ -238,12 +237,12 @@
         },
         {
           "heading": "Rates",
-          "body": "Flat rate CHF 7.00 within Switzerland, free on orders over CHF 150.00. Shipping is charged and collected by Cardmarket or Ricardo at checkout, so the exact amount is shown before you confirm.",
+          "body": "Flat rate CHF 7.00 within Switzerland, free on orders over CHF 150.00. Shipping is charged and collected by Ricardo at checkout, so the exact amount is shown before you confirm.",
           "placeholder": "Client to confirm rates, and to add tracked and express options if offered."
         },
         {
           "heading": "Where we ship",
-          "body": "Switzerland and Liechtenstein directly. For the rest of Europe, order through Cardmarket — they handle cross-border shipping and the customs paperwork."
+          "body": "Switzerland and Liechtenstein only. Ricardo is a domestic marketplace, so that is the whole shipping footprint at present. For anything outside it, contact us before ordering."
         },
         {
           "heading": "How orders are packed",
@@ -266,8 +265,8 @@
       "eyebrow": "Swiss-based · Collector-run",
       "headlineA": "Sealed product,",
       "headlineB": "graded properly.",
-      "lede": "Displays, Elite Trainer Boxes and graded singles, sourced from official distribution and checked by hand. Every cert number published up front.",
-      "footnote": "Dispatch in 2–3 working days · Checkout on Cardmarket or Ricardo"
+      "lede": "Displays, Elite Trainer Boxes and graded singles — new from official distribution and carefully chosen pre-owned. Condition and provenance stated on every listing.",
+      "footnote": "Dispatched in 2–3 working days · Paid through Ricardo"
     },
     "trust": {
       "label": "Why buy from PokéBoost",
@@ -276,8 +275,8 @@
         "detail": "Packed and posted from Switzerland in 2–3 working days."
       },
       "authenticity": {
-        "label": "Authenticity guaranteed",
-        "detail": "Sealed product sourced from official distribution only."
+        "label": "Every item verified",
+        "detail": "Sealed from official distribution, pre-owned checked card by card."
       },
       "collector-run": {
         "label": "Collector-run",
@@ -285,7 +284,7 @@
       },
       "secure-checkout": {
         "label": "Secure checkout",
-        "detail": "Payment and buyer protection handled by Cardmarket and Ricardo."
+        "detail": "Payment and buyer protection handled by Ricardo."
       }
     },
     "categories": {
@@ -315,9 +314,9 @@
       "title": "Why PokéBoost",
       "lede": "Three things we do differently, all of which you can check.",
       "sourcing": {
-        "title": "Sourced, not resold",
-        "body": "Sealed product comes from official distribution, never from the secondary market. Loose booster packs are only ever ones we opened a display for ourselves — resealed packs are a real problem and there is no way to verify a pack you did not open the box for.",
-        "stat": "100% of sealed stock from official distribution"
+        "title": "Sourced, and stated",
+        "body": "New sealed product comes from official distribution. We also carry pre-owned stock — collections bought in directly, singles from displays we opened ourselves, and sealed product from out-of-print sets that can only come from the secondary market. The listing always tells you which. Loose boosters are only ever ones we opened the display for: resealed packs are a real problem, and a pack you did not open the box for cannot be verified.",
+        "stat": "Provenance stated on every listing"
       },
       "condition": {
         "title": "Graded against a published scale",
@@ -333,21 +332,21 @@
     "whereToBuy": {
       "eyebrow": "No cart here — on purpose",
       "title": "Where to buy",
-      "lede": "Every order goes through Cardmarket or Ricardo. Both hold your payment, run their own buyer protection and publish our full seller history. You are better protected than you would be buying direct.",
-      "compare": "Compare the two platforms in full",
-      "cardmarket": {
-        "expect": "Europe’s largest TCG marketplace. Buyer protection on every order, tracked shipping, and our full seller history in one place.",
-        "strength1": "Buyer protection on every transaction",
-        "strength2": "Full public seller rating and order history",
-        "strength3": "Best for singles and graded cards",
-        "strength4": "Ships across Europe, not just Switzerland"
-      },
+      "lede": "Every order is paid for on Ricardo, which holds the money, runs its own buyer protection and publishes our full seller history. Instagram is where new stock appears first — follow it there, buy it on Ricardo.",
+      "compare": "How buying actually works",
       "ricardo": {
-        "expect": "Switzerland’s own marketplace. Pay with TWINT, buy now or bid, and keep the whole transaction domestic.",
+        "expect": "Switzerland’s own marketplace, and where every order is paid for. TWINT, buy now or bid, and the whole transaction stays domestic.",
         "strength1": "TWINT and Swiss payment methods",
-        "strength2": "Domestic shipping, no customs",
-        "strength3": "Auction and buy-now listings",
-        "strength4": "Best for sealed displays and bundles"
+        "strength2": "Payment held until delivery is confirmed",
+        "strength3": "Domestic shipping, no customs",
+        "strength4": "Auction and buy-now listings"
+      },
+      "instagram": {
+        "expect": "Where new stock goes up first, usually before it reaches the Ricardo shop. Ask a question or reserve something by DM — payment still happens on Ricardo.",
+        "strength1": "New arrivals posted here first",
+        "strength2": "Ask about condition before you commit",
+        "strength3": "Pull rates and openings from our own displays",
+        "strength4": "Reserve by DM, pay on Ricardo"
       }
     },
     "instagram": {
@@ -357,7 +356,7 @@
     "reviews": {
       "eyebrow": "From buyers",
       "title": "What collectors say",
-      "lede": "Feedback left on our Cardmarket and Ricardo storefronts, and sent to us directly.",
+      "lede": "Feedback left on our Ricardo storefront, on Instagram, and sent to us directly.",
       "count": "{{count}} review",
       "count_other": "{{count}} reviews",
       "ratedBy": "Rated {{rating}} out of 5 by"
@@ -370,7 +369,7 @@
     },
     "eyebrow": "Everything in stock",
     "title": "The catalogue",
-    "lede": "Filter by card language, availability and price. Every listing links straight through to Cardmarket or Ricardo.",
+    "lede": "Filter by card language, availability and price. Every listing links straight through to Ricardo.",
     "showResults": "Show {{count}} result",
     "showResults_other": "Show {{count}} results",
     "filters": {
@@ -414,11 +413,11 @@
       "shipping": "Shipping"
     },
     "trust": {
-      "authenticity": "Sourced from official distribution",
+      "authenticity": "Provenance stated on the listing",
       "dispatch": "Dispatched from Switzerland in 2–3 working days",
       "packing": "Sleeved, protected and double-boxed"
     },
-    "shippingBody": "Dispatched from Switzerland within 2–3 working days. Flat rate CHF 7, free over CHF 150.\n\nShipping is charged by Cardmarket or Ricardo at checkout, so the exact figure is shown before you confirm.\n\n- Singles ship sleeved, in a toploader, inside a rigid mailer\n- Graded slabs ship sleeved and double-boxed\n- Sealed displays get corner protection inside an oversized box"
+    "shippingBody": "Dispatched from Switzerland within 2–3 working days. Flat rate CHF 7, free over CHF 150.\n\nShipping is charged by Ricardo at checkout, so the exact figure is shown before you confirm.\n\n- Singles ship sleeved, in a toploader, inside a rigid mailer\n- Graded slabs ship sleeved and double-boxed\n- Sealed displays get corner protection inside an oversized box"
   },
   "about": {
     "meta": {
@@ -427,7 +426,7 @@
     },
     "eyebrow": "For collectors, by a collector",
     "title": "One person, a lot of cardboard",
-    "lede": "PokéBoost is not a warehouse. It is one collector in Switzerland who buys sealed product from official distribution, checks every card by hand, and packs every order personally. That has limits, and it has advantages — this page is honest about both.",
+    "lede": "PokéBoost is not a warehouse. It is one collector in Switzerland who buys sealed product from official distribution, takes in pre-owned collections, checks every card by hand, and packs every order personally. That has limits, and it has advantages — this page is honest about both.",
     "origin": {
       "title": "It started with a binder",
       "body1": "Like most people in this hobby, the collection came before the business. A binder in the late nineties, a long gap, and then the realisation in 2020 that the cards in the loft were worth more than the loft.",
@@ -435,7 +434,7 @@
     },
     "sourcing": {
       "title": "Where the stock comes from",
-      "body1": "Sealed product comes from official distribution, not the secondary market. That is a harder way to buy — allocations are limited, and popular sets sell out before they are announced — but it is the only way to stand behind a seal.",
+      "body1": "New sealed product comes from official distribution. That is a harder way to buy — allocations are limited, and popular sets sell out before they are announced — but it is the only way to stand behind a seal. Sealed product from out-of-print sets is a different case: it can only come from the secondary market, so it is weighed and inspected before it goes up.",
       "body2": "Singles come from displays opened in-house, from collections bought directly, and occasionally from other collectors we know. Every one is checked before it is listed, and if provenance is unclear it does not get listed at all."
     },
     "founder": {
@@ -463,8 +462,8 @@
         "body": "Every graded card carries its certification number in the listing so you can verify it on the grader own database before spending anything."
       },
       "pricing": {
-        "title": "One price, both platforms",
-        "body": "Where an item is listed on Cardmarket and Ricardo, the price is the same. Pick whichever you already have an account with."
+        "title": "One price, stated up front",
+        "body": "The price on the listing is the price. Nothing is marked up for one channel and down for another — the Instagram post and the Ricardo listing always agree."
       }
     },
     "cta": {
@@ -475,52 +474,15 @@
   "whereToBuy": {
     "meta": {
       "title": "Where to buy",
-      "description": "PokéBoost sells through Cardmarket and Ricardo. What each platform is, how buyer protection works on both, and which one to choose."
+      "description": "PokéBoost sells through Ricardo and posts new stock on Instagram first. What each one is for, how buyer protection works, and what happens after you order."
     },
     "eyebrow": "No cart here — on purpose",
     "title": "Where to buy",
-    "lede": "This site is the catalogue. Every purchase happens on our Cardmarket or Ricardo storefront, where the payment is held by the platform and buyer protection applies.",
+    "lede": "This site is the catalogue. Every purchase happens on our Ricardo storefront, where the payment is held by the platform and buyer protection applies.",
     "why": "That is a deliberate choice rather than a limitation. A small independent seller asking for your card details directly is a worse deal for you than the same seller operating under a marketplace that holds the money, publishes their full rating history, and will refund you if something goes wrong.",
-    "cardmarket": {
-      "what": "Cardmarket is the largest trading card marketplace in Europe, with several million listings across TCGs. Sellers are rated publicly on every completed order, and that history cannot be reset or hidden.",
-      "protection": "If an item does not arrive, or arrives in a condition other than described, you open a case through Cardmarket. They hold the funds during the dispute and refund you if it is not resolved. Their condition scale is standardised across all sellers, so \"Near Mint\" means the same thing everywhere."
-    },
     "ricardo": {
-      "what": "Ricardo is Switzerland own marketplace — the domestic equivalent of eBay, with both auction and buy-now listings. Everything stays inside Switzerland, which means no customs, no import VAT and no three-week waits.",
+      "what": "Ricardo is Switzerland’s own marketplace — the domestic equivalent of eBay, with both auction and buy-now listings. Everything stays inside Switzerland, which means no customs, no import VAT and no three-week waits.",
       "protection": "Ricardo holds payment until delivery is confirmed and runs its own dispute process. You can pay with TWINT, which most Swiss buyers prefer to entering card details anywhere."
-    },
-    "compare": {
-      "eyebrow": "Side by side",
-      "title": "Which one should you use?",
-      "lede": "Both are fine. The differences that actually matter:",
-      "aspect": "Aspect",
-      "rows": {
-        "payment": {
-          "label": "Payment methods",
-          "cardmarket": "Card, PayPal, bank transfer",
-          "ricardo": "TWINT, card, invoice"
-        },
-        "protection": {
-          "label": "Buyer protection",
-          "cardmarket": "Funds held, formal dispute process, standardised condition scale",
-          "ricardo": "Funds held until delivery confirmed, Swiss dispute process"
-        },
-        "shipping": {
-          "label": "Shipping",
-          "cardmarket": "Across Europe; customs may apply outside Switzerland",
-          "ricardo": "Domestic only — no customs, no import VAT"
-        },
-        "bestFor": {
-          "label": "Best for",
-          "cardmarket": "Singles and graded cards; widest selection",
-          "ricardo": "Sealed displays and bundles; Swiss buyers"
-        },
-        "account": {
-          "label": "Account needed",
-          "cardmarket": "Yes, free",
-          "ricardo": "Yes, free"
-        }
-      }
     },
     "dispatch": {
       "title": "What happens after you order",
@@ -530,9 +492,13 @@
       "freeLabel": "Free over"
     },
     "cta": {
-      "title": "Both storefronts, same stock",
-      "body": "Pick whichever you already have an account with — the price is the same on both.",
+      "title": "Where to find us",
+      "body": "Buy on Ricardo. Follow on Instagram to see it first.",
       "contact": "Or ask us a question first"
+    },
+    "instagram": {
+      "what": "Instagram is where the shop lives day to day. New arrivals are posted there first, usually a day or two before they reach the Ricardo listings, along with openings from our own displays.",
+      "protection": "Instagram is not a checkout, and we will never ask you to pay through it. Message us to ask about condition or to reserve something, then complete the purchase on Ricardo where your money is protected."
     }
   },
   "contact": {
@@ -595,6 +561,89 @@
     "cta": {
       "title": "Still not answered?",
       "body": "Ask directly — questions from buyers are how this page gets written."
+    },
+    "topicMeta": {
+      "ordering": {
+        "label": "Ordering",
+        "blurb": "How buying works when the shop itself has no checkout."
+      },
+      "shipping": {
+        "label": "Shipping",
+        "blurb": "Dispatch times, packing and costs."
+      },
+      "condition": {
+        "label": "Condition & grading",
+        "blurb": "How we assess cards and what the grades mean."
+      },
+      "authenticity": {
+        "label": "Authenticity",
+        "blurb": "Where stock comes from and how to verify it."
+      },
+      "returns": {
+        "label": "Returns",
+        "blurb": "What happens when something is wrong."
+      }
+    }
+  },
+  "categoryCopy": {
+    "displays": {
+      "blurb": "Sealed booster boxes, 36 packs, straight from distribution.",
+      "description": "Full sealed display boxes — 36 booster packs, factory sealed, never resealed. Stocked in English, German, French and Japanese where the print run allows. Displays are the most cost-effective way to open a set and the most reliable thing to hold sealed.",
+      "subs": {
+        "scarlet-violet": "Scarlet & Violet",
+        "sword-shield": "Sword & Shield",
+        "japanese-sets": "Japanese sets",
+        "vintage": "Older & sealed vintage"
+      }
+    },
+    "etbs": {
+      "blurb": "ETBs with sleeves, dice and dividers. Good sealed, better opened.",
+      "description": "Elite Trainer Boxes bundle nine booster packs with sleeves, dice, damage counters and a storage box. They hold value well sealed and they are the friendliest entry point if you are building rather than investing.",
+      "subs": {
+        "standard": "Standard ETBs",
+        "pokemon-center": "Pokémon Center exclusives",
+        "japanese-gift-boxes": "Japanese gift boxes"
+      }
+    },
+    "boosters": {
+      "blurb": "Single packs and bundles. Pulled from sealed displays, never loose stock.",
+      "description": "Individual booster packs and multi-pack bundles. Every pack we list comes out of a display we opened ourselves, so weight and seal are what they should be. We do not buy loose packs from third parties.",
+      "subs": {
+        "single-packs": "Single packs",
+        "bundles": "Booster bundles",
+        "japanese-packs": "Japanese packs"
+      }
+    },
+    "singles": {
+      "blurb": "Raw singles, condition-graded by hand against a published standard.",
+      "description": "Raw single cards, checked under a loupe and graded against our own published condition scale before listing. Every single ships sleeved and in a toploader. If a card is borderline between two grades we list the lower one.",
+      "subs": {
+        "chase-alt-art": "Chase & alt art",
+        "ex-v": "Ex & V cards",
+        "trainer-gallery": "Trainer gallery",
+        "japanese-singles": "Japanese singles"
+      }
+    },
+    "graded": {
+      "blurb": "PSA, BGS, CGC and ACE slabs with verifiable cert numbers.",
+      "description": "Professionally graded cards in sealed acrylic. Every cert number listed here can be checked on the grader’s own population database before you buy — we publish it up front rather than on request.",
+      "subs": {
+        "psa": "PSA",
+        "bgs": "BGS",
+        "cgc": "CGC",
+        "ace": "ACE",
+        "gem-mint-10": "Gem Mint 10 only"
+      }
+    },
+    "accessories": {
+      "blurb": "Sleeves, toploaders, binders and acrylic cases for sealed product.",
+      "description": "Storage and protection. Sleeves, toploaders, semi-rigid holders, binders and acrylic display cases sized for sealed booster boxes and ETBs. Nothing exotic — just the things we use ourselves.",
+      "subs": {
+        "sleeves": "Sleeves",
+        "toploaders": "Toploaders & holders",
+        "binders": "Binders",
+        "acrylic-cases": "Acrylic cases"
+      }
     }
   }
 }

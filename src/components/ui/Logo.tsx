@@ -46,7 +46,7 @@ export function Logo({ variant = 'full', className, title = 'PokéBoost' }: Logo
         }
         // The lockup is ~1.29:1, so height drives layout and width follows.
         // These are the rendered CSS widths, not the intrinsic ones.
-        sizes={variant === 'full' ? '68px' : '50px'}
+        sizes={variant === 'full' ? '78px' : '58px'}
         alt={title}
         width={asset.width}
         height={asset.height}
@@ -56,11 +56,18 @@ export function Logo({ variant = 'full', className, title = 'PokéBoost' }: Logo
         decoding="async"
         /*
          * A stacked lockup (ball over two lines of text) needs height to stay
-         * legible — a horizontal wordmark would not. h-13 in a 72px bar leaves
-         * 10px of breathing room top and bottom, which is about the limit
-         * before the bar feels crowded.
+         * legible — a horizontal wordmark would not.
+         *
+         * This was h-13 (52px) in a 64px mobile bar: six pixels of clearance
+         * either side, and the two lines of text small enough that the client
+         * read the result as a bad crop rather than as a small logo. The bar
+         * grew to 72/80px in SiteHeader and the lockup with it.
+         *
+         * This is mitigation, not a fix. No stacked lockup is really legible at
+         * header height; the actual answer is a horizontal variant of the mark
+         * from the client, which is requested in CLIENT-CONTENT-NEEDED.md.
          */
-        className={cn('w-auto', variant === 'full' ? 'h-13' : 'h-10', className)}
+        className={cn('w-auto', variant === 'full' ? 'h-14 md:h-15' : 'h-11', className)}
         data-image-slot={asset.id}
       />
     );

@@ -107,7 +107,9 @@ export function SiteHeader() {
           if (event.key === 'Escape' && openCategory) setOpenCategory(null);
         }}
       >
-        <Container className="flex h-16 items-center justify-between gap-3 !px-4 md:h-18 lg:!px-5 xl:!px-6">
+        {/* Bar height is driven by the logo: the client's lockup is stacked, so
+            it needs vertical room to stay legible. See the note in Logo.tsx. */}
+        <Container className="flex h-18 items-center justify-between gap-3 !px-4 md:h-20 lg:!px-5 xl:!px-6">
           <Link
             to={PATHS.home}
             className="shrink-0 rounded-sm"

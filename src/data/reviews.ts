@@ -3,9 +3,9 @@
  *
  * PLACEHOLDER DATA. These are written to show the shape and tone of a real
  * review, not to be published as if genuine. Before launch they must be
- * replaced with actual feedback exported from the client's Cardmarket and
- * Ricardo seller pages — both platforms publish buyer ratings that can be
- * quoted with attribution.
+ * replaced with actual feedback exported from the client's Ricardo seller
+ * page, which publishes buyer ratings that can be quoted with attribution,
+ * or from comments and DMs on Instagram with the buyer's permission.
  *
  * Publishing invented testimonials as real customer feedback is misleading and,
  * in Switzerland, falls under the UWG rules on unfair commercial practices.
@@ -22,8 +22,11 @@ export interface Review {
   product?: string;
   /** ISO date. */
   date: string;
-  /** Where the review was originally left. */
-  source: 'Cardmarket' | 'Ricardo' | 'Direct';
+  /**
+   * Where the review was originally left. Cardmarket was dropped in client
+   * review; Instagram replaces it as the second channel buyers reach us on.
+   */
+  source: 'Ricardo' | 'Instagram' | 'Direct';
   /** Canton or city, adds credibility without exposing an address. */
   location?: string;
 }
@@ -36,7 +39,7 @@ export const reviews: Review[] = [
     body: 'Display arrived two days after ordering, double-boxed and with the corners protected. The condition note on the listing was accurate down to the detail. This is how sealed product should be shipped.',
     product: 'Destined Rivals Display Box (SV10)',
     date: '2026-08-08',
-    source: 'Cardmarket',
+    source: 'Instagram',
     location: 'Bern',
   },
   {
@@ -56,7 +59,7 @@ export const reviews: Review[] = [
     body: 'The cert number was in the listing, so I checked the PSA population report before I bought. More sellers should do that instead of making you ask.',
     product: 'Charizard ex SIR (SV03) — PSA 10',
     date: '2026-08-13',
-    source: 'Cardmarket',
+    source: 'Instagram',
     location: 'Zürich',
   },
   {
@@ -95,7 +98,7 @@ export const reviews: Review[] = [
     body: 'Slab arrived case-fresh, sleeved and double-boxed. Packed better than the grading company ships them.',
     product: 'Pikachu ex Alt Art (SV08) — CGC 10',
     date: '2026-08-11',
-    source: 'Cardmarket',
+    source: 'Instagram',
     location: 'St. Gallen',
   },
   {
@@ -105,7 +108,7 @@ export const reviews: Review[] = [
     body: 'Good communication and quick dispatch. Would like to see more French-language sealed product in stock — it is hard to find in Switzerland.',
     product: 'Surging Sparks Display Box (SV08)',
     date: '2026-07-19',
-    source: 'Cardmarket',
+    source: 'Instagram',
     location: 'Genève',
   },
 ];

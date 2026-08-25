@@ -35,15 +35,20 @@ const ENDPOINT = import.meta.env.VITE_NEWSLETTER_ENDPOINT as string | undefined;
 export async function subscribe(email: string): Promise<SubscribeResult> {
   if (!isValidEmail(email)) return { ok: false, reason: 'invalid-email' };
 
-  // No endpoint configured — simulate success so the UI is demonstrable.
+  /*
+   * No endpoint configured. Succeeds in development so the UI is demonstrable;
+   * fails in production rather than telling a real visitor they are subscribed
+   * when nothing recorded it. Same reasoning as sendMessage in lib/contact.ts.
+   */
   if (!ENDPOINT) {
     if (import.meta.env.DEV) {
       console.info(
         `[newsletter] STUB — would subscribe "${email}". Set VITE_NEWSLETTER_ENDPOINT to go live.`,
       );
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      return { ok: true };
     }
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    return { ok: true };
+    return { ok: false, reason: 'unknown' };
   }
 
   try {

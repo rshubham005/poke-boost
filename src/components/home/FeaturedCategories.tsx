@@ -89,7 +89,9 @@ export function FeaturedCategories() {
                           {t(`categories.${category.slug}`)}
                         </h3>
                         {isHero && (
-                          <p className="text-body-s text-mute mt-1.5 max-w-sm">{category.blurb}</p>
+                          <p className="text-body-s text-mute mt-1.5 max-w-sm">
+                            {t(`categoryCopy.${category.slug}.blurb`)}
+                          </p>
                         )}
                       </div>
                       <Icon

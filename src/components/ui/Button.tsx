@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
  * Button — the single action primitive.
  *
  * Renders as <button>, <Link> (internal route) or <a> (external) depending on
- * which of `to` / `href` is supplied, so an outbound Cardmarket CTA and a form
+ * which of `to` / `href` is supplied, so an outbound Ricardo CTA and a form
  * submit share one visual contract.
  *
  * Only `primary` uses --color-accent. That is the site's one action colour;

@@ -2,8 +2,25 @@
  * Product categories.
  *
  * Six categories, fixed. The client's technical colleague can reorder them via
- * `sortOrder` and reword the copy, but adding a seventh means adding a hero
- * image slot to imageManifest.ts too — see the note on `heroImageSlot`.
+ * `sortOrder`, but adding a seventh means adding a hero image slot to
+ * imageManifest.ts too — see the note on `heroImageSlot`.
+ *
+ * COPY LIVES IN THE LOCALE FILES, NOT HERE.
+ *
+ * `name`, `blurb`, `description` and every subcategory `label` below are the
+ * English source of record — useful for reading the file, and what the
+ * generated docs quote. What actually renders comes from `en/de/fr.json`:
+ *
+ *   categories.<slug>                  → name
+ *   categoryCopy.<slug>.blurb          → blurb
+ *   categoryCopy.<slug>.description    → description
+ *   categoryCopy.<slug>.subs.<sub.id>  → subcategory label
+ *
+ * This was not always true. The blurbs and subcategory labels used to render
+ * straight from this file, so a French visitor got a correctly translated nav
+ * wrapped around hardcoded English category copy — exactly what the client
+ * reported in review. If you add a category or a subcategory here, add its
+ * keys to all three locale files or it will regress the same way.
  */
 
 export const CATEGORY_SLUGS = [
@@ -17,13 +34,25 @@ export const CATEGORY_SLUGS = [
 
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
 
+export interface Subcategory {
+  /**
+   * Stable, locale-independent id. Used as the `categoryCopy.*.subs` key and as
+   * the `?sub=` URL value, so a shared link means the same thing in every
+   * language. Never translate this.
+   */
+  id: string;
+  /** English source of record. The UI reads the locale files — see the header. */
+  label: string;
+  setCodes?: string[];
+}
+
 export interface Category {
   slug: CategorySlug;
-  /** English name. The UI reads `categories.<slug>` from the locale files. */
+  /** English source of record. The UI reads `categories.<slug>`. */
   name: string;
-  /** One line, used on tiles and as the category page lede. */
+  /** One line, used on tiles and in the mega menu. Rendered via locale. */
   blurb: string;
-  /** Longer copy for the category landing page hero. */
+  /** Longer copy for the category landing page hero. Rendered via locale. */
   description: string;
   /** Id into src/data/imageManifest.ts. */
   heroImageSlot: string;
@@ -31,7 +60,7 @@ export interface Category {
   tileImageSlot: string;
   sortOrder: number;
   /** Mega-menu subcategories. Third level is card language, added by the nav. */
-  subcategories: { label: string; setCodes?: string[] }[];
+  subcategories: Subcategory[];
 }
 
 export const categories: Category[] = [
@@ -45,10 +74,14 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-displays',
     sortOrder: 1,
     subcategories: [
-      { label: 'Scarlet & Violet', setCodes: ['SV10', 'SV09', 'SV08', 'SV07'] },
-      { label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
-      { label: 'Japanese sets', setCodes: ['M02', 'SV9a'] },
-      { label: 'Older & sealed vintage' },
+      {
+        id: 'scarlet-violet',
+        label: 'Scarlet & Violet',
+        setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
+      },
+      { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
+      { id: 'japanese-sets', label: 'Japanese sets', setCodes: ['M02', 'SV9a'] },
+      { id: 'vintage', label: 'Older & sealed vintage' },
     ],
   },
   {
@@ -61,9 +94,9 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-etbs',
     sortOrder: 2,
     subcategories: [
-      { label: 'Standard ETBs' },
-      { label: 'Pokémon Center exclusives' },
-      { label: 'Japanese gift boxes' },
+      { id: 'standard', label: 'Standard ETBs' },
+      { id: 'pokemon-center', label: 'Pokémon Center exclusives' },
+      { id: 'japanese-gift-boxes', label: 'Japanese gift boxes' },
     ],
   },
   {
@@ -76,9 +109,9 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-boosters',
     sortOrder: 3,
     subcategories: [
-      { label: 'Single packs' },
-      { label: 'Booster bundles' },
-      { label: 'Japanese packs' },
+      { id: 'single-packs', label: 'Single packs' },
+      { id: 'bundles', label: 'Booster bundles' },
+      { id: 'japanese-packs', label: 'Japanese packs' },
     ],
   },
   {
@@ -91,10 +124,10 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-singles',
     sortOrder: 4,
     subcategories: [
-      { label: 'Chase & alt art' },
-      { label: 'Ex & V cards' },
-      { label: 'Trainer gallery' },
-      { label: 'Japanese singles' },
+      { id: 'chase-alt-art', label: 'Chase & alt art' },
+      { id: 'ex-v', label: 'Ex & V cards' },
+      { id: 'trainer-gallery', label: 'Trainer gallery' },
+      { id: 'japanese-singles', label: 'Japanese singles' },
     ],
   },
   {
@@ -107,11 +140,11 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-graded',
     sortOrder: 5,
     subcategories: [
-      { label: 'PSA' },
-      { label: 'BGS' },
-      { label: 'CGC' },
-      { label: 'ACE' },
-      { label: 'Gem Mint 10 only' },
+      { id: 'psa', label: 'PSA' },
+      { id: 'bgs', label: 'BGS' },
+      { id: 'cgc', label: 'CGC' },
+      { id: 'ace', label: 'ACE' },
+      { id: 'gem-mint-10', label: 'Gem Mint 10 only' },
     ],
   },
   {
@@ -124,10 +157,10 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-accessories',
     sortOrder: 6,
     subcategories: [
-      { label: 'Sleeves' },
-      { label: 'Toploaders & holders' },
-      { label: 'Binders' },
-      { label: 'Acrylic cases' },
+      { id: 'sleeves', label: 'Sleeves' },
+      { id: 'toploaders', label: 'Toploaders & holders' },
+      { id: 'binders', label: 'Binders' },
+      { id: 'acrylic-cases', label: 'Acrylic cases' },
     ],
   },
 ];

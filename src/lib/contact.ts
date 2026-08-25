@@ -79,13 +79,28 @@ export async function sendMessage(payload: ContactPayload): Promise<ContactResul
   // Silently succeed for bots so they get no signal to retry.
   if (payload.company) return { ok: true };
 
+  /*
+   * No endpoint configured.
+   *
+   * In development this resolves successfully so the loading and success states
+   * stay demonstrable without a backend.
+   *
+   * In production it deliberately FAILS. It used to return { ok: true } in both,
+   * which meant a deploy that forgot VITE_CONTACT_ENDPOINT showed every visitor
+   * a green "message sent" while the message went nowhere — and the DEV-only
+   * console warning is stripped from the bundle, so nothing surfaced it on
+   * either side. With no cart on this site the contact form is a primary
+   * conversion path; losing enquiries silently is far worse than showing an
+   * error the owner will hear about.
+   */
   if (!ENDPOINT) {
     if (import.meta.env.DEV) {
       console.info('[contact] STUB — would send:', payload);
       console.info('[contact] Set VITE_CONTACT_ENDPOINT to go live.');
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      return { ok: true };
     }
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    return { ok: true };
+    return { ok: false, reason: 'server' };
   }
 
   try {

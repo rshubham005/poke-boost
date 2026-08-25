@@ -118,8 +118,9 @@ w('genuine customer feedback.');
 w();
 w('Publishing invented testimonials as real is misleading, and in Switzerland it');
 w('falls under the UWG rules on unfair commercial practices. Replace them with');
-w('actual feedback from your Cardmarket and Ricardo seller pages — both publish');
-w('buyer ratings you can quote with attribution.');
+w('actual feedback from your Ricardo seller page, which publishes buyer ratings');
+w('you can quote with attribution, or from Instagram comments and DMs with the');
+w("buyer's permission.");
 w();
 w('### 2. Impressum fields are empty — **launch blocker**');
 w();
@@ -139,19 +140,22 @@ if (commentedPlaceholders.length || sitePlaceholders.length) {
   w();
 }
 
-w('### 3. Storefront and contact URLs point at generic pages — **launch blocker**');
+w('### 3. Product links all point at the shop front page — **launch blocker**');
 w();
-w('`src/data/site.ts` → `storefronts.cardmarket.url` and `storefronts.ricardo.url`');
-w("currently point at the marketplaces' homepages, not at your seller pages. Every");
-w('outbound call to action on the site uses these, so they are the commercial path');
-w('through the entire build.');
+w('The Ricardo storefront URL and the Instagram handle you supplied in review are');
+w('now wired in, so the site-level outbound links are correct.');
 w();
-w('The same file holds the contact email, phone number, address and Instagram');
-w('handle, all placeholders.');
+w('What is still generic is per-product: every entry in `src/data/products.ts`');
+w('carries the same `ricardoUrl` — the shop front page — rather than a link to');
+w('that individual listing. A buyer who clicks "Buy on Ricardo" from a specific');
+w('card lands on the shop and has to find it again, which is where most of them');
+w('will give up. These are placeholder products, so this resolves itself as you');
+w('replace them with real stock: paste each listing URL into its `ricardoUrl`.');
 w();
-w('Product-level links matter too: each entry in `src/data/products.ts` has its own');
-w('`cardmarketUrl` / `ricardoUrl`, currently generic. A product with neither will');
-w('fail the check that runs in development.');
+w('`src/data/site.ts` still holds the contact email, phone number and address as');
+w('placeholders, and they are published in the Organization structured data on');
+w('every route — so search engines are currently being told the business is at');
+w('Musterstrasse 1 on +41 00 000 00 00.');
 w();
 
 /* Images. */
@@ -194,7 +198,7 @@ w('  would still be an improvement on the 1182px raster: an SVG stays crisp at a
 w('  size and would sharpen the favicon in particular.');
 w('- **Real founder/team photography** — the About-page portrait must depict the actual');
 w('  people involved. No fabricated employee likenesses.');
-w('- **Third-party brand marks** — source Cardmarket, Ricardo, TWINT, Visa, Mastercard,');
+w('- **Third-party brand marks** — source Ricardo, Instagram, TWINT, Visa, Mastercard,');
 w('  Apple Pay, Klarna, Instagram, and TikTok marks from official brand kits and follow');
 w('  their usage guidelines.');
 w();
@@ -322,7 +326,7 @@ if (stubbed.length) {
   w('  you add a string to `en.json`, add it to `de.json` and `fr.json` too —');
   w('  a missing key silently falls back to English.');
   w();
-  w('Terms left in English on purpose: platform names (Cardmarket, Ricardo,');
+  w('Terms left in English on purpose: platform names (Ricardo, Instagram,');
   w('TWINT), graders (PSA, BGS, CGC, ACE), and the TCG vocabulary both language');
   w('communities actually use — display, booster, Elite Trainer Box, toploader,');
   w('sleeve, slab, Near Mint.');

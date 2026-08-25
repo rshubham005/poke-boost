@@ -2,7 +2,7 @@
   "meta": {
     "titleTemplate": "{{title}} — PokéBoost",
     "defaultTitle": "PokéBoost — produits scellés et cartes gradées Pokémon TCG en Suisse",
-    "defaultDescription": "Adresse suisse tenue par un collectionneur pour les displays, Elite Trainer Box, boosters scellés et cartes gradées Pokémon TCG. Achat via nos boutiques Cardmarket et Ricardo."
+    "defaultDescription": "Adresse suisse tenue par un collectionneur pour les displays, Elite Trainer Box, boosters scellés et cartes gradées Pokémon TCG. Achat via notre boutique Ricardo, nouveautés d’abord sur Instagram."
   },
   "brand": {
     "name": "PokéBoost",
@@ -34,9 +34,7 @@
   },
   "actions": {
     "browseCollection": "Parcourir la collection",
-    "buyOnCardmarket": "Acheter sur Cardmarket",
     "buyOnRicardo": "Acheter sur Ricardo",
-    "openCardmarket": "Ouvrir notre boutique Cardmarket",
     "openRicardo": "Ouvrir notre boutique Ricardo",
     "askAboutItem": "Poser une question sur cet article",
     "seeAllGraded": "Voir toutes les cartes gradées",
@@ -49,7 +47,8 @@
     "previous": "Précédent",
     "next": "Suivant",
     "scrollLeft": "Défiler vers la gauche",
-    "scrollRight": "Défiler vers la droite"
+    "scrollRight": "Défiler vers la droite",
+    "openInstagram": "Ouvrir notre Instagram"
   },
   "a11y": {
     "skipToContent": "Aller au contenu",
@@ -155,7 +154,7 @@
     "impressumDisclaimer": "Marques et contenus",
     "impressumDisclaimerBody": "L’ensemble des photographies de produits et des contenus du site sont © PokéBoost, sauf mention contraire. Les noms de produits et de sets sont utilisés de manière descriptive pour désigner les articles proposés à la vente.",
     "impressumLiability": "Responsabilité concernant les liens",
-    "impressumLiabilityBody": "Ce site renvoie vers des places de marché externes (Cardmarket, Ricardo) et vers les bases de données des sociétés de grading. Nous n’avons aucun contrôle sur le contenu de ces sites et déclinons toute responsabilité à leur égard. Les achats effectués sur ces plateformes sont régis par leurs propres conditions.",
+    "impressumLiabilityBody": "Ce site renvoie vers une place de marché externe (Ricardo), vers Instagram et vers les bases de données des sociétés de grading. Nous n’avons aucun contrôle sur le contenu de ces sites et déclinons toute responsabilité à leur égard. Les achats effectués sur ces plateformes sont régis par leurs propres conditions.",
     "fields": {
       "legalName": "Raison sociale",
       "legalForm": "Forme juridique",
@@ -186,7 +185,7 @@
         },
         {
           "heading": "Achats",
-          "body": "Les commandes sont passées sur Cardmarket ou Ricardo, pas ici. Ces plateformes collectent et traitent vos données de paiement et de livraison selon leurs propres politiques ; nous ne recevons que ce qui est nécessaire à l’exécution de la commande."
+          "body": "Les commandes sont passées sur Ricardo, pas ici. Ricardo collecte et traite vos données de paiement et de livraison selon sa propre politique ; nous ne recevons que ce qui est nécessaire à l’exécution de la commande."
         },
         {
           "heading": "Vos droits",
@@ -203,12 +202,12 @@
       "sections": [
         {
           "heading": "Champ d’application",
-          "body": "Ces conditions régissent l’utilisation de ce site. Elles ne régissent pas les achats — ceux-ci relèvent des conditions de la place de marché sur laquelle vous achetez (Cardmarket ou Ricardo).",
+          "body": "Ces conditions régissent l’utilisation de ce site. Elles ne régissent pas les achats — ceux-ci relèvent des conditions de la place de marché sur laquelle vous achetez (Ricardo).",
           "placeholder": "Le client ou son avocat confirme que ce champ d’application correspond à la structure de l’entreprise."
         },
         {
           "heading": "Exactitude du catalogue",
-          "body": "Nous tenons les annonces à jour, mais la disponibilité et les prix affichés ici peuvent être en retard sur les places de marché. L’annonce sur Cardmarket ou Ricardo fait foi, tant pour le prix que pour le stock, au moment de l’achat."
+          "body": "Nous tenons les annonces à jour, mais la disponibilité et les prix affichés ici peuvent être en retard sur les places de marché. L’annonce sur Ricardo fait foi, tant pour le prix que pour le stock, au moment de l’achat."
         },
         {
           "heading": "Descriptions des produits",
@@ -238,12 +237,12 @@
         },
         {
           "heading": "Tarifs",
-          "body": "Forfait de CHF 7.00 en Suisse, gratuit dès CHF 150.00. Les frais de port sont facturés par Cardmarket ou Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.",
+          "body": "Forfait de CHF 7.00 en Suisse, gratuit dès CHF 150.00. Les frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.",
           "placeholder": "Le client confirme les tarifs et ajoute les options suivi et express si elles sont proposées."
         },
         {
           "heading": "Où nous livrons",
-          "body": "Directement en Suisse et au Liechtenstein. Pour le reste de l’Europe, commandez via Cardmarket — ils gèrent l’expédition transfrontalière et les formalités douanières."
+          "body": "Uniquement en Suisse et au Liechtenstein. Ricardo est une place de marché suisse ; l’expédition ne va pas plus loin pour l’instant. Pour toute destination hors de ce périmètre, contactez-nous avant de commander."
         },
         {
           "heading": "Comment les commandes sont emballées",
@@ -266,8 +265,8 @@
       "eyebrow": "Basé en Suisse · Tenu par un collectionneur",
       "headlineA": "Produits scellés,",
       "headlineB": "gradés comme il faut.",
-      "lede": "Displays, Elite Trainer Box et cartes gradées issus de la distribution officielle et vérifiés à la main. Chaque numéro de certificat est publié d’emblée.",
-      "footnote": "Expédition sous 2–3 jours ouvrables · Paiement sur Cardmarket ou Ricardo"
+      "lede": "Displays, Elite Trainer Box et cartes gradées — neufs issus de la distribution officielle et occasion soigneusement sélectionnée. État et provenance indiqués sur chaque annonce.",
+      "footnote": "Expédition sous 2–3 jours ouvrables · Paiement sur Ricardo"
     },
     "trust": {
       "label": "Pourquoi acheter chez PokéBoost",
@@ -276,8 +275,8 @@
         "detail": "Emballé et posté depuis la Suisse sous 2 à 3 jours ouvrables."
       },
       "authenticity": {
-        "label": "Authenticité garantie",
-        "detail": "Produits scellés issus exclusivement de la distribution officielle."
+        "label": "Chaque article vérifié",
+        "detail": "Scellé issu de la distribution officielle, occasion vérifiée carte par carte."
       },
       "collector-run": {
         "label": "Tenu par un collectionneur",
@@ -285,7 +284,7 @@
       },
       "secure-checkout": {
         "label": "Paiement sécurisé",
-        "detail": "Paiement et protection de l’acheteur assurés par Cardmarket et Ricardo."
+        "detail": "Paiement et protection de l’acheteur assurés par Ricardo."
       }
     },
     "categories": {
@@ -315,9 +314,9 @@
       "title": "Pourquoi PokéBoost",
       "lede": "Trois choses que nous faisons différemment, toutes vérifiables.",
       "sourcing": {
-        "title": "Sourcé, pas revendu",
-        "body": "Le scellé vient de la distribution officielle, jamais du marché secondaire. Les boosters à l’unité proviennent uniquement de displays que nous avons ouverts nous-mêmes — les paquets rescellés sont un vrai problème, et un booster dont on n’a pas ouvert le display soi-même ne peut pas être vérifié.",
-        "stat": "100% du scellé issu de la distribution officielle"
+        "title": "Sourcé — et déclaré",
+        "body": "Le scellé neuf vient de la distribution officielle. Nous proposons aussi de l’occasion : collections achetées en direct, cartes à l’unité issues de displays que nous avons ouverts nous-mêmes, et scellé de sets qui ne sont plus produits et qu’on ne trouve que sur le marché secondaire. L’annonce précise toujours de quoi il s’agit. Les boosters à l’unité proviennent uniquement de displays que nous avons ouverts nous-mêmes — les paquets rescellés sont un vrai problème, et un booster dont on n’a pas ouvert le display soi-même ne peut pas être vérifié.",
+        "stat": "Provenance indiquée sur chaque annonce"
       },
       "condition": {
         "title": "Évalué selon une échelle publiée",
@@ -333,21 +332,21 @@
     "whereToBuy": {
       "eyebrow": "Pas de panier — c’est volontaire",
       "title": "Où acheter",
-      "lede": "Chaque commande passe par Cardmarket ou Ricardo. Les deux retiennent votre paiement, appliquent leur propre protection de l’acheteur et publient l’intégralité de notre historique de vendeur. Vous êtes mieux protégé qu’en achetant en direct.",
-      "compare": "Comparer les deux plateformes en détail",
-      "cardmarket": {
-        "expect": "La plus grande place de marché TCG d’Europe. Protection de l’acheteur sur chaque commande, envoi suivi et tout notre historique de vendeur au même endroit.",
-        "strength1": "Protection de l’acheteur sur chaque transaction",
-        "strength2": "Évaluation publique et historique complet des commandes",
-        "strength3": "Idéal pour les cartes à l’unité et les cartes gradées",
-        "strength4": "Livraison dans toute l’Europe, pas seulement en Suisse"
-      },
+      "lede": "Chaque commande est payée sur Ricardo, qui retient l’argent, applique sa propre protection de l’acheteur et publie l’intégralité de notre historique de vendeur. Instagram est l’endroit où les nouveautés apparaissent en premier — repérez-les là, achetez sur Ricardo.",
+      "compare": "Comment l’achat fonctionne concrètement",
       "ricardo": {
-        "expect": "La place de marché suisse. Payez avec TWINT, achetez tout de suite ou enchérissez, et tout reste en Suisse.",
+        "expect": "La place de marché suisse — et c’est là que chaque commande est payée. TWINT, achat immédiat ou enchère, et toute la transaction reste en Suisse.",
         "strength1": "TWINT et moyens de paiement suisses",
-        "strength2": "Livraison nationale, sans douane",
-        "strength3": "Enchères et achat immédiat",
-        "strength4": "Idéal pour les displays scellés et les lots"
+        "strength2": "Paiement retenu jusqu’à confirmation de la livraison",
+        "strength3": "Livraison domestique, sans douane",
+        "strength4": "Annonces aux enchères et achat immédiat"
+      },
+      "instagram": {
+        "expect": "C’est là que les nouveautés sont publiées en premier, souvent avant d’arriver dans la boutique Ricardo. Posez une question ou réservez par DM — le paiement se fait toujours sur Ricardo.",
+        "strength1": "Les arrivages y sont publiés en premier",
+        "strength2": "Renseignez-vous sur l’état avant de vous engager",
+        "strength3": "Pull rates et ouvertures de nos propres displays",
+        "strength4": "Réservez par DM, payez sur Ricardo"
       }
     },
     "instagram": {
@@ -357,7 +356,7 @@
     "reviews": {
       "eyebrow": "Par les acheteurs",
       "title": "Ce que disent les collectionneurs",
-      "lede": "Avis laissés sur nos boutiques Cardmarket et Ricardo, et retours reçus directement.",
+      "lede": "Avis laissés sur notre boutique Ricardo, sur Instagram, et retours reçus directement.",
       "count": "{{count}} avis",
       "count_other": "{{count}} avis",
       "ratedBy": "Noté {{rating}} sur 5 par"
@@ -370,7 +369,7 @@
     },
     "eyebrow": "Tout ce qui est en stock",
     "title": "Le catalogue",
-    "lede": "Filtrez par langue de carte, disponibilité et prix. Chaque annonce renvoie directement vers Cardmarket ou Ricardo.",
+    "lede": "Filtrez par langue de carte, disponibilité et prix. Chaque annonce renvoie directement vers Ricardo.",
     "showResults": "Afficher {{count}} résultat",
     "showResults_other": "Afficher {{count}} résultats",
     "filters": {
@@ -414,11 +413,11 @@
       "shipping": "Livraison"
     },
     "trust": {
-      "authenticity": "Issu de la distribution officielle",
+      "authenticity": "Provenance indiquée sur l’annonce",
       "dispatch": "Expédié depuis la Suisse sous 2–3 jours ouvrables",
       "packing": "En sleeve, protégé et double emballé"
     },
-    "shippingBody": "Expédié depuis la Suisse sous 2 à 3 jours ouvrables. Forfait CHF 7, gratuit dès CHF 150.\n\nLes frais de port sont facturés par Cardmarket ou Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.\n\n- Les cartes à l’unité partent en sleeve et toploader dans une enveloppe rigide\n- Les slabs gradés sont mis en sleeve et double emballés\n- Les displays scellés reçoivent une protection aux angles dans un carton surdimensionné"
+    "shippingBody": "Expédié depuis la Suisse sous 2 à 3 jours ouvrables. Forfait CHF 7, gratuit dès CHF 150.\n\nLes frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.\n\n- Les cartes à l’unité partent en sleeve et toploader dans une enveloppe rigide\n- Les slabs gradés sont mis en sleeve et double emballés\n- Les displays scellés reçoivent une protection aux angles dans un carton surdimensionné"
   },
   "about": {
     "meta": {
@@ -427,7 +426,7 @@
     },
     "eyebrow": "Par un collectionneur, pour les collectionneurs",
     "title": "Une personne, beaucoup de carton",
-    "lede": "PokéBoost n’est pas un entrepôt. C’est un collectionneur en Suisse qui achète du scellé auprès de la distribution officielle, vérifie chaque carte à la main et emballe chaque commande personnellement. Cela a des limites et des avantages — cette page est honnête sur les deux.",
+    "lede": "PokéBoost n’est pas un entrepôt. C’est un collectionneur en Suisse qui achète du scellé auprès de la distribution officielle, reprend des collections, vérifie chaque carte à la main et emballe chaque commande personnellement. Cela a des limites et des avantages — cette page est honnête sur les deux.",
     "origin": {
       "title": "Tout a commencé avec un classeur",
       "body1": "Comme pour la plupart des gens dans ce hobby, la collection est venue avant l’activité. Un classeur à la fin des années nonante, une longue pause, puis la découverte en 2020 que les cartes au grenier valaient plus que le grenier.",
@@ -435,7 +434,7 @@
     },
     "sourcing": {
       "title": "D’où vient le stock",
-      "body1": "Le scellé vient de la distribution officielle, pas du marché secondaire. C’est la manière la plus difficile d’acheter — les allocations sont limitées et les sets populaires sont épuisés avant même d’être annoncés — mais c’est la seule façon de répondre d’un sceau.",
+      "body1": "Le scellé neuf vient de la distribution officielle. C’est la manière la plus difficile d’acheter — les allocations sont limitées et les sets populaires sont épuisés avant même d’être annoncés — mais c’est la seule façon de répondre d’un sceau. Le scellé de sets qui ne sont plus produits est un autre cas : il ne se trouve que sur le marché secondaire, il est donc pesé et inspecté avant sa mise en ligne.",
       "body2": "Les cartes à l’unité proviennent de displays ouverts sur place, de collections achetées en direct et parfois d’autres collectionneurs que nous connaissons. Chacune est vérifiée avant sa mise en ligne, et si la provenance n’est pas claire, elle n’est pas mise en ligne du tout."
     },
     "founder": {
@@ -463,8 +462,8 @@
         "body": "Chaque carte gradée porte son numéro de certificat dans l’annonce, afin que vous puissiez le vérifier dans la base du grader avant de dépenser quoi que ce soit."
       },
       "pricing": {
-        "title": "Un prix, deux plateformes",
-        "body": "Lorsqu’un article est listé sur Cardmarket et sur Ricardo, le prix est identique. Prenez celle où vous avez déjà un compte."
+        "title": "Un prix, annoncé clairement",
+        "body": "Le prix de l’annonce est le prix. Rien n’est majoré pour un canal et réduit pour un autre — la publication Instagram et l’annonce Ricardo concordent toujours."
       }
     },
     "cta": {
@@ -475,52 +474,15 @@
   "whereToBuy": {
     "meta": {
       "title": "Où acheter",
-      "description": "PokéBoost vend via Cardmarket et Ricardo. Ce que sont ces plateformes, comment fonctionne la protection de l’acheteur sur chacune, et laquelle choisir."
+      "description": "PokéBoost vend via Ricardo et publie ses nouveautés d’abord sur Instagram. À quoi sert chaque canal, comment fonctionne la protection de l’acheteur et ce qui se passe après la commande."
     },
     "eyebrow": "Pas de panier — c’est volontaire",
     "title": "Où acheter",
-    "lede": "Ce site est le catalogue. Chaque achat se fait sur notre boutique Cardmarket ou Ricardo, où la plateforme retient le paiement et où la protection de l’acheteur s’applique.",
+    "lede": "Ce site est le catalogue. Chaque achat se fait sur notre boutique Ricardo, où la plateforme retient le paiement et où la protection de l’acheteur s’applique.",
     "why": "C’est un choix délibéré et non une limitation. Un petit vendeur indépendant qui vous demande directement vos données de carte est une moins bonne affaire pour vous que le même vendeur opérant sur une place de marché qui retient l’argent, publie tout son historique d’évaluations et vous rembourse si quelque chose tourne mal.",
-    "cardmarket": {
-      "what": "Cardmarket est la plus grande place de marché de cartes à collectionner en Europe, avec plusieurs millions d’annonces tous TCG confondus. Les vendeurs sont évalués publiquement après chaque commande, et cet historique ne peut être ni réinitialisé ni masqué.",
-      "protection": "Si un article n’arrive pas, ou arrive dans un état autre que celui décrit, vous ouvrez un litige via Cardmarket. La plateforme retient les fonds pendant la procédure et vous rembourse en l’absence de résolution. Leur échelle d’état est uniformisée pour tous les vendeurs : « Near Mint » signifie donc partout la même chose."
-    },
     "ricardo": {
       "what": "Ricardo est la place de marché suisse — l’équivalent local d’eBay, avec des enchères et de l’achat immédiat. Tout reste en Suisse, ce qui signifie pas de douane, pas de TVA à l’importation et pas d’attente de trois semaines.",
       "protection": "Ricardo retient le paiement jusqu’à confirmation de la livraison et gère sa propre procédure de litige. Vous pouvez payer avec TWINT, ce que la plupart des acheteurs suisses préfèrent à la saisie de données de carte."
-    },
-    "compare": {
-      "eyebrow": "Côte à côte",
-      "title": "Laquelle choisir ?",
-      "lede": "Les deux conviennent. Les différences qui comptent vraiment :",
-      "aspect": "Critère",
-      "rows": {
-        "payment": {
-          "label": "Moyens de paiement",
-          "cardmarket": "Carte, PayPal, virement bancaire",
-          "ricardo": "TWINT, carte, facture"
-        },
-        "protection": {
-          "label": "Protection de l’acheteur",
-          "cardmarket": "Fonds retenus, procédure de litige formelle, échelle d’état uniformisée",
-          "ricardo": "Fonds retenus jusqu’à confirmation de livraison, procédure de litige suisse"
-        },
-        "shipping": {
-          "label": "Livraison",
-          "cardmarket": "Dans toute l’Europe ; douane possible hors de Suisse",
-          "ricardo": "Suisse uniquement — pas de douane, pas de TVA à l’importation"
-        },
-        "bestFor": {
-          "label": "Idéal pour",
-          "cardmarket": "Cartes à l’unité et cartes gradées ; choix le plus large",
-          "ricardo": "Displays scellés et lots ; acheteurs suisses"
-        },
-        "account": {
-          "label": "Compte nécessaire",
-          "cardmarket": "Oui, gratuit",
-          "ricardo": "Oui, gratuit"
-        }
-      }
     },
     "dispatch": {
       "title": "Ce qui se passe après votre commande",
@@ -530,9 +492,13 @@
       "freeLabel": "Gratuit dès"
     },
     "cta": {
-      "title": "Deux boutiques, le même stock",
-      "body": "Prenez celle où vous avez déjà un compte — le prix est identique sur les deux.",
+      "title": "Où nous trouver",
+      "body": "Achetez sur Ricardo. Suivez-nous sur Instagram pour le voir en premier.",
       "contact": "Ou posez-nous d’abord une question"
+    },
+    "instagram": {
+      "what": "Instagram est l’endroit où la boutique vit au quotidien. Les arrivages y sont publiés en premier, souvent un ou deux jours avant d’apparaître dans les annonces Ricardo, avec les ouvertures de nos propres displays.",
+      "protection": "Instagram n’est pas une caisse et nous ne vous demanderons jamais d’y payer. Écrivez-nous pour poser une question sur l’état ou pour réserver, puis finalisez l’achat sur Ricardo, où votre argent est protégé."
     }
   },
   "contact": {
@@ -595,6 +561,89 @@
     "cta": {
       "title": "Toujours sans réponse ?",
       "body": "Demandez directement — ce sont les questions des acheteurs qui écrivent cette page."
+    },
+    "topicMeta": {
+      "ordering": {
+        "label": "Commande",
+        "blurb": "Comment l’achat fonctionne quand la boutique n’a pas de caisse."
+      },
+      "shipping": {
+        "label": "Expédition",
+        "blurb": "Délais d’expédition, emballage et frais."
+      },
+      "condition": {
+        "label": "État & grading",
+        "blurb": "Comment nous évaluons les cartes et ce que signifient les grades."
+      },
+      "authenticity": {
+        "label": "Authenticité",
+        "blurb": "D’où vient le stock et comment le vérifier."
+      },
+      "returns": {
+        "label": "Retours",
+        "blurb": "Ce qui se passe quand quelque chose ne va pas."
+      }
+    }
+  },
+  "categoryCopy": {
+    "displays": {
+      "blurb": "Boîtes de boosters scellées, 36 paquets, directement de la distribution.",
+      "description": "Displays entièrement scellés — 36 boosters, scellés d’usine, jamais rescellés. Disponibles en anglais, allemand, français et japonais selon les tirages. Le display est la façon la plus économique d’ouvrir un set et la plus fiable à conserver scellée.",
+      "subs": {
+        "scarlet-violet": "Scarlet & Violet",
+        "sword-shield": "Sword & Shield",
+        "japanese-sets": "Sets japonais",
+        "vintage": "Vintage & scellé ancien"
+      }
+    },
+    "etbs": {
+      "blurb": "Elite Trainer Box avec sleeves, dés et intercalaires. Bien scellée, mieux ouverte.",
+      "description": "Les Elite Trainer Box réunissent neuf boosters avec des sleeves, des dés, des compteurs de dégâts et une boîte de rangement. Elles tiennent bien leur valeur scellées et constituent l’entrée en matière la plus accessible si vous construisez plutôt que vous investissez.",
+      "subs": {
+        "standard": "ETB standard",
+        "pokemon-center": "Exclusivités Pokémon Center",
+        "japanese-gift-boxes": "Coffrets japonais"
+      }
+    },
+    "boosters": {
+      "blurb": "Paquets à l’unité et lots. Issus de displays scellés, jamais achetés en vrac.",
+      "description": "Boosters à l’unité et lots multi-paquets. Chaque paquet que nous listons provient d’un display que nous avons ouvert nous-mêmes : le poids et le sceau sont donc conformes. Nous n’achetons pas de boosters en vrac à des tiers.",
+      "subs": {
+        "single-packs": "Paquets à l’unité",
+        "bundles": "Lots de boosters",
+        "japanese-packs": "Paquets japonais"
+      }
+    },
+    "singles": {
+      "blurb": "Cartes à l’unité brutes, évaluées à la main selon un barème publié.",
+      "description": "Cartes à l’unité brutes, examinées à la loupe et évaluées selon notre propre barème d’état publié avant leur mise en ligne. Chaque carte part en sleeve et en toploader. Si une carte est à la limite entre deux niveaux, nous annonçons le plus bas.",
+      "subs": {
+        "chase-alt-art": "Chase & alt art",
+        "ex-v": "Cartes Ex & V",
+        "trainer-gallery": "Trainer gallery",
+        "japanese-singles": "Cartes japonaises"
+      }
+    },
+    "graded": {
+      "blurb": "Slabs PSA, BGS, CGC et ACE avec numéros de certificat vérifiables.",
+      "description": "Cartes gradées professionnellement sous acrylique scellé. Chaque numéro de certificat listé ici peut être vérifié dans la base de données du grader avant l’achat — nous le publions d’emblée plutôt que sur demande.",
+      "subs": {
+        "psa": "PSA",
+        "bgs": "BGS",
+        "cgc": "CGC",
+        "ace": "ACE",
+        "gem-mint-10": "Gem Mint 10 uniquement"
+      }
+    },
+    "accessories": {
+      "blurb": "Sleeves, toploaders, classeurs et boîtiers acryliques pour le scellé.",
+      "description": "Rangement et protection. Sleeves, toploaders, pochettes semi-rigides, classeurs et vitrines acryliques dimensionnées pour les displays scellés et les ETB. Rien d’exotique — simplement ce que nous utilisons nous-mêmes.",
+      "subs": {
+        "sleeves": "Sleeves",
+        "toploaders": "Toploaders & pochettes",
+        "binders": "Classeurs",
+        "acrylic-cases": "Boîtiers acryliques"
+      }
     }
   }
 }

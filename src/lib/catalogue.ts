@@ -207,9 +207,16 @@ export function savingsPercent(product: Product): number | null {
   return Math.floor(((product.comparePriceCHF - product.priceCHF) / product.comparePriceCHF) * 100);
 }
 
-/** Whether the product can be bought anywhere. */
+/**
+ * Whether the product can be bought anywhere.
+ *
+ * `ricardoUrl` is a required field, so the type system already covers the
+ * obvious case. This still earns its keep: it catches an empty string, which
+ * is what a half-finished copy-paste in products.ts actually looks like, and
+ * the test in catalogue.test.ts asserts across the whole catalogue.
+ */
 export function hasOutboundLink(product: Product): boolean {
-  return Boolean(product.cardmarketUrl || product.ricardoUrl);
+  return Boolean(product.ricardoUrl?.trim());
 }
 
 /** Count of active filters, used for the mobile filter badge. */

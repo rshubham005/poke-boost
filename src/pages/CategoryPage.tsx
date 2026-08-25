@@ -33,6 +33,7 @@ export default function CategoryPage() {
   if (!category) return <Navigate to={PATHS.shop} replace />;
 
   const name = t(`categories.${category.slug}`);
+  const description = t(`categoryCopy.${category.slug}.description`);
   const crumbs = [
     { label: t('nav.home'), to: PATHS.home },
     { label: t('nav.shop'), to: PATHS.shop },
@@ -43,7 +44,7 @@ export default function CategoryPage() {
     <>
       <Seo
         title={name}
-        description={category.description}
+        description={description}
         path={PATHS.category(category.slug)}
         jsonLd={breadcrumbJsonLd(crumbs)}
       />
@@ -65,7 +66,7 @@ export default function CategoryPage() {
         <Container className="relative z-1 py-12 md:py-16">
           <Breadcrumbs items={crumbs} className="mb-5" />
           <h1 className="text-display-l text-bone max-w-2xl">{name}</h1>
-          <p className="text-body text-mute mt-4 max-w-xl">{category.description}</p>
+          <p className="text-body text-mute mt-4 max-w-xl">{description}</p>
         </Container>
       </section>
 

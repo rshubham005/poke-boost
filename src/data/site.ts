@@ -16,7 +16,7 @@ export const site = {
   legalName: 'PokéBoost', // PLACEHOLDER — client to supply registered legal name
   tagline: 'Sealed product and graded singles, shipped from Switzerland.',
   description:
-    'Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Cardmarket and Ricardo storefronts.',
+    'Swiss collector-run source for sealed Pokémon TCG displays, Elite Trainer Boxes, boosters and graded singles. Buy through our Ricardo storefront, and see new stock first on Instagram.',
 
   /** Canonical origin. Must be updated before the sitemap is generated. */
   url: 'https://pokeboost.ch', // PLACEHOLDER — client to confirm final domain
@@ -45,35 +45,34 @@ export const site = {
   },
 
   /**
-   * Outbound storefronts. Every product-level call to action on this site
-   * resolves to one of these — there is no cart and no checkout here.
+   * Outbound channels.
+   *
+   * Ricardo is the ONLY storefront: it holds the payment and runs buyer
+   * protection, and every product-level call to action resolves to it. There is
+   * still no cart and no checkout on this site.
+   *
+   * Instagram sits beside it as a discovery channel, not a second checkout —
+   * new stock is posted there first and buyers can ask by DM. The copy must
+   * never imply you can pay through it; `kind` is what components branch on so
+   * that distinction cannot quietly get lost.
+   *
+   * Cardmarket was removed at the client's request (review notes, Aug 2026).
+   * If it ever comes back it belongs here as a second `kind: 'storefront'`
+   * entry, and `channels` below will pick it up automatically.
    */
   storefronts: {
-    cardmarket: {
-      name: 'Cardmarket',
-      url: 'https://www.cardmarket.com/en/Pokemon', // PLACEHOLDER — client's seller page
+    ricardo: {
+      kind: 'storefront',
+      name: 'Ricardo',
+      url: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
       /** One line on what a buyer should expect on this platform. */
       expect:
-        'Europe’s largest TCG marketplace. Buyer protection on every order, tracked shipping, and our full seller history in one place.',
-      strengths: [
-        'Buyer protection on every transaction',
-        'Full public seller rating and order history',
-        'Best for singles and graded cards',
-        'Ships across Europe, not just Switzerland',
-      ],
-      imageSlot: 'home-wtb-cardmarket',
-      screenshotSlot: 'wtb-cardmarket-storefront',
-    },
-    ricardo: {
-      name: 'Ricardo',
-      url: 'https://www.ricardo.ch', // PLACEHOLDER — client's seller page
-      expect:
-        'Switzerland’s own marketplace. Pay with TWINT, buy now or bid, and keep the whole transaction domestic.',
+        'Switzerland’s own marketplace, and where every order is paid for. TWINT, buy now or bid, and the whole transaction stays domestic.',
       strengths: [
         'TWINT and Swiss payment methods',
+        'Payment held until delivery is confirmed',
         'Domestic shipping, no customs',
         'Auction and buy-now listings',
-        'Best for sealed displays and bundles',
       ],
       imageSlot: 'home-wtb-ricardo',
       screenshotSlot: 'wtb-ricardo-storefront',
@@ -82,8 +81,20 @@ export const site = {
 
   social: {
     instagram: {
-      handle: '@pokeboost', // PLACEHOLDER
-      url: 'https://instagram.com/pokeboost', // PLACEHOLDER
+      kind: 'social',
+      name: 'Instagram',
+      handle: '@poke_.boost',
+      url: 'https://www.instagram.com/poke_.boost/',
+      expect:
+        'Where new stock goes up first, usually before it reaches the Ricardo shop. Ask a question or reserve something by DM — payment still happens on Ricardo.',
+      strengths: [
+        'New arrivals posted here first',
+        'Ask about condition before you commit',
+        'Pull rates and openings from our own displays',
+        'Reserve by DM, pay on Ricardo',
+      ],
+      imageSlot: 'home-wtb-instagram',
+      screenshotSlot: 'wtb-instagram-profile',
     },
   },
 
@@ -103,6 +114,15 @@ export const site = {
   /**
    * Trust strip — four claims, each of which must be true. Do not add a claim
    * here that the business cannot stand behind.
+   *
+   * The rendered copy comes from `home.trust.<id>` in the locale files; these
+   * strings are the English source of record. Keep the two in step.
+   *
+   * `authenticity` used to read "sourced from official distribution only".
+   * The client corrected that in review: the shop also carries pre-owned and
+   * secondary-market stock, so the claim was not true as written. It now
+   * covers both, because a trust strip that overstates is worse than one that
+   * claims less.
    */
   trust: [
     {
@@ -112,8 +132,8 @@ export const site = {
     },
     {
       id: 'authenticity',
-      label: 'Authenticity guaranteed',
-      detail: 'Sealed product sourced from official distribution only.',
+      label: 'Every item verified',
+      detail: 'Sealed from official distribution, pre-owned checked card by card.',
     },
     {
       id: 'collector-run',
@@ -123,7 +143,7 @@ export const site = {
     {
       id: 'secure-checkout',
       label: 'Secure checkout',
-      detail: 'Payment and buyer protection handled by Cardmarket and Ricardo.',
+      detail: 'Payment and buyer protection handled by Ricardo.',
     },
   ],
 
@@ -153,5 +173,15 @@ export const site = {
 
 export type Site = typeof site;
 
-/** Convenience: the two outbound platforms as an array, in display order. */
-export const storefronts = [site.storefronts.cardmarket, site.storefronts.ricardo];
+/**
+ * The outbound channels in display order: buy on Ricardo, follow on Instagram.
+ *
+ * Components render this rather than reaching into `site.storefronts` /
+ * `site.social` directly, so adding or removing a channel is a one-line change
+ * here. Branch on `kind`, never on `name` — only a 'storefront' can take a
+ * payment, and Instagram must never be presented as though it can.
+ */
+export const channels = [site.storefronts.ricardo, site.social.instagram];
+
+/** Only the channels that can actually take a payment. Product CTAs use these. */
+export const storefronts = [site.storefronts.ricardo];

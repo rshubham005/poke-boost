@@ -11,12 +11,11 @@ import type { CategorySlug } from './categories';
  *   2. List its image slot ids in `imageSlots`. They are generated into the
  *      image manifest automatically (see PRODUCT_IMAGE_INTENTS below), so the
  *      new photos appear in public/images/README.md on the next build.
- *   3. Give it at least one outbound URL. A product with neither a
- *      cardmarketUrl nor a ricardoUrl has no way to be bought and will fail
- *      the dev-time check at the bottom of this file.
+ *   3. Give it a ricardoUrl. A product without one has no way to be bought
+ *      and will fail the dev-time check at the bottom of this file.
  *
  * There is deliberately no `stockCount`. This site does not hold inventory
- * state — Cardmarket and Ricardo are the source of truth for what is actually
+ * state — Ricardo is the source of truth for what is actually
  * available, and a stale number here would be worse than no number.
  */
 
@@ -59,9 +58,16 @@ export interface Product {
   specs?: Record<string, string>;
   /** Graded cards only. */
   grading?: Grading;
-  /** Outbound links. At least one is required. */
-  cardmarketUrl?: string;
-  ricardoUrl?: string;
+  /**
+   * Outbound link to the Ricardo listing. Required — a product with no link
+   * cannot be bought anywhere, and the dev-time check at the bottom of this
+   * file will say so.
+   *
+   * Ricardo is the only storefront since the client dropped Cardmarket in
+   * review. Point this at the individual listing where you can; the shop URL
+   * is a placeholder that at least lands the buyer in the right place.
+   */
+  ricardoUrl: string;
   /** ISO date, used for "newest" sorting. */
   addedAt: string;
 }
@@ -124,8 +130,7 @@ German print runs for Scarlet & Violet sets are consistently smaller than the En
       Condition: 'Factory sealed',
       Weight: '≈ 520 g',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-14',
   },
   {
@@ -154,8 +159,7 @@ This is the set most people are opening right now, so raw singles are plentiful 
       'Set code': 'SV09',
       Condition: 'Factory sealed',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-02',
   },
   {
@@ -181,7 +185,7 @@ French sealed product is genuinely hard to find in the German-speaking cantons. 
       'Set code': 'SV08',
       Condition: 'Factory sealed',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-21',
   },
   {
@@ -211,8 +215,7 @@ Japanese displays hold fewer packs than Western ones but the pull rates are cons
       'Set code': 'M02',
       Condition: 'Factory sealed',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-16',
   },
   {
@@ -232,14 +235,14 @@ Japanese displays hold fewer packs than Western ones but the pull rates are cons
 
 ${SEALED_NOTE}
 
-Currently between deliveries. The Cardmarket listing stays live so you can see our price history; the Ricardo listing goes up again when stock lands.`,
+Currently between deliveries. Follow us on Instagram — restocks are posted there first, and the Ricardo listing goes up again the moment stock lands.`,
     specs: {
       Contents: '36 booster packs',
       Language: 'English',
       'Set code': 'SV07',
       Condition: 'Factory sealed',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-06-30',
   },
   {
@@ -266,7 +269,7 @@ Crown Zenith is no longer produced, so every sealed display in circulation is se
       Condition: 'Factory sealed',
       Status: 'Out of print',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-05-11',
   },
 
@@ -305,8 +308,7 @@ An ETB is the friendliest way into a set: nine packs plus everything you need to
       'Set code': 'SV10',
       Condition: 'Factory sealed',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-14',
   },
   {
@@ -332,8 +334,7 @@ ${SEALED_NOTE}`,
       'Set code': 'SV09',
       Condition: 'Factory sealed',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-04',
   },
   {
@@ -357,7 +358,7 @@ ${SEALED_NOTE}`,
       'Set code': 'SV08',
       Condition: 'Factory sealed',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-18',
   },
   {
@@ -375,7 +376,7 @@ ${SEALED_NOTE}`,
     shortDescription: 'Japanese gift box. Pre-order, ships on release.',
     description: `Japanese gift box for Terastal Festival — the JP equivalent of an ETB, with a different accessory mix.
 
-Pre-order. Payment is taken by Cardmarket or Ricardo at the point of order and we dispatch within 48 hours of the Swiss release date. If the release slips, you can cancel through the platform for a full refund.`,
+Pre-order. Payment is taken by Ricardo at the point of order and we dispatch within 48 hours of the Swiss release date. If the release slips, you can cancel through Ricardo for a full refund.`,
     specs: {
       Contents: 'Sealed packs + promo + accessories',
       Language: 'Japanese',
@@ -383,7 +384,7 @@ Pre-order. Payment is taken by Cardmarket or Ricardo at the point of order and w
       Condition: 'Factory sealed',
       Availability: 'Pre-order',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-18',
   },
 
@@ -411,7 +412,7 @@ Every loose pack we sell comes out of a sealed display we opened in-house. We do
       'Set code': 'SV10',
       Source: 'Opened in-house from a sealed display',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-14',
   },
   {
@@ -438,8 +439,7 @@ Same in-house sourcing as our single packs — these come from displays we opene
       'Set code': 'SV10',
       'Price per pack': 'CHF 8.00',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-15',
   },
   {
@@ -464,7 +464,7 @@ Five cards rather than ten, but the odds of hitting a chase card are meaningfull
       'Set code': 'M02',
       Source: 'Opened in-house from a sealed display',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-16',
   },
   {
@@ -488,7 +488,7 @@ A third of a display. Sensible if you want a real shot at the set list without c
       'Set code': 'SV09',
       'Price per pack': 'CHF 7.67',
     },
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-03',
   },
 
@@ -525,7 +525,7 @@ If you are buying this to submit for grading, we would expect a 9 rather than a 
       Rarity: 'Special Illustration Rare',
       Graded: 'No — raw',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-29',
   },
   {
@@ -553,7 +553,7 @@ ${SINGLE_NOTE}
       Rarity: 'Alternate Art',
       Graded: 'No — raw',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-07',
   },
   {
@@ -584,8 +584,7 @@ German copies trade at a premium to English because the print run was substantia
       Rarity: 'Alternate Art Secret',
       Graded: 'No — raw',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-06-19',
   },
   {
@@ -612,7 +611,7 @@ ${SINGLE_NOTE}
       Rarity: 'Special Illustration Rare',
       Graded: 'No — raw',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-11',
   },
   {
@@ -637,7 +636,7 @@ This one has sold. Italian print runs are small and we do not stock them regular
       Rarity: 'Full Art',
       Graded: 'No — raw',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-05-30',
   },
   {
@@ -664,7 +663,7 @@ ${SINGLE_NOTE}
       Rarity: 'Full Art',
       Graded: 'No — raw',
     },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-02',
   },
 
@@ -700,8 +699,7 @@ Submitted by us in a bulk order rather than bought pre-slabbed, so we know the c
       Submitted: 'By PokéBoost',
     },
     grading: { company: 'PSA', grade: '10', certNumber: '84120977' },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-12',
   },
   {
@@ -733,7 +731,7 @@ ${SLAB_NOTE}
       'Set code': 'SWSH07',
     },
     grading: { company: 'BGS', grade: '9.5', certNumber: '0016284471' },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-25',
   },
   {
@@ -762,8 +760,7 @@ CGC's Pristine 10 requires 10s across all four subgrades, which is a stricter ba
       'Slab condition': 'Case-fresh',
     },
     grading: { company: 'CGC', grade: '10', certNumber: '4921668003' },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-09',
   },
   {
@@ -792,7 +789,7 @@ ACE grades in Europe, which means no transatlantic shipping and no customs expos
       'Graded in': 'Europe',
     },
     grading: { company: 'ACE', grade: '10', certNumber: 'ACE-2291845' },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-16',
   },
   {
@@ -819,7 +816,7 @@ A 9 rather than a 10 costs roughly a third of the price for a card that is, to t
       'Set code': 'SV03.5',
     },
     grading: { company: 'PSA', grade: '9', certNumber: '79554120' },
-    cardmarketUrl: 'https://www.cardmarket.com/en/Pokemon',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-06-24',
   },
 
@@ -844,7 +841,7 @@ Acid-free and PVC-free, 66×91mm. These are the sleeves we use for every raw sin
       Finish: 'Matte',
       Material: 'Acid-free, PVC-free',
     },
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-04-12',
   },
   {
@@ -867,7 +864,7 @@ Magnetic closure, 4mm walls. If you are holding sealed product as an investment,
       Closure: 'Magnetic',
       'Internal size': '≈ 150 × 105 × 85 mm',
     },
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-11',
   },
   {
@@ -887,7 +884,7 @@ These are what PSA, BGS and CGC all ask you to submit cards in — rigid topload
       Use: 'Grading submissions, long-term storage',
       Note: 'Accepted by PSA, BGS, CGC and ACE',
     },
-    ricardoUrl: 'https://www.ricardo.ch',
+    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-06-05',
   },
 ];
@@ -986,7 +983,7 @@ if (import.meta.env?.DEV) {
     seenIds.add(product.id);
     seenSlugs.add(product.slug);
 
-    if (!product.cardmarketUrl && !product.ricardoUrl) {
+    if (!product.ricardoUrl) {
       console.error(
         `[products] "${product.slug}" has no outbound URL — it cannot be bought anywhere.`,
       );

@@ -10,22 +10,22 @@ import { Icon } from '@/components/ui/Icon';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { breadcrumbJsonLd } from '@/lib/breadcrumbs';
 import { slot } from '@/data/imageManifest';
-import { site, storefronts } from '@/data/site';
+import { site, channels } from '@/data/site';
 import { PATHS } from '@/routes/paths';
 
 /**
  * /where-to-buy — the expanded version of the homepage section.
  *
  * This page exists because "there is no checkout here" needs explaining, not
- * just stating. It covers what each marketplace is, how buyer protection
- * actually works on each, what dispatch looks like, and which to pick.
+ * just stating. It covers what each channel is for, how buyer protection
+ * actually works, and what dispatch looks like.
  *
- * The comparison table is a real <table> with scope'd headers, because it is
- * genuinely tabular data and a screen reader should be able to navigate it by
- * row and column.
+ * A side-by-side comparison table used to sit between the channel sections,
+ * scoring Cardmarket against Ricardo on payment methods, protection, shipping
+ * and so on. It went when Cardmarket did: there is one storefront now, and
+ * scoring a marketplace against a social account on "payment methods" would be
+ * meaningless. The per-channel sections already say what each one is for.
  */
-
-const COMPARISON_ROWS = ['payment', 'protection', 'shipping', 'bestFor', 'account'] as const;
 
 export default function WhereToBuyPage() {
   const { t } = useTranslation();
@@ -53,13 +53,13 @@ export default function WhereToBuyPage() {
         </div>
       </Container>
 
-      {/* Platform detail */}
-      {storefronts.map((storefront, index) => {
-        const key = storefront.name.toLowerCase();
+      {/* Channel detail */}
+      {channels.map((channel, index) => {
+        const key = channel.name.toLowerCase();
 
         return (
           <Section
-            key={storefront.name}
+            key={channel.name}
             id={`platform-${key}`}
             surface={index % 2 === 0 ? 'slab' : 'ink'}
             divided
@@ -71,7 +71,7 @@ export default function WhereToBuyPage() {
             >
               <Reveal>
                 <ImageSlot
-                  {...slot(storefront.screenshotSlot)}
+                  {...slot(channel.screenshotSlot)}
                   sizes="(max-width: 1024px) 100vw, 46vw"
                   className="border-edge-strong rounded-lg"
                 />
@@ -79,16 +79,16 @@ export default function WhereToBuyPage() {
 
               <Reveal delay={0.1}>
                 <ImageSlot
-                  {...slot(storefront.imageSlot)}
+                  {...slot(channel.imageSlot)}
                   className="mb-6 w-40 rounded-sm"
                   sizes="160px"
                 />
-                <h2 className="text-display-m text-bone">{storefront.name}</h2>
+                <h2 className="text-display-m text-bone">{channel.name}</h2>
                 <p className="text-body text-mute mt-4">{t(`whereToBuy.${key}.what`)}</p>
                 <p className="text-body text-mute mt-4">{t(`whereToBuy.${key}.protection`)}</p>
 
                 <ul className="mt-6 space-y-2.5">
-                  {storefront.strengths.map((_, strengthIndex) => (
+                  {channel.strengths.map((_, strengthIndex) => (
                     <li key={strengthIndex} className="flex items-start gap-2.5">
                       <Icon
                         name="check"
@@ -103,8 +103,12 @@ export default function WhereToBuyPage() {
                 </ul>
 
                 <div className="mt-8">
-                  <Button href={storefront.url} size="lg">
-                    {t(`actions.open${storefront.name}`)}
+                  <Button
+                    href={channel.url}
+                    variant={channel.kind === 'storefront' ? 'primary' : 'ghost'}
+                    size="lg"
+                  >
+                    {t(`actions.open${channel.name}`)}
                   </Button>
                 </div>
               </Reveal>
@@ -112,52 +116,6 @@ export default function WhereToBuyPage() {
           </Section>
         );
       })}
-
-      {/* Comparison */}
-      <Section
-        id="comparison"
-        eyebrow={t('whereToBuy.compare.eyebrow')}
-        title={t('whereToBuy.compare.title')}
-        lede={t('whereToBuy.compare.lede')}
-        divided
-      >
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[36rem] text-left">
-            <caption className="sr-only">{t('whereToBuy.compare.title')}</caption>
-            <thead>
-              <tr className="border-edge border-b">
-                <th
-                  scope="col"
-                  className="text-mono-s text-mute w-1/3 py-3 pr-4 font-mono uppercase"
-                >
-                  {t('whereToBuy.compare.aspect')}
-                </th>
-                <th scope="col" className="text-mono-s text-accent py-3 pr-4 font-mono uppercase">
-                  Cardmarket
-                </th>
-                <th scope="col" className="text-mono-s text-accent py-3 font-mono uppercase">
-                  Ricardo
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-edge divide-y">
-              {COMPARISON_ROWS.map((row) => (
-                <tr key={row}>
-                  <th scope="row" className="text-body-s text-mute py-4 pr-4 align-top font-normal">
-                    {t(`whereToBuy.compare.rows.${row}.label`)}
-                  </th>
-                  <td className="text-body-s text-bone py-4 pr-4 align-top">
-                    {t(`whereToBuy.compare.rows.${row}.cardmarket`)}
-                  </td>
-                  <td className="text-body-s text-bone py-4 align-top">
-                    {t(`whereToBuy.compare.rows.${row}.ricardo`)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Section>
 
       {/* Dispatch + packing */}
       <Section id="dispatch" surface="slab" divided>
@@ -208,11 +166,11 @@ export default function WhereToBuyPage() {
           <h2 className="text-display-m text-bone max-w-xl">{t('whereToBuy.cta.title')}</h2>
           <p className="text-body text-mute max-w-xl">{t('whereToBuy.cta.body')}</p>
           <div className="mt-2 flex flex-wrap justify-center gap-3">
-            <Button href={site.storefronts.cardmarket.url} size="lg">
-              {t('actions.openCardmarket')}
-            </Button>
-            <Button href={site.storefronts.ricardo.url} variant="ghost" size="lg">
+            <Button href={site.storefronts.ricardo.url} size="lg">
               {t('actions.openRicardo')}
+            </Button>
+            <Button href={site.social.instagram.url} variant="ghost" size="lg">
+              {t('actions.openInstagram')}
             </Button>
           </div>
           <Button to={PATHS.contact} variant="quiet" className="mt-2">

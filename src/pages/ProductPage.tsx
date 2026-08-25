@@ -18,7 +18,7 @@ import { AVAILABILITY_TONE } from '@/lib/availability';
 
 import { formatPrice, plainText, truncate } from '@/lib/format';
 import { relatedProducts, savingsPercent } from '@/lib/catalogue';
-import { getProductBySlug, products } from '@/data/products';
+import { getProductBySlug, products, type Product } from '@/data/products';
 import { getCategory } from '@/data/categories';
 import { site } from '@/data/site';
 import { PATHS } from '@/routes/paths';
@@ -35,6 +35,25 @@ import { PATHS } from '@/routes/paths';
  * disabled: a dead button on the one action the page exists for is worse than
  * no button.
  */
+
+/**
+ * Schema.org itemCondition.
+ *
+ * This used to be hardcoded to NewCondition. The client corrected in review
+ * that the shop also sells second-hand, and sealed product from out-of-print
+ * sets can only be secondary market — so declaring everything "new" was a false
+ * claim in structured data, which is the worst place to make one.
+ *
+ * Sealed categories are new; singles and graded slabs have been out of a pack
+ * and handled, which is what UsedCondition means in schema.org terms regardless
+ * of how pristine the grade is.
+ */
+const SEALED_CATEGORIES = new Set(['displays', 'etbs', 'boosters', 'accessories']);
+
+const SCHEMA_CONDITION = (product: Product): string =>
+  SEALED_CATEGORIES.has(product.category)
+    ? 'https://schema.org/NewCondition'
+    : 'https://schema.org/UsedCondition';
 
 /** Schema.org availability for the JSON-LD block. */
 const SCHEMA_AVAILABILITY: Record<string, string> = {
@@ -66,7 +85,10 @@ export default function ProductPage() {
     { label: product.name },
   ];
 
-  const offers = [product.cardmarketUrl, product.ricardoUrl].filter(Boolean) as string[];
+  // Ricardo is the only storefront, and `ricardoUrl` is required on every
+  // product, so this is always present — but a bad data edit should degrade to
+  // an Offer without a url rather than to "undefined" in the JSON-LD.
+  const offerUrl = product.ricardoUrl || undefined;
 
   const productJsonLd = {
     '@type': 'Product',
@@ -83,9 +105,9 @@ export default function ProductPage() {
       price: product.priceCHF.toFixed(2),
       priceCurrency: site.locale.currency,
       availability: SCHEMA_AVAILABILITY[product.availability],
-      itemCondition: 'https://schema.org/NewCondition',
+      itemCondition: SCHEMA_CONDITION(product),
       seller: { '@type': 'Organization', name: site.name },
-      ...(offers.length ? { url: offers[0] } : {}),
+      ...(offerUrl ? { url: offerUrl } : {}),
       areaServed: { '@type': 'Country', name: 'Switzerland' },
     },
   };
@@ -178,13 +200,8 @@ export default function ProductPage() {
 
             {/* ---- Outbound CTAs ---- */}
             <div className="mt-8 space-y-3">
-              {product.cardmarketUrl && (
-                <Button href={product.cardmarketUrl} size="lg" block>
-                  {t('actions.buyOnCardmarket')}
-                </Button>
-              )}
               {product.ricardoUrl && (
-                <Button href={product.ricardoUrl} variant="ghost" size="lg" block>
+                <Button href={product.ricardoUrl} size="lg" block>
                   {t('actions.buyOnRicardo')}
                 </Button>
               )}

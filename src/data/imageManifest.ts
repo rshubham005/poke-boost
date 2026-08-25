@@ -187,14 +187,14 @@ const HOME_SLOTS: ImageSlotSpec[] = [
 
   /* -- Where to buy -- */
   {
-    id: 'home-wtb-cardmarket',
+    id: 'home-wtb-instagram',
     page: 'home',
     ratio: '3/1',
     width: 600,
     height: 200,
-    label: 'Cardmarket logo lockup',
+    label: 'Instagram logo lockup',
     intent:
-      'Cardmarket logo supplied by the client, cleared for use, light-on-dark or with transparent background. SVG preferred.',
+      'Instagram wordmark from the official Meta brand kit, light-on-dark or transparent. Follow their brand guidelines — the glyph may not be recoloured or stretched. SVG preferred.',
   },
   {
     id: 'home-wtb-ricardo',
@@ -305,14 +305,14 @@ const ABOUT_SLOTS: ImageSlotSpec[] = [
  * ==================================================================== */
 const WHERE_TO_BUY_SLOTS: ImageSlotSpec[] = [
   {
-    id: 'wtb-cardmarket-storefront',
+    id: 'wtb-instagram-profile',
     page: 'where-to-buy',
     ratio: '16/9',
     width: 1400,
     height: 788,
-    label: 'Cardmarket storefront screenshot',
+    label: 'Instagram profile screenshot',
     intent:
-      "Screenshot of the client's actual Cardmarket seller page, cropped to the listing area and seller rating. Shows buyers exactly what they will land on.",
+      "Screenshot of the client's actual Instagram profile (@poke_.boost), cropped to the bio and the top row of posts. Shows buyers what they will land on and that the account is active.",
   },
   {
     id: 'wtb-ricardo-storefront',

@@ -128,13 +128,13 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
                         </p>
                         <ul className="mb-4 space-y-0.5">
                           {category.subcategories.map((sub) => (
-                            <li key={sub.label}>
+                            <li key={sub.id}>
                               <Link
-                                to={`${PATHS.category(category.slug)}?sub=${encodeURIComponent(sub.label)}`}
+                                to={`${PATHS.category(category.slug)}?sub=${encodeURIComponent(sub.id)}`}
                                 onClick={onClose}
                                 className="text-body-s text-bone duration-quick hover:text-accent block rounded-sm py-1.5 transition-colors"
                               >
-                                {sub.label}
+                                {t(`categoryCopy.${category.slug}.subs.${sub.id}`)}
                               </Link>
                             </li>
                           ))}
@@ -188,11 +188,13 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
           {/* Outbound CTAs — the "where to buy" seam, present even in the drawer */}
           <div className="space-y-2 p-5">
             <p className="text-mono-s text-mute mb-3 font-mono uppercase">{t('nav.whereToBuy')}</p>
-            <Button href={site.storefronts.cardmarket.url} variant="primary" size="md" block>
-              {t('actions.buyOnCardmarket')}
-            </Button>
-            <Button href={site.storefronts.ricardo.url} variant="ghost" size="md" block>
+            <Button href={site.storefronts.ricardo.url} variant="primary" size="md" block>
               {t('actions.buyOnRicardo')}
+            </Button>
+            {/* Instagram is discovery, not a second checkout — hence the quieter
+                variant and the "see new stock" label rather than "buy". */}
+            <Button href={site.social.instagram.url} variant="ghost" size="md" block>
+              {t('actions.followInstagram')}
             </Button>
           </div>
         </div>
