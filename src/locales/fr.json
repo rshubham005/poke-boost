@@ -81,7 +81,7 @@
   },
   "categories": {
     "displays": "Displays",
-    "etbs": "Elite Trainer Box",
+    "etbs": "Coffret Dresseur d’Élite (ETB)",
     "boosters": "Boosters",
     "accessories": "Accessoires",
     "singles": "Cartes à l’unité",
@@ -597,8 +597,8 @@
       }
     },
     "etbs": {
-      "blurb": "Elite Trainer Box avec sleeves, dés et intercalaires. Bien scellée, mieux ouverte.",
-      "description": "Les Elite Trainer Box réunissent neuf boosters avec des sleeves, des dés, des compteurs de dégâts et une boîte de rangement. Elles tiennent bien leur valeur scellées et constituent l’entrée en matière la plus accessible si vous construisez plutôt que vous investissez.",
+      "blurb": "Coffret Dresseur d’Élite avec sleeves, dés et intercalaires. Bien scellé, mieux ouvert.",
+      "description": "Les Coffrets Dresseur d’Élite (ETB) réunissent neuf boosters avec des sleeves, des dés, des compteurs de dégâts et une boîte de rangement. Ils tiennent bien leur valeur scellés et constituent l’entrée en matière la plus accessible si vous construisez plutôt que vous investissez.",
       "subs": {
         "standard": "ETB standard",
         "pokemon-center": "Exclusivités Pokémon Center",
@@ -644,6 +644,291 @@
         "binders": "Classeurs",
         "acrylic-cases": "Boîtiers acryliques"
       }
+    }
+  },
+  "specLabels": {
+    "contents": "Contenu",
+    "cards-per-pack": "Cartes par booster",
+    "language": "Langue",
+    "set-code": "Code du set",
+    "condition": "État",
+    "weight": "Poids",
+    "status": "Statut",
+    "sleeves": "Sleeves",
+    "availability": "Disponibilité",
+    "source": "Provenance",
+    "price-per-pack": "Prix par booster",
+    "centring": "Centrage",
+    "rarity": "Rareté",
+    "graded": "Gradée",
+    "grader": "Grader",
+    "grade": "Grade",
+    "slab-condition": "État du slab",
+    "submitted": "Soumise par",
+    "corners": "Coins",
+    "edges": "Bords",
+    "surface": "Surface",
+    "graded-in": "Gradée en",
+    "quantity": "Quantité",
+    "size": "Format",
+    "finish": "Finition",
+    "material": "Matière",
+    "fits": "Compatible avec",
+    "closure": "Fermeture",
+    "internal-size": "Dimensions intérieures",
+    "use": "Usage",
+    "note": "Remarque"
+  },
+  "specValues": {
+    "36-booster-packs": "36 boosters",
+    "30-booster-packs": "30 boosters",
+    "12-booster-packs": "12 boosters",
+    "6-booster-packs": "6 boosters",
+    "german": "Allemand",
+    "english": "Anglais",
+    "french": "Français",
+    "japanese": "Japonais",
+    "italian": "Italien",
+    "spanish": "Espagnol",
+    "factory-sealed": "Scellé d’usine",
+    "out-of-print": "Hors production",
+    "9-booster-packs-accessories": "9 boosters + accessoires",
+    "sealed-packs-promo-accessories": "Boosters scellés + promo + accessoires",
+    "pre-order": "Précommande",
+    "10-cards": "10 cartes",
+    "5-cards": "5 cartes",
+    "opened-in-house-from-a-sealed-display": "Ouvert sur place depuis un display scellé",
+    "55-45-l-r-50-50-t-b": "55/45 G-D, 50/50 H-B",
+    "50-50-l-r-52-48-t-b": "50/50 G-D, 52/48 H-B",
+    "60-40-l-r": "60/40 G-D",
+    "no-raw": "Non — brute",
+    "no-scratches-no-cracks": "Ni rayures ni fissures",
+    "by-pokeboost": "Par PokéBoost",
+    "europe": "Europe",
+    "100-sleeves": "100 sleeves",
+    "matte": "Mat",
+    "acid-free-pvc-free": "Sans acide, sans PVC",
+    "standard-36-pack-display-box": "Display standard de 36 boosters",
+    "uv-resistant-acrylic-4-mm": "Acrylique anti-UV, 4 mm",
+    "magnetic": "Magnétique",
+    "50-holders": "50 pochettes",
+    "grading-submissions-long-term-storage": "Soumissions au grading, stockage longue durée",
+    "accepted-by-psa-bgs-cgc-and-ace": "Acceptées par PSA, BGS, CGC et ACE"
+  },
+  "faqCopy": {
+    "faq-order-1": {
+      "question": "Pourquoi ne puis-je pas acheter directement sur ce site ?",
+      "answer": "Parce que vous êtes mieux protégé ainsi.\n\nChaque commande passe par notre boutique Ricardo. Ricardo retient le paiement, applique sa propre protection de l’acheteur et conserve un historique public de nos ventes. Si quelque chose se passe mal, vous avez un tiers de votre côté, et pas seulement notre parole.\n\nCe site est le catalogue et la référence — c’est là que vous voyez ce que nous avons, dans quel état et à quel prix. La transaction, elle, se fait là où elle est le plus sûre."
+    },
+    "faq-order-2": {
+      "question": "Où est-ce que j’achète concrètement — Ricardo ou Instagram ?",
+      "answer": "Sur Ricardo. C’est là que se trouvent les annonces, que vous payez et que la protection de l’acheteur s’applique.\n\nInstagram est l’endroit où les nouveautés sont publiées en premier, souvent un ou deux jours avant d’arriver dans la boutique. Vous pouvez y poser une question sur l’état ou réserver un article par DM — mais le paiement se fait toujours sur Ricardo, parce que c’est ce qui vous protège.\n\nDonc : suivez-nous sur Instagram pour voir les nouveautés en premier, achetez sur Ricardo."
+    },
+    "faq-order-3": {
+      "question": "L’article que je veux est épuisé. Pouvez-vous le trouver ?",
+      "answer": "En général oui, surtout pour les cartes à l’unité.\n\nUtilisez le formulaire de demande et indiquez-nous la carte, la langue et l’état recherchés. Nous vous dirons honnêtement si nous pouvons la trouver, ce qu’elle coûtera à peu près et combien de temps cela prendra. Si nous ne pouvons pas, nous vous le dirons plutôt que de vous faire patienter.\n\nLe scellé de sets qui ne sont plus produits est plus difficile et dépend entièrement de ce qui apparaît sur le marché secondaire."
+    },
+    "faq-order-4": {
+      "question": "Rachetez-vous des collections ?",
+      "answer": "Oui. Contactez-nous via le formulaire avec une description sommaire de ce que vous avez — les sets, les années approximatives, s’il y a des cartes gradées, et des photos si vous en avez.\n\nNous vous donnerons une estimation honnête avant que vous ne vous engagiez à quoi que ce soit. Si nous pensons que vous feriez mieux de vendre vous-même, nous vous le dirons aussi."
+    },
+    "faq-ship-1": {
+      "question": "Combien de temps prend l’expédition ?",
+      "answer": "Deux à trois jours ouvrables entre la commande et le dépôt à la poste. Les commandes passées le vendredi après-midi partent généralement le lundi.\n\nIl s’agit du délai d’expédition, pas de livraison — La Poste ajoute un à deux jours selon le service. Les précommandes partent dans les 48 heures suivant la date de sortie suisse."
+    },
+    "faq-ship-2": {
+      "question": "Combien coûte la livraison ?",
+      "answer": "Forfait de CHF 7 en Suisse, gratuit dès CHF 150 de commande.\n\nLes frais de port sont facturés et encaissés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation."
+    },
+    "faq-ship-3": {
+      "question": "Livrez-vous en dehors de la Suisse ?",
+      "answer": "Uniquement en Suisse et au Liechtenstein.\n\nRicardo est une place de marché suisse, c’est donc tout le périmètre pour l’instant. Si vous êtes ailleurs en Europe et cherchez quelque chose de précis, écrivez-nous sur Instagram — nous vous dirons honnêtement si c’est faisable, plutôt que d’ajouter discrètement des formalités douanières à votre commande."
+    },
+    "faq-ship-4": {
+      "question": "Comment tout est-il emballé ?",
+      "answer": "Les cartes à l’unité partent en sleeve, dans un toploader, scotché à l’intérieur d’une enveloppe rigide. Les slabs gradés partent en sleeve et en double carton.\n\nLes displays scellés et les ETB sont emballés avec une protection aux angles dans un carton d’une taille au-dessus, parce qu’un coin abîmé pendant le transport est de loin la façon la plus courante pour du scellé de perdre de la valeur."
+    },
+    "faq-cond-1": {
+      "question": "Comment évaluez-vous les cartes brutes ?",
+      "answer": "À la main, à la loupe et sous lumière rasante, selon un barème publié :\n\n- **Mint** — aucun blanchiment sur les bords, coins nets, surface propre, centrage proche de 50/50.\n- **Near Mint** — au plus un ou deux défauts mineurs, visibles seulement à la loupe ou sous lumière rasante.\n- **Excellent** — usure légère des bords ou marques de surface visibles à l’œil nu.\n- **Played** — usure évidente. Nous en mettons rarement en vente.\n\nLorsqu’une carte se situe entre deux niveaux, nous annonçons le plus bas. Tout défaut précis est nommé dans la description et photographié en gros plan, pour que vous puissiez juger par vous-même plutôt que nous croire sur parole."
+    },
+    "faq-cond-2": {
+      "question": "Que signifient concrètement PSA, BGS, CGC et ACE ?",
+      "answer": "Ce sont quatre sociétés de grading indépendantes. Chacune scelle la carte dans un boîtier acrylique avec une étiquette imprimée et un numéro de certificat consultable dans sa propre base de données.\n\nElles ne sont pas équivalentes entre elles :\n\n- **PSA 10 (Gem Mint)** — le grade le plus liquide du marché. Meilleure revente, plus gros volume de soumissions.\n- **BGS 9.5 (Gem Mint)** — accompagné de quatre sous-notes. Un BGS 10 « black label » exige des 10 sur les quatre et reste très rare.\n- **CGC 10 (Pristine)** — exige également des 10 sur toutes les sous-notes, c’est donc plus strict qu’un PSA 10 malgré le même chiffre.\n- **ACE 10** — gradée en Europe, donc pas d’envoi transatlantique ni de douane sur la soumission.\n\nUn grade est une opinion, pas un fait. Deux graders peuvent être en désaccord sur la même carte."
+    },
+    "faq-cond-3": {
+      "question": "Un 10 vaut-il le surcoût par rapport à un 9 ?",
+      "answer": "Si vous revendez, souvent oui. Si vous exposez la carte, généralement non.\n\nUn PSA 9 et un PSA 10 de la même carte sont identiques à un mètre de distance, et le 9 coûte souvent un tiers du prix. Nous stockons les deux délibérément, et nous vous dirons lequel a du sens pour ce que vous cherchez vraiment à faire."
+    },
+    "faq-cond-4": {
+      "question": "Pouvez-vous soumettre des cartes au grading pour moi ?",
+      "answer": "[PLACEHOLDER — client to confirm whether a grading submission service is offered, and on what terms.]\n\nSi vous hésitez à soumettre une carte, contactez-nous — nous pouvons au moins vous dire honnêtement si nous pensons qu’elle obtiendrait un bon grade avant que vous ne payiez les frais."
+    },
+    "faq-auth-1": {
+      "question": "D’où vient votre stock ?",
+      "answer": "De la distribution officielle et du marché secondaire — et l’annonce vous dit toujours de quoi il s’agit.\n\nLe scellé neuf vient de la distribution officielle chaque fois que nous obtenons une allocation. C’est la version que nous pouvons défendre le plus fermement, parce qu’elle n’est passée entre les mains de personne d’autre.\n\nNous proposons aussi de l’occasion : collections rachetées en direct, cartes à l’unité issues de displays que nous avons ouverts nous-mêmes, et du scellé de sets qui ne sont plus produits et qui ne peut venir que du marché secondaire. Ces articles sont vérifiés plus soigneusement, pas moins — le scellé ancien en particulier est pesé et inspecté avant d’être mis en ligne, parce que le matériel de rescellage coûte peu et que le résultat est convaincant.\n\nSi la provenance n’est pas claire, l’article n’est pas mis en ligne du tout."
+    },
+    "faq-auth-2": {
+      "question": "Vendez-vous des boosters à l’unité ?",
+      "answer": "Uniquement des boosters issus de displays que nous avons ouverts nous-mêmes.\n\nNous n’achetons jamais de boosters à l’unité à des tiers. Les paquets pesés et rescellés sont un problème réel et répandu, et il n’existe aucun moyen fiable de vérifier un booster dont on n’a pas ouvert le display soi-même. Si vous voyez des boosters à l’unité vendus bon marché quelque part, c’est la raison."
+    },
+    "faq-auth-3": {
+      "question": "Comment vérifier une carte gradée avant d’acheter ?",
+      "answer": "Prenez le numéro de certificat indiqué dans l’annonce et saisissez-le dans l’outil de recherche de la société de grading :\n\n- PSA — psacard.com/cert\n- BGS — beckett.com/grading/card-lookup\n- CGC — cgccards.com/certlookup\n- ACE — acegrading.com\n\nVous y verrez la carte, le grade et la date du grading. Si l’un de ces éléments ne correspond pas à l’annonce, n’achetez pas — ni chez nous, ni ailleurs.\n\nNous publions les numéros de certificat directement dans l’annonce plutôt que sur demande, précisément pour que vous puissiez vérifier avant de vous engager."
+    },
+    "faq-ret-1": {
+      "question": "Et si l’article ne correspond pas à la description ?",
+      "answer": "Ouvrez un litige via Ricardo. La plateforme applique une procédure formelle de protection de l’acheteur et retiendra ou vous restituera votre argent le temps de résoudre le dossier.\n\nVous pouvez aussi nous contacter directement d’abord. La plupart des problèmes se règlent plus vite ainsi, et cela ne vous prive en rien de votre droit d’utiliser la procédure de la plateforme ensuite."
+    },
+    "faq-ret-2": {
+      "question": "Puis-je retourner un article simplement parce que j’ai changé d’avis ?",
+      "answer": "[PLACEHOLDER — client to confirm the returns window and conditions.]\n\nLes retours sont traités selon la politique de Ricardo applicable à la commande. À noter qu’un produit scellé qui a été ouvert ne peut pas être retourné, pour des raisons sans doute évidentes."
+    },
+    "faq-ret-3": {
+      "question": "Et si l’article est endommagé pendant le transport ?",
+      "answer": "Photographiez l’emballage avant de déballer davantage, puis contactez-nous le jour même.\n\nTout est emballé pour supporter une manipulation normale, mais La Poste se trompe parfois. Nous trouverons une solution — un coin abîmé sur un display scellé est une vraie perte de valeur et nous le traitons comme telle."
+    }
+  },
+  "productCopy": {
+    "p-001": {
+      "name": "Display Pokémon Destined Rivals (SV10) — Allemand",
+      "shortDescription": "36 boosters scellés. Tirage allemand, première vague de distribution.",
+      "description": "Un display scellé complet de Destined Rivals en allemand — 36 boosters, scellés d’usine.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée.\n\nLes tirages allemands des sets Écarlate & Violet sont systématiquement plus petits que leurs équivalents anglais, ce qui explique pourquoi les displays allemands scellés tiennent mieux leur prix sur un horizon de deux à trois ans. Nous en stockons quand la distribution le permet.\n\n- 36 boosters de 10 cartes\n- Tirage en langue allemande\n- Display scellé d’usine, sortie de carton"
+    },
+    "p-002": {
+      "name": "Display Pokémon Journey Together (SV09) — Anglais",
+      "shortDescription": "36 boosters scellés, tirage anglais. Le set le plus ouvert du bloc actuel.",
+      "description": "Display anglais scellé de Journey Together. 36 boosters, scellés d’usine.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée.\n\nC’est le set que tout le monde ouvre en ce moment : les cartes à l’unité sont donc abondantes et bon marché — ce qui rend le display plus intéressant ouvert que conservé, sauf si vous en achetez plusieurs."
+    },
+    "p-003": {
+      "name": "Display Pokémon Surging Sparks (SV08) — Français",
+      "shortDescription": "Tirage français. Rare en Suisse en dehors de Romandie.",
+      "description": "Display français scellé de Surging Sparks — 36 boosters.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée.\n\nLe scellé français est réellement difficile à trouver dans les cantons alémaniques. Nous le faisons venir pour les collectionneurs qui veulent le tirage romand plutôt que l’anglais."
+    },
+    "p-004": {
+      "name": "Display Pokémon Mega Brave (M02) — Japonais",
+      "shortDescription": "30 boosters scellés, tirage japonais. Meilleurs taux de pull que les sets occidentaux.",
+      "description": "Display japonais scellé de Mega Brave — 30 boosters de 5 cartes.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée.\n\nLes displays japonais contiennent moins de boosters que les occidentaux, mais les taux de pull sont nettement meilleurs, et la qualité d’impression des cartes chase explique pourquoi la plupart des cartes japonaises gradées obtiennent de meilleures notes que leurs équivalents anglais."
+    },
+    "p-005": {
+      "name": "Display Pokémon Stellar Crown (SV07) — Anglais",
+      "shortDescription": "Display anglais scellé. Prochaine livraison attendue sous deux semaines.",
+      "description": "Display anglais scellé de Stellar Crown.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée.\n\nActuellement entre deux livraisons. Suivez-nous sur Instagram — les réassorts y sont annoncés en premier, et l’annonce Ricardo est remise en ligne dès l’arrivée du stock."
+    },
+    "p-006": {
+      "name": "Display Pokémon Crown Zenith (SWSH12.5) — Allemand",
+      "shortDescription": "Hors production. Display allemand scellé, plus distribué.",
+      "description": "Display allemand scellé de Crown Zenith — hors production depuis 2024.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée.\n\nCrown Zenith n’est plus produit : tout display scellé en circulation vient donc du marché secondaire. Nous en mettons en vente quand nous en trouvons un à un prix défendable, ce qui n’arrive pas souvent."
+    },
+    "p-007": {
+      "name": "Coffret Dresseur d’Élite Pokémon Destined Rivals (SV10) — Anglais",
+      "shortDescription": "9 boosters, 65 sleeves, dés et intercalaires dans une boîte de rangement rigide.",
+      "description": "Le Coffret Dresseur d’Élite anglais de Destined Rivals.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée.\n\nUne ETB est la façon la plus accessible d’entrer dans un set : neuf boosters plus tout ce qu’il faut pour protéger et trier ce que vous ouvrez. La boîte elle-même sert ensuite réellement de rangement.\n\n- 9 boosters\n- 65 sleeves\n- 45 cartes énergie, 6 dés compteurs de dégâts\n- Boîte de rangement rigide avec intercalaires"
+    },
+    "p-008": {
+      "name": "Coffret Dresseur d’Élite Pokémon Journey Together (SV09) — Allemand",
+      "shortDescription": "ETB allemande. Neuf boosters plus sleeves, dés et rangement.",
+      "description": "Coffret Dresseur d’Élite en langue allemande pour Journey Together.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée."
+    },
+    "p-009": {
+      "name": "Coffret Dresseur d’Élite Pokémon Surging Sparks (SV08) — Anglais",
+      "shortDescription": "Deux exemplaires restants. ETB anglaise, scellée.",
+      "description": "Coffret Dresseur d’Élite anglais de Surging Sparks.\n\nScellé d’usine et stocké debout dans une pièce à température stable, à l’abri de la lumière. Jamais rescellé, jamais une unité retournée."
+    },
+    "p-010": {
+      "name": "Coffret Pokémon Terastal Festival (SV8a) — Japonais",
+      "shortDescription": "Coffret japonais. Précommande, expédié à la sortie.",
+      "description": "Coffret japonais Terastal Festival — l’équivalent japonais d’un Coffret Dresseur d’Élite, avec un assortiment d’accessoires différent.\n\nPrécommande. Le paiement est encaissé par Ricardo au moment de la commande et nous expédions dans les 48 heures suivant la date de sortie suisse. Si la sortie est repoussée, vous pouvez annuler via Ricardo et être intégralement remboursé."
+    },
+    "p-011": {
+      "name": "Booster Pokémon Destined Rivals (SV10) — Anglais",
+      "shortDescription": "Booster scellé à l’unité, issu d’un display que nous avons ouvert nous-mêmes.",
+      "description": "Un booster scellé de Destined Rivals, à l’unité.\n\nTous les boosters à l’unité que nous vendons proviennent d’un display scellé que nous avons ouvert sur place. Nous n’achetons pas de boosters isolés sur le marché secondaire, parce que les paquets pesés et rescellés sont un vrai problème et qu’il n’existe aucun moyen de vérifier un booster dont on n’a pas ouvert le display soi-même."
+    },
+    "p-012": {
+      "name": "Lot de 6 boosters Pokémon Destined Rivals (SV10) — Allemand",
+      "shortDescription": "Six boosters allemands en lot. Moins cher au booster qu’à l’unité.",
+      "description": "Six boosters allemands scellés de Destined Rivals.\n\nMême provenance que nos boosters à l’unité — ils viennent de displays que nous avons ouverts. Acheter six d’un coup revient moins cher au booster que six achats séparés."
+    },
+    "p-013": {
+      "name": "Booster Pokémon Mega Brave (M02) — Japonais",
+      "shortDescription": "Booster japonais à l’unité. Cinq cartes, meilleurs taux de pull qu’un booster occidental.",
+      "description": "Un booster japonais scellé de Mega Brave, à l’unité.\n\nCinq cartes au lieu de dix, mais les chances de tomber sur une carte chase sont sensiblement meilleures que dans un booster occidental, et le grammage du carton est nettement plus élevé."
+    },
+    "p-014": {
+      "name": "Lot de 12 boosters Pokémon Journey Together (SV09) — Anglais",
+      "shortDescription": "Douze boosters anglais — un tiers de display, au prix du display.",
+      "description": "Douze boosters anglais scellés de Journey Together.\n\nUn tiers de display. Un bon compromis si vous voulez une vraie chance sur la liste du set sans vous engager sur une boîte complète."
+    },
+    "p-015": {
+      "name": "Charizard ex Special Illustration Rare (SV03) — Anglais",
+      "shortDescription": "Near Mint. Centrée, coins nets, un léger blanchiment au dos.",
+      "description": "Charizard ex Special Illustration Rare, issue d’Obsidian Flames.\n\nVérifiée à la loupe selon notre barème d’état publié avant la mise en ligne. Expédiée en sleeve, dans un toploader, à l’intérieur d’une enveloppe rigide.\n\n**Notre évaluation de l’état :** Near Mint. Le recto est propre, bon centrage, environ 55/45 de gauche à droite. Les coins sont nets à la loupe. On note un léger point de blanchiment sur le bord inférieur du verso, visible sous lumière rasante — photographié sur la troisième image pour que vous puissiez juger vous-même.\n\nSi vous l’achetez pour la soumettre au grading, nous nous attendrions à un 9 plutôt qu’à un 10, à cause de ce seul bord arrière."
+    },
+    "p-016": {
+      "name": "Pikachu ex Alternate Art (SV08) — Japonais",
+      "shortDescription": "Mint. Tirage japonais, aucun défaut visible à la loupe.",
+      "description": "Pikachu ex alternate art japonaise, issue de Surging Sparks.\n\nVérifiée à la loupe selon notre barème d’état publié avant la mise en ligne. Expédiée en sleeve, dans un toploader, à l’intérieur d’une enveloppe rigide.\n\n**Notre évaluation de l’état :** Mint. Aucun blanchiment sur les bords, coins nets, surface propre sous lumière rasante. Le centrage est proche de 50/50 sur les deux axes. C’est une véritable candidate au grading."
+    },
+    "p-017": {
+      "name": "Umbreon VMAX Alternate Art (SWSH07) — Allemand",
+      "shortDescription": "Near Mint. Le tirage allemand de la carte la plus recherchée de son époque.",
+      "description": "Umbreon VMAX alternate art en allemand, issue d’Evolving Skies — la « Moonbreon ».\n\nVérifiée à la loupe selon notre barème d’état publié avant la mise en ligne. Expédiée en sleeve, dans un toploader, à l’intérieur d’une enveloppe rigide.\n\n**Notre évaluation de l’état :** Near Mint. Léger argenté sur deux coins au dos, recto propre. Centrage 60/40 de gauche à droite, ce qui est typique de ce tirage et reste la raison la plus fréquente pour laquelle cette carte n’obtient pas un 10.\n\nLes exemplaires allemands se négocient avec une prime sur les anglais, car le tirage était nettement plus petit."
+    },
+    "p-018": {
+      "name": "Gardevoir ex Special Illustration Rare (SV04) — Français",
+      "shortDescription": "Near Mint. Tirage français, peu courant hors de Romandie.",
+      "description": "Gardevoir ex Special Illustration Rare française, issue de Paradox Rift.\n\nVérifiée à la loupe selon notre barème d’état publié avant la mise en ligne. Expédiée en sleeve, dans un toploader, à l’intérieur d’une enveloppe rigide.\n\n**Notre évaluation de l’état :** Near Mint. Usure légère du bord supérieur au verso. Recto propre."
+    },
+    "p-019": {
+      "name": "Mew ex Full Art (SV03.5) — Italien",
+      "shortDescription": "Vendue. Tirage italien — nous pouvons en trouver un autre sur demande.",
+      "description": "Mew ex Full Art italienne, issue du set 151.\n\nCelle-ci est vendue. Les tirages italiens sont réduits et nous n’en stockons pas régulièrement, mais nous pouvons généralement trouver une carte précise en deux à trois semaines — utilisez le lien de demande et indiquez-nous l’état recherché."
+    },
+    "p-020": {
+      "name": "Iron Valiant ex Full Art (SV05) — Espagnol",
+      "shortDescription": "Near Mint. Tirage espagnol, rarement en stock en Suisse.",
+      "description": "Iron Valiant ex Full Art espagnole, issue de Temporal Forces.\n\nVérifiée à la loupe selon notre barème d’état publié avant la mise en ligne. Expédiée en sleeve, dans un toploader, à l’intérieur d’une enveloppe rigide.\n\n**Notre évaluation de l’état :** Near Mint, aucun défaut notable."
+    },
+    "p-021": {
+      "name": "Charizard ex Special Illustration Rare (SV03) — PSA 10",
+      "shortDescription": "PSA Gem Mint 10. Certificat vérifiable dans le population report de PSA.",
+      "description": "Charizard ex Special Illustration Rare, gradée PSA 10 Gem Mint.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\nSoumise par nos soins dans un envoi groupé plutôt qu’achetée déjà gradée : nous connaissons donc l’historique de la carte, du booster au slab."
+    },
+    "p-022": {
+      "name": "Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5",
+      "shortDescription": "BGS 9.5 Gem Mint, avec des 10 en centrage et en coins.",
+      "description": "Umbreon VMAX alternate art, gradée BGS 9.5 Gem Mint.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\n**Sous-notes :** Centrage 10, Coins 10, Bords 9.5, Surface 9. C’est la sous-note de surface qui l’a privée du black label — une unique ligne d’impression est visible sous lumière directe, photographiée sur l’image de détail."
+    },
+    "p-023": {
+      "name": "Pikachu ex Alternate Art (SV08) — CGC 10",
+      "shortDescription": "CGC Pristine 10. Tirage japonais, certificat vérifiable.",
+      "description": "Pikachu ex alternate art japonaise, gradée CGC 10 Pristine.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\nLe Pristine 10 de CGC exige des 10 sur les quatre sous-notes, ce qui est plus strict qu’un PSA 10 — bon à savoir quand vous comparez les prix d’un grader à l’autre."
+    },
+    "p-024": {
+      "name": "Gardevoir ex Special Illustration Rare (SV04) — ACE 10",
+      "shortDescription": "ACE 10 Gem Mint. Tirage allemand, gradée en Europe.",
+      "description": "Gardevoir ex Special Illustration Rare allemande, gradée ACE 10 Gem Mint.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\nACE grade en Europe, ce qui évite l’envoi transatlantique et toute exposition douanière sur la soumission — l’une des raisons pour lesquelles les collectionneurs européens y recourent de plus en plus pour les cartes de valeur moyenne."
+    },
+    "p-025": {
+      "name": "Mew ex Full Art (SV03.5) — PSA 9",
+      "shortDescription": "PSA 9 Mint. Une façon raisonnable d’accéder à une carte 151 gradée.",
+      "description": "Mew ex Full Art du set 151, gradée PSA 9 Mint.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\nUn 9 plutôt qu’un 10 coûte environ un tiers du prix pour une carte qui, à l’œil nu, est identique. Si vous achetez pour exposer plutôt que pour revendre, les 9 offrent systématiquement un meilleur rapport qualité-prix."
+    },
+    "p-026": {
+      "name": "Sleeves standard, pack de 100 — Noir mat",
+      "shortDescription": "Noir mat, sans acide, 66×91 mm. Ce que nous utilisons pour nos propres cartes.",
+      "description": "Sleeves noir mat au format standard, 100 par pack.\n\nSans acide et sans PVC, 66×91 mm. Ce sont les sleeves que nous utilisons pour chaque carte brute que nous expédions, ce qui est la seule recommandation qui vaille quelque chose."
+    },
+    "p-027": {
+      "name": "Boîtier acrylique — Display de boosters",
+      "shortDescription": "Boîtier acrylique anti-UV au format d’un display standard de 36 boosters.",
+      "description": "Un boîtier acrylique anti-UV dimensionné pour un display occidental standard.\n\nFermeture magnétique, parois de 4 mm. Si vous conservez du scellé comme investissement, un boîtier fait deux choses : il empêche le jaunissement UV de l’illustration et il évite que les coins prennent des chocs en stockage. Les deux sont évalués lorsqu’un produit scellé est expertisé."
+    },
+    "p-028": {
+      "name": "Pochettes semi-rigides, pack de 50",
+      "shortDescription": "Les pochettes que toutes les sociétés de grading exigent pour la soumission.",
+      "description": "Pochettes semi-rigides, 50 par pack.\n\nCe sont celles que PSA, BGS et CGC demandent tous pour soumettre des cartes — les toploaders rigides sont explicitement refusés à la soumission. Si vous comptez faire grader quoi que ce soit, achetez celles-ci plutôt que des toploaders."
     }
   }
 }

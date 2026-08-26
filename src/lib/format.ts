@@ -1,11 +1,25 @@
 import { site } from '@/data/site';
+import { currentLocale } from '@/lib/i18n';
 
 /**
  * Formatting helpers.
  *
  * Swiss conventions throughout: prices in CHF with de-CH grouping (1'234.50,
  * apostrophe thousands separator), and dates in the Swiss short form.
+ *
+ * Prices are formatted the same way in every locale, on purpose — the figure
+ * has to match the Ricardo listing a buyer is comparing it against, and fr-CH
+ * would render 1'234,50 against Ricardo's 1'234.50.
+ *
+ * Dates and month names DO follow the active UI locale. They used to be
+ * hardcoded: formatMonthYear defaulted to 'en-GB', so the reviews section
+ * printed "August 2026" on a French page.
  */
+
+/** Swiss regional variant of the active UI locale, e.g. 'fr' -> 'fr-CH'. */
+function swissLocale(): string {
+  return `${currentLocale()}-CH`;
+}
 
 const priceFormatter = new Intl.NumberFormat(site.locale.numberFormat, {
   minimumFractionDigits: 2,
@@ -25,8 +39,8 @@ export function formatAmount(amount: number): string {
   return priceFormatter.format(amount);
 }
 
-/** "14.08.2026" */
-export function formatDate(iso: string, locale = site.locale.numberFormat): string {
+/** "14.08.2026" — numeric, so it reads the same in all three locales. */
+export function formatDate(iso: string, locale = swissLocale()): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   return new Intl.DateTimeFormat(locale, {
@@ -36,8 +50,8 @@ export function formatDate(iso: string, locale = site.locale.numberFormat): stri
   }).format(date);
 }
 
-/** "August 2026" — used on reviews where the exact day adds nothing. */
-export function formatMonthYear(iso: string, locale = 'en-GB'): string {
+/** "août 2026" — used on reviews where the exact day adds nothing. */
+export function formatMonthYear(iso: string, locale = swissLocale()): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(date);

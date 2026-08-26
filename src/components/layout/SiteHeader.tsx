@@ -142,9 +142,13 @@ export function SiteHeader() {
                       onFocus={() => openMenu(category.slug)}
                       className={({ isActive }) =>
                         cn(
-                          // whitespace-nowrap is the actual fix here: without it every
-                          // two-word category ("Elite Trainer Boxes", "Booster Packs")
-                          // broke onto a second line and the header grew to 80px.
+                          // whitespace-nowrap is the actual fix here: without it a
+                          // multi-word category broke onto a second line and the header
+                          // grew. It matters more since the categories took their
+                          // official localised names — the French ETB label is
+                          // "Coffret Dresseur d'Élite (ETB)", and at 1280px the nav
+                          // clears the utility cluster by about 20px. Adding a
+                          // seventh category, or a longer label, needs re-measuring.
                           'text-body-s duration-quick flex h-10 items-center gap-0.5 rounded-sm px-2 whitespace-nowrap transition-colors',
                           isActive || isOpen ? 'text-accent' : 'text-bone hover:text-accent',
                         )

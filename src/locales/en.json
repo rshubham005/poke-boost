@@ -645,5 +645,290 @@
         "acrylic-cases": "Acrylic cases"
       }
     }
+  },
+  "specLabels": {
+    "contents": "Contents",
+    "cards-per-pack": "Cards per pack",
+    "language": "Language",
+    "set-code": "Set code",
+    "condition": "Condition",
+    "weight": "Weight",
+    "status": "Status",
+    "sleeves": "Sleeves",
+    "availability": "Availability",
+    "source": "Source",
+    "price-per-pack": "Price per pack",
+    "centring": "Centring",
+    "rarity": "Rarity",
+    "graded": "Graded",
+    "grader": "Grader",
+    "grade": "Grade",
+    "slab-condition": "Slab condition",
+    "submitted": "Submitted",
+    "corners": "Corners",
+    "edges": "Edges",
+    "surface": "Surface",
+    "graded-in": "Graded in",
+    "quantity": "Quantity",
+    "size": "Size",
+    "finish": "Finish",
+    "material": "Material",
+    "fits": "Fits",
+    "closure": "Closure",
+    "internal-size": "Internal size",
+    "use": "Use",
+    "note": "Note"
+  },
+  "specValues": {
+    "36-booster-packs": "36 booster packs",
+    "30-booster-packs": "30 booster packs",
+    "12-booster-packs": "12 booster packs",
+    "6-booster-packs": "6 booster packs",
+    "german": "German",
+    "english": "English",
+    "french": "French",
+    "japanese": "Japanese",
+    "italian": "Italian",
+    "spanish": "Spanish",
+    "factory-sealed": "Factory sealed",
+    "out-of-print": "Out of print",
+    "9-booster-packs-accessories": "9 booster packs + accessories",
+    "sealed-packs-promo-accessories": "Sealed packs + promo + accessories",
+    "pre-order": "Pre-order",
+    "10-cards": "10 cards",
+    "5-cards": "5 cards",
+    "opened-in-house-from-a-sealed-display": "Opened in-house from a sealed display",
+    "55-45-l-r-50-50-t-b": "55/45 L-R, 50/50 T-B",
+    "50-50-l-r-52-48-t-b": "50/50 L-R, 52/48 T-B",
+    "60-40-l-r": "60/40 L-R",
+    "no-raw": "No — raw",
+    "no-scratches-no-cracks": "No scratches, no cracks",
+    "by-pokeboost": "By PokéBoost",
+    "europe": "Europe",
+    "100-sleeves": "100 sleeves",
+    "matte": "Matte",
+    "acid-free-pvc-free": "Acid-free, PVC-free",
+    "standard-36-pack-display-box": "Standard 36-pack display box",
+    "uv-resistant-acrylic-4-mm": "UV-resistant acrylic, 4 mm",
+    "magnetic": "Magnetic",
+    "50-holders": "50 holders",
+    "grading-submissions-long-term-storage": "Grading submissions, long-term storage",
+    "accepted-by-psa-bgs-cgc-and-ace": "Accepted by PSA, BGS, CGC and ACE"
+  },
+  "faqCopy": {
+    "faq-order-1": {
+      "question": "Why can’t I buy directly on this site?",
+      "answer": "Because you are better protected if you don’t.\n\nEvery order goes through our Ricardo storefront. Ricardo holds the payment, runs its own buyer protection and keeps a public record of our seller history. If something goes wrong, you have a third party on your side rather than just our word.\n\nThis site is the catalogue and the reference — it is where you see what we have, what condition it is in and what it costs. The transaction happens where it is safest."
+    },
+    "faq-order-2": {
+      "question": "Where do I actually buy — Ricardo or Instagram?",
+      "answer": "Ricardo. That is where the listings live, where you pay, and where buyer protection applies.\n\nInstagram is where new stock goes up first, often a day or two before it reaches the shop. You can ask about condition there, or reserve something by DM — but the payment still happens on Ricardo, because that is what protects you.\n\nSo: follow on Instagram to see it early, buy on Ricardo."
+    },
+    "faq-order-3": {
+      "question": "The item I want is sold out. Can you get it?",
+      "answer": "Usually, yes — particularly for singles.\n\nUse the enquiry form and tell us the card, the language and the condition you are after. We will tell you honestly whether we can source it, roughly what it will cost and how long it will take. If we can’t, we will say so rather than string you along.\n\nSealed product from out-of-print sets is harder and depends entirely on what comes up on the secondary market."
+    },
+    "faq-order-4": {
+      "question": "Do you buy collections?",
+      "answer": "Yes. Get in touch through the contact form with a rough description of what you have — sets, approximate years, whether anything is graded, and photos if you have them.\n\nWe will give you an honest indication of value before you commit to anything. If we think you would do better selling it yourself, we will tell you that too."
+    },
+    "faq-ship-1": {
+      "question": "How long does dispatch take?",
+      "answer": "Two to three working days from order to post. Orders placed on a Friday afternoon typically go out on the Monday.\n\nThat is dispatch, not delivery — Swiss Post adds one to two days on top depending on the service. Pre-orders ship within 48 hours of the Swiss release date."
+    },
+    "faq-ship-2": {
+      "question": "What does shipping cost?",
+      "answer": "Flat rate CHF 7 within Switzerland, free on orders over CHF 150.\n\nShipping is charged and collected by Ricardo at checkout, so the exact figure you pay is shown there before you confirm."
+    },
+    "faq-ship-3": {
+      "question": "Do you ship outside Switzerland?",
+      "answer": "Switzerland and Liechtenstein only.\n\nRicardo is a domestic marketplace, so that is the whole footprint at the moment. If you are elsewhere in Europe and want something specific, message us on Instagram — we will tell you honestly whether we can make it work rather than quietly adding customs paperwork to your order."
+    },
+    "faq-ship-4": {
+      "question": "How is everything packed?",
+      "answer": "Singles ship sleeved, in a toploader, taped into a rigid mailer. Graded slabs ship sleeved and double-boxed.\n\nSealed displays and ETBs are wrapped and packed with corner protection inside a box a size up, because corner damage in transit is the single most common way sealed product loses value."
+    },
+    "faq-cond-1": {
+      "question": "How do you grade raw singles?",
+      "answer": "By hand, under a loupe and angled light, against a published scale:\n\n- **Mint** — no whitening on any edge, sharp corners, clean surface, centring close to 50/50.\n- **Near Mint** — at most one or two minor flaws, visible only under magnification or angled light.\n- **Excellent** — light edge wear or surface marks visible to the naked eye.\n- **Played** — obvious wear. We rarely list these.\n\nWhere a card sits between two grades, we list the lower one. Any specific flaw is named in the description and photographed in a close-up so you can judge it yourself rather than take our word for it."
+    },
+    "faq-cond-2": {
+      "question": "What do PSA, BGS, CGC and ACE actually mean?",
+      "answer": "They are four independent grading companies. Each seals a card in an acrylic slab with a printed label and a certification number you can look up on their own database.\n\nThey are not equivalent to each other:\n\n- **PSA 10 (Gem Mint)** — the most liquid grade on the market. Highest resale, highest submission volume.\n- **BGS 9.5 (Gem Mint)** — comes with four subgrades. A BGS 10 \"black label\" needs 10s across all four and is very rare.\n- **CGC 10 (Pristine)** — also requires 10s across all subgrades, so it is a stricter bar than a PSA 10 despite the same number.\n- **ACE 10** — graded in Europe, which means no transatlantic shipping or customs on the submission.\n\nA grade is an opinion, not a fact. Two graders can disagree about the same card."
+    },
+    "faq-cond-3": {
+      "question": "Is a 10 worth the premium over a 9?",
+      "answer": "If you are reselling, often yes. If you are displaying it, usually not.\n\nA PSA 9 and a PSA 10 of the same card look identical at arm's length, and the 9 frequently costs a third of the price. We stock both deliberately, and we will tell you which one makes sense for what you are actually trying to do."
+    },
+    "faq-cond-4": {
+      "question": "Can you submit cards for grading on my behalf?",
+      "answer": "[PLACEHOLDER — client to confirm whether a grading submission service is offered, and on what terms.]\n\nIf you have a card you are thinking about submitting, get in touch — we can at least tell you honestly whether we think it would grade well before you spend the fee."
+    },
+    "faq-auth-1": {
+      "question": "Where does your stock come from?",
+      "answer": "Both official distribution and the secondary market — and the listing always tells you which.\n\nNew sealed product comes from official distribution wherever we can get an allocation. That is the version we can stand behind hardest, because it has not passed through anyone else's hands.\n\nWe also carry pre-owned and second-hand stock: collections bought in directly, singles pulled from displays we opened ourselves, and sealed product from out-of-print sets that can only ever come from the secondary market. Those are checked more carefully, not less — sealed vintage in particular is weighed and inspected before it goes up, because resealing equipment is cheap and the results are convincing.\n\nIf provenance is not clear, it does not get listed at all."
+    },
+    "faq-auth-2": {
+      "question": "Do you sell loose booster packs?",
+      "answer": "Only packs we opened a display for ourselves.\n\nWe never buy loose packs from third parties. Weighed and resealed packs are a genuine and widespread problem, and there is no reliable way to verify a single pack you did not open the box for. If you see loose packs sold cheaply anywhere, that is why."
+    },
+    "faq-auth-3": {
+      "question": "How do I verify a graded card before buying?",
+      "answer": "Take the certification number from the listing and enter it on the grading company's own lookup:\n\n- PSA — psacard.com/cert\n- BGS — beckett.com/grading/card-lookup\n- CGC — cgccards.com/certlookup\n- ACE — acegrading.com\n\nIt will show you the card, the grade and the date it was graded. If any of that does not match the listing, do not buy it — from us or from anyone.\n\nWe publish cert numbers on the listing itself rather than sending them on request, precisely so you can check before you commit."
+    },
+    "faq-ret-1": {
+      "question": "What if the item is not as described?",
+      "answer": "Open a case through Ricardo. It runs a formal buyer protection process and will hold or return your money while the case is resolved.\n\nYou are also welcome to contact us directly first. Most issues are faster to fix that way, and it does not affect your right to use the platform's process afterwards."
+    },
+    "faq-ret-2": {
+      "question": "Can I return something I simply changed my mind about?",
+      "answer": "[PLACEHOLDER — client to confirm the returns window and conditions.]\n\nReturns are handled under Ricardo's policy for the order. Note that sealed product which has been opened cannot be returned, for reasons that are probably obvious."
+    },
+    "faq-ret-3": {
+      "question": "What if it is damaged in transit?",
+      "answer": "Photograph the packaging before you unpack any further, then get in touch the same day.\n\nEverything is packed to survive normal handling, but Swiss Post occasionally gets it wrong. We will sort it out — a damaged corner on a sealed display is a real loss of value and we treat it that way."
+    }
+  },
+  "productCopy": {
+    "p-001": {
+      "name": "Pokémon Destined Rivals Display Box (SV10) — German",
+      "shortDescription": "36 sealed booster packs. German print run, first wave from distribution.",
+      "description": "A full sealed display of Destined Rivals in German — 36 boosters, factory sealed.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit.\n\nGerman print runs for Scarlet & Violet sets are consistently smaller than the English equivalents, which is why the sealed German displays tend to hold their price better over a two to three year horizon. We stock them when distribution allows.\n\n- 36 booster packs, 10 cards each\n- German language print\n- Factory sealed case-fresh display"
+    },
+    "p-002": {
+      "name": "Pokémon Journey Together Display Box (SV09) — English",
+      "shortDescription": "36 sealed packs, English print. The most-opened set of the current block.",
+      "description": "English sealed display of Journey Together. 36 boosters, factory sealed.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit.\n\nThis is the set most people are opening right now, so raw singles are plentiful and cheap — which makes the display better value opened than held, unless you are buying several."
+    },
+    "p-003": {
+      "name": "Pokémon Surging Sparks Display Box (SV08) — French",
+      "shortDescription": "French print run. Scarce in Switzerland outside Romandie.",
+      "description": "Sealed French display of Surging Sparks — 36 boosters.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit.\n\nFrench sealed product is genuinely hard to find in the German-speaking cantons. We bring it in for collectors who want the Romandie print rather than the English one."
+    },
+    "p-004": {
+      "name": "Pokémon Mega Brave Display Box (M02) — Japanese",
+      "shortDescription": "30 sealed packs, Japanese print. Higher pull rates than Western sets.",
+      "description": "Japanese sealed display of Mega Brave — 30 boosters of 5 cards.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit.\n\nJapanese displays hold fewer packs than Western ones but the pull rates are considerably better, and the print quality on the chase cards is why most graded Japanese singles score higher than their English counterparts."
+    },
+    "p-005": {
+      "name": "Pokémon Stellar Crown Display Box (SV07) — English",
+      "shortDescription": "Sealed English display. Next delivery expected within two weeks.",
+      "description": "Sealed English display of Stellar Crown.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit.\n\nCurrently between deliveries. Follow us on Instagram — restocks are posted there first, and the Ricardo listing goes up again the moment stock lands."
+    },
+    "p-006": {
+      "name": "Pokémon Crown Zenith Display Box (SWSH12.5) — German",
+      "shortDescription": "Out of print. German sealed display, no longer in distribution.",
+      "description": "Sealed German display of Crown Zenith — out of print since 2024.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit.\n\nCrown Zenith is no longer produced, so every sealed display in circulation is secondary market. We list them when we find one at a defensible price, which is not often."
+    },
+    "p-007": {
+      "name": "Pokémon Destined Rivals Elite Trainer Box (SV10) — English",
+      "shortDescription": "9 packs, 65 sleeves, dice and dividers in a rigid storage box.",
+      "description": "The English Elite Trainer Box for Destined Rivals.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit.\n\nAn ETB is the friendliest way into a set: nine packs plus everything you need to actually protect and sort what you pull. The box itself is genuinely useful storage afterwards.\n\n- 9 booster packs\n- 65 card sleeves\n- 45 energy cards, 6 damage-counter dice\n- Rigid storage box with dividers"
+    },
+    "p-008": {
+      "name": "Pokémon Journey Together Elite Trainer Box (SV09) — German",
+      "shortDescription": "German ETB. Nine packs plus sleeves, dice and storage.",
+      "description": "German-language Elite Trainer Box for Journey Together.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit."
+    },
+    "p-009": {
+      "name": "Pokémon Surging Sparks Elite Trainer Box (SV08) — English",
+      "shortDescription": "Two left. English ETB, sealed.",
+      "description": "English Elite Trainer Box for Surging Sparks.\n\nFactory sealed and stored upright in a climate-stable room, away from light. Never resealed, never a returned unit."
+    },
+    "p-010": {
+      "name": "Pokémon Terastal Festival Gift Box (SV8a) — Japanese",
+      "shortDescription": "Japanese gift box. Pre-order, ships on release.",
+      "description": "Japanese gift box for Terastal Festival — the JP equivalent of an ETB, with a different accessory mix.\n\nPre-order. Payment is taken by Ricardo at the point of order and we dispatch within 48 hours of the Swiss release date. If the release slips, you can cancel through Ricardo for a full refund."
+    },
+    "p-011": {
+      "name": "Pokémon Destined Rivals Booster Pack (SV10) — English",
+      "shortDescription": "Single sealed pack, pulled from a display we opened ourselves.",
+      "description": "A single sealed booster pack of Destined Rivals.\n\nEvery loose pack we sell comes out of a sealed display we opened in-house. We do not buy loose packs on the secondary market, because weight-checked and resealed packs are a real problem and there is no way to verify a pack you did not open the box for yourself."
+    },
+    "p-012": {
+      "name": "Pokémon Destined Rivals Booster Bundle, 6 packs (SV10) — German",
+      "shortDescription": "Six German packs, bundled. Cheaper per pack than buying singly.",
+      "description": "Six sealed German booster packs of Destined Rivals.\n\nSame in-house sourcing as our single packs — these come from displays we opened. Buying six together works out cheaper per pack than six separate purchases."
+    },
+    "p-013": {
+      "name": "Pokémon Mega Brave Booster Pack (M02) — Japanese",
+      "shortDescription": "Single Japanese pack. Five cards, better pull rates than Western packs.",
+      "description": "A single sealed Japanese booster pack of Mega Brave.\n\nFive cards rather than ten, but the odds of hitting a chase card are meaningfully better than in a Western pack, and the card stock is noticeably heavier."
+    },
+    "p-014": {
+      "name": "Pokémon Journey Together Booster Bundle, 12 packs (SV09) — English",
+      "shortDescription": "Twelve English packs — a third of a display, at display pricing.",
+      "description": "Twelve sealed English booster packs of Journey Together.\n\nA third of a display. Sensible if you want a real shot at the set list without committing to a full box."
+    },
+    "p-015": {
+      "name": "Charizard ex Special Illustration Rare (SV03) — English",
+      "shortDescription": "Near Mint. Centred, sharp corners, one faint edge whitening on the back.",
+      "description": "Special Illustration Rare Charizard ex from Obsidian Flames.\n\nChecked under a loupe against our published condition scale before listing. Ships sleeved, in a toploader, inside a rigid mailer.\n\n**Our condition assessment:** Near Mint. Front is clean with strong centring, roughly 55/45 left to right. Corners are sharp under magnification. There is one faint spot of edge whitening on the reverse, bottom edge, visible under angled light — photographed in the third image so you can judge it yourself.\n\nIf you are buying this to submit for grading, we would expect a 9 rather than a 10 on the back edge alone."
+    },
+    "p-016": {
+      "name": "Pikachu ex Alternate Art (SV08) — Japanese",
+      "shortDescription": "Mint. Japanese print, no visible flaws under magnification.",
+      "description": "Japanese alternate art Pikachu ex from Surging Sparks.\n\nChecked under a loupe against our published condition scale before listing. Ships sleeved, in a toploader, inside a rigid mailer.\n\n**Our condition assessment:** Mint. No whitening on any edge, corners sharp, surface clean under angled light. Centring is close to 50/50 on both axes. This is a genuine grading candidate."
+    },
+    "p-017": {
+      "name": "Umbreon VMAX Alternate Art (SWSH07) — German",
+      "shortDescription": "Near Mint. The German print of the most sought-after card of the era.",
+      "description": "German-language alternate art Umbreon VMAX from Evolving Skies — the \"Moonbreon\".\n\nChecked under a loupe against our published condition scale before listing. Ships sleeved, in a toploader, inside a rigid mailer.\n\n**Our condition assessment:** Near Mint. Light silvering on two back corners, front is clean. Centring 60/40 left to right, which is typical for this print run and is the single most common reason this card fails to grade a 10.\n\nGerman copies trade at a premium to English because the print run was substantially smaller."
+    },
+    "p-018": {
+      "name": "Gardevoir ex Special Illustration Rare (SV04) — French",
+      "shortDescription": "Near Mint. French print, uncommon outside Romandie.",
+      "description": "French Special Illustration Rare Gardevoir ex from Paradox Rift.\n\nChecked under a loupe against our published condition scale before listing. Ships sleeved, in a toploader, inside a rigid mailer.\n\n**Our condition assessment:** Near Mint. Minor edge wear along the top edge of the reverse. Front clean."
+    },
+    "p-019": {
+      "name": "Mew ex Full Art (SV03.5) — Italian",
+      "shortDescription": "Sold. Italian print — we can source another on request.",
+      "description": "Italian Full Art Mew ex from the 151 set.\n\nThis one has sold. Italian print runs are small and we do not stock them regularly, but we can usually source a specific card within two to three weeks — use the enquiry link and tell us the condition you are after."
+    },
+    "p-020": {
+      "name": "Iron Valiant ex Full Art (SV05) — Spanish",
+      "shortDescription": "Near Mint. Spanish print, rarely stocked in Switzerland.",
+      "description": "Spanish Full Art Iron Valiant ex from Temporal Forces.\n\nChecked under a loupe against our published condition scale before listing. Ships sleeved, in a toploader, inside a rigid mailer.\n\n**Our condition assessment:** Near Mint, no notable flaws."
+    },
+    "p-021": {
+      "name": "Charizard ex Special Illustration Rare (SV03) — PSA 10",
+      "shortDescription": "PSA Gem Mint 10. Cert verifiable on PSA’s population report.",
+      "description": "Charizard ex Special Illustration Rare, graded PSA 10 Gem Mint.\n\nThe certification number above can be verified on the grader’s own population database before you buy. The slab ships in a protective sleeve inside a double-boxed mailer.\n\nSubmitted by us in a bulk order rather than bought pre-slabbed, so we know the card's history from pack to slab."
+    },
+    "p-022": {
+      "name": "Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5",
+      "shortDescription": "BGS 9.5 Gem Mint with 10 subgrades on centring and corners.",
+      "description": "Alternate art Umbreon VMAX, graded BGS 9.5 Gem Mint.\n\nThe certification number above can be verified on the grader’s own population database before you buy. The slab ships in a protective sleeve inside a double-boxed mailer.\n\n**Subgrades:** Centring 10, Corners 10, Edges 9.5, Surface 9. The surface subgrade is what kept this from a black label — there is a single print line visible under direct light, photographed in the detail image."
+    },
+    "p-023": {
+      "name": "Pikachu ex Alternate Art (SV08) — CGC 10",
+      "shortDescription": "CGC Pristine 10. Japanese print, verifiable cert.",
+      "description": "Japanese alternate art Pikachu ex, graded CGC 10 Pristine.\n\nThe certification number above can be verified on the grader’s own population database before you buy. The slab ships in a protective sleeve inside a double-boxed mailer.\n\nCGC's Pristine 10 requires 10s across all four subgrades, which is a stricter bar than a PSA 10 — worth knowing when you compare prices across graders."
+    },
+    "p-024": {
+      "name": "Gardevoir ex Special Illustration Rare (SV04) — ACE 10",
+      "shortDescription": "ACE 10 Gem Mint. German print, graded in Europe.",
+      "description": "German Special Illustration Rare Gardevoir ex, graded ACE 10 Gem Mint.\n\nThe certification number above can be verified on the grader’s own population database before you buy. The slab ships in a protective sleeve inside a double-boxed mailer.\n\nACE grades in Europe, which means no transatlantic shipping and no customs exposure on the submission — one reason European collectors increasingly use them for mid-value cards."
+    },
+    "p-025": {
+      "name": "Mew ex Full Art (SV03.5) — PSA 9",
+      "shortDescription": "PSA 9 Mint. A sensible way into a graded 151 card.",
+      "description": "Full Art Mew ex from 151, graded PSA 9 Mint.\n\nThe certification number above can be verified on the grader’s own population database before you buy. The slab ships in a protective sleeve inside a double-boxed mailer.\n\nA 9 rather than a 10 costs roughly a third of the price for a card that is, to the naked eye, identical. If you are buying to display rather than to resell, 9s are consistently better value."
+    },
+    "p-026": {
+      "name": "Standard Card Sleeves, 100 pack — Matte Black",
+      "shortDescription": "Matte black, acid-free, 66×91mm. What we sleeve our own singles in.",
+      "description": "Matte black standard-size sleeves, 100 per pack.\n\nAcid-free and PVC-free, 66×91mm. These are the sleeves we use for every raw single we ship, which is the only recommendation that means anything."
+    },
+    "p-027": {
+      "name": "Acrylic Display Case — Booster Box",
+      "shortDescription": "UV-resistant acrylic case sized for a standard 36-pack display.",
+      "description": "A UV-resistant acrylic case sized for a standard Western booster display.\n\nMagnetic closure, 4mm walls. If you are holding sealed product as an investment, a case does two things: it stops UV fading on the box art, and it stops the corners getting knocked in storage. Both are graded on when sealed product is assessed."
+    },
+    "p-028": {
+      "name": "Semi-Rigid Card Holders, 50 pack",
+      "shortDescription": "The holders every grading company asks you to submit in.",
+      "description": "Semi-rigid card holders, 50 per pack.\n\nThese are what PSA, BGS and CGC all ask you to submit cards in — rigid toploaders are explicitly not accepted for submission. If you are planning to grade anything, buy these rather than toploaders."
+    }
   }
 }

@@ -60,17 +60,20 @@ const priorityImages = imagesNeeded.filter((slot) => slot.priority);
 // Locale coverage.
 const localeDir = join(root, 'src', 'locales');
 const localeFiles = readdirSync(localeDir).filter((f) => f.endsWith('.json'));
-const en = JSON.parse(readFileSync(join(localeDir, 'en.json'), 'utf8'));
+const DEFAULT_LOCALE = 'fr';
+const defaultLocale = JSON.parse(
+  readFileSync(join(localeDir, `${DEFAULT_LOCALE}.json`), 'utf8'),
+);
 
 function countLeaves(value) {
   if (typeof value !== 'object' || value === null) return 1;
   if (Array.isArray(value)) return value.reduce((n, v) => n + countLeaves(v), 0);
   return Object.values(value).reduce((n, v) => n + countLeaves(v), 0);
 }
-const stringCount = countLeaves(en);
+const stringCount = countLeaves(defaultLocale);
 
 const untranslated = localeFiles
-  .filter((f) => f !== 'en.json')
+  .filter((f) => f !== `${DEFAULT_LOCALE}.json`)
   .map((f) => {
     const data = JSON.parse(readFileSync(join(localeDir, f), 'utf8'));
     return { locale: f.replace('.json', ''), stubbed: Boolean(data._todo) };
@@ -78,7 +81,7 @@ const untranslated = localeFiles
 
 // Legal document placeholders live in the locale file.
 const legalPlaceholders = [];
-for (const [key, doc] of Object.entries(en.legal ?? {})) {
+for (const [key, doc] of Object.entries(defaultLocale.legal ?? {})) {
   if (doc && typeof doc === 'object' && Array.isArray(doc.sections)) {
     for (const section of doc.sections) {
       if (section.placeholder) {
@@ -237,7 +240,7 @@ w();
 w('### Legal documents');
 w();
 w('Structure and headings are in place; the operative wording needs you (or your');
-w('lawyer). These live in `src/locales/en.json` under `legal`.');
+w('lawyer). They live under `legal` in each of the three locale files.');
 w();
 if (legalPlaceholders.length) {
   w('| Document | Section | What is needed |');
@@ -264,7 +267,7 @@ if (faqPlaceholders.length) {
 
 w('### About page');
 w();
-w('`about.founder.signature` in `src/locales/en.json` is a placeholder for your');
+w('`about.founder.signature` in each locale file is a placeholder for your');
 w('name and a line about you. The rest of the About copy is written but is our');
 w('interpretation of the business — read it and correct anything that is not true.');
 w();
@@ -292,11 +295,16 @@ w('## Translation');
 w();
 const stubbed = untranslated.filter((entry) => entry.stubbed);
 
-w(`\`en.json\` holds **${stringCount} strings**.`);
+w(`Each locale file holds **${stringCount} strings**, including the product and`);
+w('FAQ copy, which is translated as well as the interface.');
+w();
+w('**French is the default.** It is bundled with the site and is what a visitor');
+w('gets when their browser language is not German or English. German and English');
+w('load on demand.');
 w();
 w('| Locale | Status |');
 w('|---|---|');
-w(`| \`en\` | ✅ source |`);
+w(`| \`fr\` | ✅ default, translated — ${stringCount} strings |`);
 for (const entry of untranslated) {
   w(
     `| \`${entry.locale}\` | ${entry.stubbed ? `⬜ untranslated — all ${stringCount} strings` : `✅ translated — ${stringCount} strings`} |`,
@@ -308,7 +316,7 @@ if (stubbed.length) {
   w('The language switcher already offers these locales — it just shows English');
   w('text under their labels. Two options:');
   w();
-  w('1. **Translate before launch.** Send `src/locales/en.json` to a translator; they');
+  w('1. **Translate before launch.** Send `src/locales/fr.json` to a translator; they');
   w('   return files with the same keys. Delete the `_todo` line from each.');
   w('2. **Hide the switcher until then.** Trim `SUPPORTED_LOCALES` in');
   w("   `src/lib/i18n.ts` to `['en']` and the switcher disappears on its own.");
@@ -322,9 +330,18 @@ if (stubbed.length) {
   w('- **German uses Swiss orthography** — `ss` throughout, never `ß`. A German');
   w('  reader will not mind; a Swiss one notices immediately.');
   w('- **Keys must stay in step.** Every `{{placeholder}}` and every `_other`');
-  w('  plural key has to survive translation, or that string renders broken. If');
-  w('  you add a string to `en.json`, add it to `de.json` and `fr.json` too —');
-  w('  a missing key silently falls back to English.');
+  w('  plural key has to survive translation, or that string renders broken. A key');
+  w('  present in one locale and missing in another does NOT fall back to English —');
+  w('  it falls back to French, so a German reader would see a French sentence.');
+  w('  Add every new key to all three files.');
+  w('- **Product and FAQ text is translated too.** The English in');
+  w('  `src/data/products.ts` and `src/data/faqs.ts` is the source of record; the');
+  w('  translations live under `productCopy` and `faqCopy` in the locale files.');
+  w('  When you replace a placeholder product with real stock, add its three');
+  w('  entries (name, short description, description) to all three locales.');
+  w('- **Spec labels and values are shared.** "Factory sealed" is translated once');
+  w('  under `specValues` and applies to every product that uses it, now and in');
+  w('  future — you rarely need to add new ones.');
   w();
   w('Terms left in English on purpose: platform names (Ricardo, Instagram,');
   w('TWINT), graders (PSA, BGS, CGC, ACE), and the TCG vocabulary both language');
@@ -333,8 +350,14 @@ if (stubbed.length) {
   w();
 }
 w("Note the UI language is separate from a product's card language — a");
-w('German-speaking collector often wants Japanese cards, and the catalogue filters');
+w('French-speaking collector often wants Japanese cards, and the catalogue filters');
 w('on that independently.');
+w();
+w('**Customer reviews are deliberately NOT translated.** A review is somebody');
+w("else's words; showing a translated version as though they wrote it would be");
+w('misleading. They render in whatever language they were left in, which is also');
+w('what will happen when the placeholders are replaced with real Ricardo and');
+w('Instagram feedback.');
 w();
 
 /* Config. */

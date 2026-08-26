@@ -1,6 +1,8 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
+import { currentLocale } from '@/lib/i18n';
 import { products as allProducts } from '@/data/products';
 import type { Product, CardLanguage, Availability } from '@/data/products';
 import { isCategorySlug } from '@/data/categories';
@@ -102,6 +104,8 @@ export interface UseProductsResult {
 export function useProducts(options: UseProductsOptions = {}): UseProductsResult {
   const { lockedCategory, source = allProducts } = options;
   const [searchParams, setSearchParams] = useSearchParams();
+  // Subscribes this hook to language changes so the collation below re-derives.
+  useTranslation();
 
   const filters = useMemo<CatalogueFilters>(() => {
     const categories = lockedCategory
@@ -128,7 +132,19 @@ export function useProducts(options: UseProductsOptions = {}): UseProductsResult
     return raw && SORT_KEYS.includes(raw) ? raw : 'newest';
   }, [searchParams]);
 
-  const results = useMemo(() => queryCatalogue(source, filters, sort), [source, filters, sort]);
+  /*
+   * Name sorting collates in the reader's own language, so a language switch
+   * has to re-sort the grid rather than leave it in the previous locale's
+   * order. Deriving the collation string during render — rather than calling
+   * currentLocale() inside the memo — makes it a real dependency the linter can
+   * see, and useTranslation() above is what re-renders us when the locale
+   * changes. It is a string, so referential equality does the rest.
+   */
+  const collation = `${currentLocale()}-CH`;
+  const results = useMemo(
+    () => queryCatalogue(source, filters, sort, collation),
+    [source, filters, sort, collation],
+  );
 
   /** Write params, dropping empty ones so the URL stays clean. */
   const update = useCallback(

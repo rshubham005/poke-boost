@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
 import { Pill } from '@/components/ui/Pill';
+import { localiseProductName } from '@/lib/copy';
 import { formatPrice } from '@/lib/format';
 import { slot } from '@/data/imageManifest';
 import { gradedSpotlight } from '@/data/products';
@@ -86,7 +87,7 @@ export function GradedSpotlight() {
                         to={PATHS.product(product.slug)}
                         className="focus-ring-slab after:absolute after:inset-0 after:content-['']"
                       >
-                        {product.name}
+                        {localiseProductName(t, product)}
                       </Link>
                     </h3>
 

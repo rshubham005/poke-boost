@@ -2,45 +2,55 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-import en from '@/locales/en.json';
+import fr from '@/locales/fr.json';
+import { SUPPORTED_LOCALES, DEFAULT_LOCALE, LOCALE_STORAGE_KEY, type Locale } from '@/lib/locales';
 
 /**
  * i18n — Swiss market, so three UI locales from day one.
  *
- * `en` is bundled eagerly because it is both the default and the fallback.
- * `de` and `fr` are dynamically imported the first time they are selected,
- * which keeps roughly 18 KB gzipped of translation JSON out of the initial
- * payload for the majority of visitors who never switch.
+ * FRENCH IS THE DEFAULT. The business is Romandie-facing, so `fr` is bundled
+ * eagerly as both the default and the fallback, and `en` / `de` are
+ * dynamically imported the first time they are selected. That keeps roughly
+ * 20 KB gzipped of translation JSON out of the initial payload for the
+ * majority of visitors, who never switch.
  *
- * All three locales are fully translated. German uses Swiss orthography — `ss`
- * throughout, never `ß`, which is what a Swiss reader expects.
+ * "Default" here means fallback, not override: detection still runs first, so
+ * a German-speaking Swiss visitor gets German and an English browser gets
+ * English. French is what you get when nothing else decides — an unknown
+ * Accept-Language, a first visit with no stored choice, or a missing key in
+ * another locale.
+ *
+ * All three locales are fully translated, including product and FAQ copy.
+ * German uses Swiss orthography — `ss` throughout, never `ß`.
  *
  * Detection order: localStorage first (an explicit choice sticks), then the
- * browser's Accept-Language, then English.
+ * browser's Accept-Language, then French.
  *
  * Note the UI locale is separate from a product's card language
- * (EN/DE/FR/JP/IT/ES) — a German-speaking collector often wants Japanese cards.
+ * (EN/DE/FR/JP/IT/ES) — a French-speaking collector often wants Japanese cards.
  */
 
-export const SUPPORTED_LOCALES = ['en', 'de', 'fr'] as const;
-export type Locale = (typeof SUPPORTED_LOCALES)[number];
-
-export const DEFAULT_LOCALE: Locale = 'en';
-export const LOCALE_STORAGE_KEY = 'pokeboost.locale';
-
-/**
- * Locales still awaiting translation. Surfaced in CLIENT-CONTENT-NEEDED.md.
- * Empty: de and fr are fully translated. Add a locale here if one is ever
- * introduced as a stub again.
+/*
+ * The locale constants live in lib/locales.ts, which has no side effects.
+ * Importing THIS module initialises i18next and reaches for `document`, so
+ * anything that only needs to know which locales exist — unit tests, build
+ * scripts, pure helpers — must not be forced through it. Re-exported here so
+ * existing call sites are unaffected.
  */
-export const UNTRANSLATED_LOCALES: Locale[] = [];
+export {
+  SUPPORTED_LOCALES,
+  DEFAULT_LOCALE,
+  LOCALE_STORAGE_KEY,
+  UNTRANSLATED_LOCALES,
+  type Locale,
+} from '@/lib/locales';
 
 const LAZY_LOCALES: Record<string, () => Promise<{ default: unknown }>> = {
+  en: () => import('@/locales/en.json'),
   de: () => import('@/locales/de.json'),
-  fr: () => import('@/locales/fr.json'),
 };
 
-const loaded = new Set<string>(['en']);
+const loaded = new Set<string>(['fr']);
 
 /** Fetch and register a locale bundle once. Safe to call repeatedly. */
 async function ensureLocaleLoaded(locale: string): Promise<void> {
@@ -52,7 +62,7 @@ async function ensureLocaleLoaded(locale: string): Promise<void> {
     i18n.addResourceBundle(base, 'translation', module.default, true, true);
     loaded.add(base);
   } catch {
-    // A failed chunk must not leave the UI blank — English is already loaded
+    // A failed chunk must not leave the UI blank — French is already loaded
     // as the fallback, so we simply stay on it.
     if (import.meta.env.DEV) console.error(`[i18n] Could not load locale "${base}".`);
   }
@@ -62,20 +72,20 @@ async function ensureLocaleLoaded(locale: string): Promise<void> {
  * Resolves once i18next has initialised *and* the detected locale's bundle is
  * in memory. main.tsx awaits this before the first render.
  *
- * Without it, a returning German visitor got a visible flash of English: the
- * detector reads `de` from localStorage synchronously, but only `en` is
- * bundled, so the first paint rendered fallback copy and the German swapped in
- * whenever the chunk happened to land. English visitors wait for nothing —
- * their bundle is already in the entry chunk.
+ * Without it, a returning German visitor got a visible flash of the fallback
+ * language: the detector reads `de` from localStorage synchronously, but only
+ * the default locale is bundled, so the first paint rendered fallback copy and
+ * the German swapped in whenever the chunk happened to land. French visitors
+ * wait for nothing — their bundle is already in the entry chunk.
  */
 export const i18nReady: Promise<void> = i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: { en: { translation: en } },
+    resources: { fr: { translation: fr } },
     fallbackLng: DEFAULT_LOCALE,
     supportedLngs: [...SUPPORTED_LOCALES],
-    // 'de-CH' and 'fr-CH' resolve to 'de' / 'fr', not back to 'en'.
+    // 'fr-CH' and 'de-CH' resolve to 'fr' / 'de', not back to the fallback.
     load: 'languageOnly',
     nonExplicitSupportedLngs: true,
     detection: {
@@ -92,7 +102,7 @@ export const i18nReady: Promise<void> = i18n
     react: {
       /*
        * Re-render when a resource bundle is added, not only when the language
-       * changes. de/fr arrive via addResourceBundle after a dynamic import; the
+       * changes. en/de arrive via addResourceBundle after a dynamic import; the
        * default binding ('languageChanged' only) meant a bundle could land
        * without anything re-rendering, so whether the page showed German
        * depended on whether the route chunk resolved first.
@@ -101,14 +111,14 @@ export const i18nReady: Promise<void> = i18n
     },
   })
   .then(async () => {
-    // The detector may have selected de/fr before its bundle existed.
+    // The detector may have selected en/de before its bundle existed.
     await ensureLocaleLoaded(i18n.language);
     /*
      * Set <html lang> here, not at module scope. init() is async, so at module
-     * scope resolvedLanguage is still undefined and currentLocale() answers
-     * 'en'. And because the detected language never *changes* on a reload,
-     * languageChanged never fires to correct it — leaving lang="en" on a page
-     * of German text, which is wrong for screen readers and for search engines.
+     * scope resolvedLanguage is still undefined and currentLocale() answers with
+     * the default. And because the detected language never *changes* on a
+     * reload, languageChanged never fires to correct it — leaving lang="fr" on a
+     * page of German text, which is wrong for screen readers and search engines.
      */
     document.documentElement.lang = currentLocale();
   });
@@ -125,11 +135,11 @@ export async function setLocale(locale: Locale): Promise<void> {
  *
  * Reads `language` (what was asked for) before `resolvedLanguage` (what
  * i18next decided it could serve). That order matters here because bundles are
- * lazy: at init only `en` exists, so i18next resolves a detected `de` down to
+ * lazy: at init only `fr` exists, so i18next resolves a detected `de` down to
  * the fallback and never re-resolves once the German bundle is added. Reading
- * `resolvedLanguage` first therefore reported 'en' for a page rendering German
- * — which put lang="en" on the <html> element and mispronounced the whole site
- * for screen readers.
+ * `resolvedLanguage` first therefore reported the fallback for a page rendering
+ * German — which put the wrong lang on the <html> element and mispronounced the
+ * whole site for screen readers.
  *
  * `language` is still filtered through SUPPORTED_LOCALES, so an unsupported
  * browser language falls back correctly.

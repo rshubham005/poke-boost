@@ -2,6 +2,16 @@ import type { Product, CardLanguage, Availability } from '@/data/products';
 import type { CategorySlug } from '@/data/categories';
 
 /**
+ * Collation locale for name sorting, when the caller does not supply one.
+ *
+ * A bare string rather than a call into lib/i18n: this module is deliberately
+ * pure — no React, no router, no DOM, no i18next — which is what lets the unit
+ * tests drive it directly and what keeps it out of the i18n dependency graph.
+ * useProducts passes the live locale; everything else gets the site default.
+ */
+const DEFAULT_COLLATION = 'fr-CH';
+
+/**
  * Catalogue logic — filter, sort and search.
  *
  * Deliberately pure and UI-free: these are plain functions over arrays with no
@@ -136,7 +146,11 @@ export function filterProducts(products: Product[], filters: CatalogueFilters): 
  * SORT
  * ==================================================================== */
 
-export function sortProducts(products: Product[], sort: SortKey): Product[] {
+export function sortProducts(
+  products: Product[],
+  sort: SortKey,
+  collation: string = DEFAULT_COLLATION,
+): Product[] {
   const sorted = [...products];
 
   switch (sort) {
@@ -145,8 +159,10 @@ export function sortProducts(products: Product[], sort: SortKey): Product[] {
     case 'price-desc':
       return sorted.sort((a, b) => b.priceCHF - a.priceCHF || a.name.localeCompare(b.name));
     case 'name':
-      // Swiss-German collation so umlauts sort where a Swiss reader expects.
-      return sorted.sort((a, b) => a.name.localeCompare(b.name, 'de-CH'));
+      // Swiss collation in the reader's own language, so accented characters
+      // sort where they expect them — this was pinned to de-CH when English was
+      // the default and German the only accent-bearing locale.
+      return sorted.sort((a, b) => a.name.localeCompare(b.name, collation));
     case 'newest':
     default:
       return sorted.sort(
@@ -163,6 +179,7 @@ export function queryCatalogue(
   products: Product[],
   filters: CatalogueFilters,
   sort: SortKey,
+  collation: string = DEFAULT_COLLATION,
 ): Product[] {
   const filtered = filterProducts(products, filters);
 
@@ -171,7 +188,7 @@ export function queryCatalogue(
     return filtered.sort((a, b) => scoreProduct(b, filters.query) - scoreProduct(a, filters.query));
   }
 
-  return sortProducts(filtered, sort);
+  return sortProducts(filtered, sort, collation);
 }
 
 /* ==================================================================== *

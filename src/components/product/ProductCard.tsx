@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/cn';
+import { localiseProductName } from '@/lib/copy';
 import { formatPrice } from '@/lib/format';
 import { savingsPercent } from '@/lib/catalogue';
 import { PATHS } from '@/routes/paths';
@@ -137,7 +138,7 @@ export function ProductCard({
             to={PATHS.product(product.slug)}
             className="focus-ring-slab after:absolute after:inset-0 after:content-['']"
           >
-            {product.name}
+            {localiseProductName(t, product)}
           </Link>
         </h3>
 

@@ -8,6 +8,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Accordion } from '@/components/ui/Accordion';
+import { localiseFaq } from '@/lib/copy';
 import { Markdown } from '@/components/ui/Markdown';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { breadcrumbJsonLd } from '@/lib/breadcrumbs';
@@ -322,8 +323,8 @@ export default function ContactPage() {
                 headingLevel={3}
                 items={faqs.slice(0, 4).map((faq) => ({
                   id: faq.id,
-                  question: <span className="text-body-s">{faq.question}</span>,
-                  answer: <Markdown source={faq.answer} className="text-body-s" />,
+                  question: <span className="text-body-s">{localiseFaq(t, faq).question}</span>,
+                  answer: <Markdown source={localiseFaq(t, faq).answer} className="text-body-s" />,
                 }))}
               />
               <Button to={PATHS.faq} variant="quiet" className="mt-4">

@@ -17,6 +17,7 @@ import { ProductRail } from '@/components/product/ProductRail';
 import { AVAILABILITY_TONE } from '@/lib/availability';
 
 import { formatPrice, plainText, truncate } from '@/lib/format';
+import { localiseProduct } from '@/lib/copy';
 import { relatedProducts, savingsPercent } from '@/lib/catalogue';
 import { getProductBySlug, products, type Product } from '@/data/products';
 import { getCategory } from '@/data/categories';
@@ -76,13 +77,17 @@ export default function ProductPage() {
   const related = relatedProducts(products, product, 8);
   const path = PATHS.product(product.slug);
 
+  // Localised product copy — the English in src/data/products.ts is the source
+  // of record, the translations live in the locale files. See lib/copy.ts.
+  const copy = localiseProduct(t, product);
+
   const crumbs = [
     { label: t('nav.home'), to: PATHS.home },
     { label: t('nav.shop'), to: PATHS.shop },
     ...(category
       ? [{ label: t(`categories.${category.slug}`), to: PATHS.category(category.slug) }]
       : []),
-    { label: product.name },
+    { label: copy.name },
   ];
 
   // Ricardo is the only storefront, and `ricardoUrl` is required on every
@@ -92,8 +97,8 @@ export default function ProductPage() {
 
   const productJsonLd = {
     '@type': 'Product',
-    name: product.name,
-    description: plainText(product.description),
+    name: copy.name,
+    description: plainText(copy.description),
     sku: product.id,
     category: category ? t(`categories.${category.slug}`) : undefined,
     ...(product.setName ? { isPartOf: product.setName } : {}),
@@ -113,13 +118,13 @@ export default function ProductPage() {
   };
 
   /** Pre-fills the contact form with this product. */
-  const enquiryHref = `${PATHS.contact}?subject=product&product=${encodeURIComponent(product.name)}`;
+  const enquiryHref = `${PATHS.contact}?subject=product&product=${encodeURIComponent(copy.name)}`;
 
   return (
     <>
       <Seo
-        title={product.name}
-        description={truncate(plainText(product.shortDescription), 158)}
+        title={copy.name}
+        description={truncate(plainText(copy.shortDescription), 158)}
         path={path}
         type="product"
         // Slot id, not a path: Seo falls back when a product has no photo yet.
@@ -132,7 +137,7 @@ export default function ProductPage() {
 
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
           {/* ---- Gallery ---- */}
-          <ProductGallery imageSlots={product.imageSlots} productName={product.name} />
+          <ProductGallery imageSlots={product.imageSlots} productName={copy.name} />
 
           {/* ---- Buying column ---- */}
           <div>
@@ -140,7 +145,7 @@ export default function ProductPage() {
               <p className="text-mono-s text-accent mb-3 font-mono uppercase">{product.setName}</p>
             )}
 
-            <h1 className="text-display-m text-bone">{product.name}</h1>
+            <h1 className="text-display-m text-bone">{copy.name}</h1>
 
             {/* Mono metadata row — the identifiers collectors read as data. */}
             <dl className="border-edge mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y py-3">
@@ -196,7 +201,7 @@ export default function ProductPage() {
               </Pill>
             </div>
 
-            <p className="text-body text-mute mt-5">{product.shortDescription}</p>
+            <p className="text-body text-mute mt-5">{copy.shortDescription}</p>
 
             {/* ---- Outbound CTAs ---- */}
             <div className="mt-8 space-y-3">
@@ -241,16 +246,16 @@ export default function ProductPage() {
               {
                 id: 'description',
                 label: t('product.tabs.description'),
-                panel: <Markdown source={product.description} />,
+                panel: <Markdown source={copy.description} />,
               },
               {
                 id: 'specs',
                 label: t('product.tabs.specs'),
-                panel: product.specs ? (
+                panel: copy.specs.length ? (
                   <table className="w-full text-left">
                     <caption className="sr-only">{t('product.tabs.specs')}</caption>
                     <tbody className="divide-edge divide-y">
-                      {Object.entries(product.specs).map(([label, value]) => (
+                      {copy.specs.map(([label, value]: [string, string]) => (
                         <tr key={label}>
                           <th
                             scope="row"

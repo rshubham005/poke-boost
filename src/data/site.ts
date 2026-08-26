@@ -22,10 +22,20 @@ export const site = {
   url: 'https://pokeboost.ch', // PLACEHOLDER — client to confirm final domain
 
   locale: {
-    default: 'en',
-    supported: ['en', 'de', 'fr'] as const,
-    /** Swiss market: prices in CHF, Swiss-German number formatting. */
+    /** French: the business is Romandie-facing. See src/lib/i18n.ts. */
+    default: 'fr',
+    /** French first — the order here is the order in the language switcher. */
+    supported: ['fr', 'de', 'en'] as const,
     currency: 'CHF',
+    /**
+     * Number formatting for PRICES only, and deliberately fixed rather than
+     * following the UI locale.
+     *
+     * de-CH renders 1'234.50; fr-CH renders 1'234,50. Swiss price tags and the
+     * Ricardo listings this site links to use the period, so a French visitor
+     * comparing our page against the listing sees the same figure either way.
+     * Dates and month names DO follow the UI locale — see lib/format.ts.
+     */
     numberFormat: 'de-CH',
   },
 

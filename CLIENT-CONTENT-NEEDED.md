@@ -31,12 +31,12 @@ reachable from every route. All fields live in `src/data/site.ts` under
 |---|---|---|
 | `legalName` | site.ts:16 | client to supply registered legal name |
 | `url` | site.ts:22 | client to confirm final domain |
-| `email` | site.ts:33 | — |
-| `phone` | site.ts:34 | — |
-| `street` | site.ts:38 | — |
-| `postalCode` | site.ts:39 | — |
-| `city` | site.ts:40 | — |
-| `canton` | site.ts:41 | — |
+| `email` | site.ts:43 | — |
+| `phone` | site.ts:44 | — |
+| `street` | site.ts:48 | — |
+| `postalCode` | site.ts:49 | — |
+| `city` | site.ts:50 | — |
+| `canton` | site.ts:51 | — |
 | `impressum.legalName` | site.ts | [PLACEHOLDER — registered legal name] |
 | `impressum.legalForm` | site.ts | [PLACEHOLDER — e.g. Einzelunternehmen / GmbH] |
 | `impressum.representative` | site.ts | [PLACEHOLDER — name of owner or managing director] |
@@ -121,19 +121,19 @@ of actual stock will improve the site, but nothing is misleading as it stands.
 ### Legal documents
 
 Structure and headings are in place; the operative wording needs you (or your
-lawyer). These live in `src/locales/en.json` under `legal`.
+lawyer). They live under `legal` in each of the three locale files.
 
 | Document | Section | What is needed |
 |---|---|---|
-| privacy | What we collect | Client to confirm the exact analytics setup, if any, and name the provider and retention period here. |
-| privacy | Contact form | Client to name the form provider and where the data is stored once chosen — see src/lib/contact.ts. |
-| privacy | Newsletter | Client to name the newsletter provider and its data location — see src/lib/newsletter.ts. |
-| privacy | Changes | Client to add a "last updated" date once the final copy is approved. |
-| terms | Scope | Client or their lawyer to confirm this scoping is correct for the business structure. |
-| terms | Limitation of liability | Client or their lawyer to supply the operative liability wording for Swiss law. |
-| terms | Governing law | Client to confirm the place of jurisdiction (usually the company seat). |
-| shipping | Rates | Client to confirm rates, and to add tracked and express options if offered. |
-| shipping | Returns | Client to confirm the returns window and any conditions beyond the platform policies. |
+| privacy | Ce que nous collectons | Le client confirme la configuration analytics exacte, le cas échéant, et indique ici le prestataire et la durée de conservation. |
+| privacy | Formulaire de contact | Le client indique le prestataire du formulaire et le lieu de stockage des données une fois le choix fait — voir src/lib/contact.ts. |
+| privacy | Newsletter | Le client indique le prestataire newsletter et la localisation des données — voir src/lib/newsletter.ts. |
+| privacy | Modifications | Le client ajoute une date de « dernière mise à jour » une fois le texte final approuvé. |
+| terms | Champ d’application | Le client ou son avocat confirme que ce champ d’application correspond à la structure de l’entreprise. |
+| terms | Limitation de responsabilité | Le client ou son avocat fournit la clause de responsabilité applicable en droit suisse. |
+| terms | Droit applicable | Le client confirme le for juridique (en règle générale le siège de l’entreprise). |
+| shipping | Tarifs | Le client confirme les tarifs et ajoute les options suivi et express si elles sont proposées. |
+| shipping | Retours | Le client confirme le délai de retour et les éventuelles conditions au-delà des politiques des plateformes. |
 
 All four legal pages are set to `noindex` while they are drafts. Flip
 `draft={false}` on each page component once the copy is final.
@@ -147,7 +147,7 @@ All four legal pages are set to `noindex` while they are drafts. Flip
 
 ### About page
 
-`about.founder.signature` in `src/locales/en.json` is a placeholder for your
+`about.founder.signature` in each locale file is a placeholder for your
 name and a line about you. The rest of the About copy is written but is our
 interpretation of the business — read it and correct anything that is not true.
 
@@ -170,22 +170,36 @@ company database, so a number that does not resolve is worse than no number.
 
 ## Translation
 
-`en.json` holds **415 strings**.
+Each locale file holds **600 strings**, including the product and
+FAQ copy, which is translated as well as the interface.
+
+**French is the default.** It is bundled with the site and is what a visitor
+gets when their browser language is not German or English. German and English
+load on demand.
 
 | Locale | Status |
 |---|---|
-| `en` | ✅ source |
-| `de` | ✅ translated — 415 strings |
-| `fr` | ✅ translated — 415 strings |
+| `fr` | ✅ default, translated — 600 strings |
+| `de` | ✅ translated — 600 strings |
+| `en` | ✅ translated — 600 strings |
 
 All locales are translated. Two things worth knowing if you edit them:
 
 - **German uses Swiss orthography** — `ss` throughout, never `ß`. A German
   reader will not mind; a Swiss one notices immediately.
 - **Keys must stay in step.** Every `{{placeholder}}` and every `_other`
-  plural key has to survive translation, or that string renders broken. If
-  you add a string to `en.json`, add it to `de.json` and `fr.json` too —
-  a missing key silently falls back to English.
+  plural key has to survive translation, or that string renders broken. A key
+  present in one locale and missing in another does NOT fall back to English —
+  it falls back to French, so a German reader would see a French sentence.
+  Add every new key to all three files.
+- **Product and FAQ text is translated too.** The English in
+  `src/data/products.ts` and `src/data/faqs.ts` is the source of record; the
+  translations live under `productCopy` and `faqCopy` in the locale files.
+  When you replace a placeholder product with real stock, add its three
+  entries (name, short description, description) to all three locales.
+- **Spec labels and values are shared.** "Factory sealed" is translated once
+  under `specValues` and applies to every product that uses it, now and in
+  future — you rarely need to add new ones.
 
 Terms left in English on purpose: platform names (Ricardo, Instagram,
 TWINT), graders (PSA, BGS, CGC, ACE), and the TCG vocabulary both language
@@ -193,8 +207,14 @@ communities actually use — display, booster, Elite Trainer Box, toploader,
 sleeve, slab, Near Mint.
 
 Note the UI language is separate from a product's card language — a
-German-speaking collector often wants Japanese cards, and the catalogue filters
+French-speaking collector often wants Japanese cards, and the catalogue filters
 on that independently.
+
+**Customer reviews are deliberately NOT translated.** A review is somebody
+else's words; showing a translated version as though they wrote it would be
+misleading. They render in whatever language they were left in, which is also
+what will happen when the placeholders are replaced with real Ricardo and
+Instagram feedback.
 
 ---
 

@@ -9,6 +9,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { breadcrumbJsonLd } from '@/lib/breadcrumbs';
 import { FAQ_TOPICS, getFaqsByTopic, publishableFaqs } from '@/data/faqs';
 import { plainText } from '@/lib/format';
+import { localiseFaq } from '@/lib/copy';
 import { PATHS } from '@/routes/paths';
 
 /**
@@ -29,11 +30,14 @@ export default function FaqPage() {
 
   const faqJsonLd = {
     '@type': 'FAQPage',
-    mainEntity: publishableFaqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: plainText(faq.answer) },
-    })),
+    mainEntity: publishableFaqs.map((faq) => {
+      const copy = localiseFaq(t, faq);
+      return {
+        '@type': 'Question',
+        name: copy.question,
+        acceptedAnswer: { '@type': 'Answer', text: plainText(copy.answer) },
+      };
+    }),
   };
 
   return (
@@ -87,8 +91,8 @@ export default function FaqPage() {
                   headingLevel={3}
                   items={items.map((faq) => ({
                     id: faq.id,
-                    question: faq.question,
-                    answer: <Markdown source={faq.answer} />,
+                    question: localiseFaq(t, faq).question,
+                    answer: <Markdown source={localiseFaq(t, faq).answer} />,
                   }))}
                 />
               </section>

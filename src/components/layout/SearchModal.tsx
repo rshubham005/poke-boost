@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/cn';
+import { localiseProductName } from '@/lib/copy';
 import { formatPrice } from '@/lib/format';
 import { searchProducts } from '@/lib/catalogue';
 import { useFocusTrap, useScrollLock } from '@/hooks/useFocusTrap';
@@ -240,7 +241,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="text-body-s text-bone block truncate">
-                            {product.name}
+                            {localiseProductName(t, product)}
                           </span>
                         </span>
                         {product.language && (

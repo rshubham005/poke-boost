@@ -7,6 +7,7 @@ import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
 import { Pill } from '@/components/ui/Pill';
 import { Icon } from '@/components/ui/Icon';
+import { localiseProductName } from '@/lib/copy';
 import { formatPrice } from '@/lib/format';
 import { savingsPercent } from '@/lib/catalogue';
 import { slot } from '@/data/imageManifest';
@@ -73,7 +74,7 @@ export function BestSellers() {
 
                   <div className="min-w-0 flex-1">
                     <h3 className="text-title text-bone duration-quick group-hover:text-accent truncate transition-colors">
-                      {product.name}
+                      {localiseProductName(t, product)}
                     </h3>
                     <p className="text-mono-s text-mute mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono uppercase">
                       {product.setCode && <span>{product.setCode}</span>}
