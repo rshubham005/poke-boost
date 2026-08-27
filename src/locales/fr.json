@@ -66,7 +66,7 @@
     "closeLightbox": "Fermer la visionneuse"
   },
   "announcement": {
-    "shipping": "Expédié depuis la Suisse · 2–3 jours ouvrables · gratuit dès CHF {{threshold}}"
+    "shipping": "Expédié depuis la Suisse · 2–3 jours ouvrables · cartes livrées gratuitement dès CHF {{threshold}}"
   },
   "nav": {
     "home": "Accueil",
@@ -91,9 +91,7 @@
     "EN": "Anglais",
     "DE": "Allemand",
     "FR": "Français",
-    "JP": "Japonais",
-    "IT": "Italien",
-    "ES": "Espagnol"
+    "JP": "Japonais"
   },
   "locale": {
     "en": "English",
@@ -211,7 +209,7 @@
         },
         {
           "heading": "Descriptions des produits",
-          "body": "Les évaluations d’état sont notre appréciation honnête, réalisée à la main selon l’échelle publiée dans la FAQ. Les notes attribuées par PSA, BGS, CGC ou ACE sont les leurs, pas les nôtres ; nous reportons la note portée par la carte."
+          "body": "Les évaluations d’état sont notre appréciation honnête, réalisée à la main selon l’échelle publiée dans la FAQ. Les notes attribuées par PSA, BGS, PCA, CCC ou Collect Aura leur appartiennent et n’engagent pas notre responsabilité ; nous ne garantissons pas qu’une carte obtiendra une note particulière."
         },
         {
           "heading": "Propriété intellectuelle",
@@ -237,7 +235,7 @@
         },
         {
           "heading": "Tarifs",
-          "body": "Forfait de CHF 7.00 en Suisse, gratuit dès CHF 150.00. Les frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.",
+          "body": "Forfait de CHF 9.00 en Suisse. Les cartes sont livrées gratuitement dès CHF 150.00 de commande ; le scellé paie toujours le forfait. Les frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.",
           "placeholder": "Le client confirme les tarifs et ajoute les options suivi et express si elles sont proposées."
         },
         {
@@ -298,7 +296,7 @@
       "lede": "Les arrivages les plus récents. Le scellé part vite — les cartes gradées un peu moins."
     },
     "graded": {
-      "eyebrow": "PSA · BGS · CGC · ACE",
+      "eyebrow": "PSA · BGS · PCA · CCC",
       "title": "Cartes gradées, certificat publié",
       "lede": "Chaque slab que nous mettons en ligne porte son numéro de certificat directement dans l’annonce, et non sur demande. Vérifiez-le dans la base du grader avant de dépenser quoi que ce soit.",
       "cert": "Cert.",
@@ -332,21 +330,20 @@
     "whereToBuy": {
       "eyebrow": "Pas de panier — c’est volontaire",
       "title": "Où acheter",
-      "lede": "Chaque commande est payée sur Ricardo, qui retient l’argent, applique sa propre protection de l’acheteur et publie l’intégralité de notre historique de vendeur. Instagram est l’endroit où les nouveautés apparaissent en premier — repérez-les là, achetez sur Ricardo.",
+      "lede": "Une partie du stock se vend directement sur Instagram, où les nouveautés paraissent en premier. Le reste part sur Ricardo, qui retient le paiement, applique sa propre protection de l’acheteur et publie l’intégralité de notre historique de vendeur.",
       "compare": "Comment l’achat fonctionne concrètement",
       "ricardo": {
-        "expect": "La place de marché suisse — et c’est là que chaque commande est payée. TWINT, achat immédiat ou enchère, et toute la transaction reste en Suisse.",
-        "strength1": "TWINT et moyens de paiement suisses",
-        "strength2": "Paiement retenu jusqu’à confirmation de la livraison",
-        "strength3": "Livraison domestique, sans douane",
-        "strength4": "Annonces aux enchères et achat immédiat"
+        "expect": "La place de marché suisse. Achat immédiat ou enchère, paiement par les moyens suisses que vous utilisez déjà, livraison à domicile ou remise en main propre.",
+        "strength1": "Divers moyens de paiement suisses",
+        "strength2": "Livraison à domicile possible ou remise en main propre",
+        "strength3": "Annonces aux enchères et achat immédiat"
       },
       "instagram": {
-        "expect": "C’est là que les nouveautés sont publiées en premier, souvent avant d’arriver dans la boutique Ricardo. Posez une question ou réservez par DM — le paiement se fait toujours sur Ricardo.",
+        "expect": "C’est là que les nouveautés paraissent en premier, et une bonne partie s’y vend directement. Posez une question sur l’état ou réservez par DM ; le reste part ensuite sur Ricardo.",
         "strength1": "Les arrivages y sont publiés en premier",
         "strength2": "Renseignez-vous sur l’état avant de vous engager",
         "strength3": "Pull rates et ouvertures de nos propres displays",
-        "strength4": "Réservez par DM, payez sur Ricardo"
+        "strength4": "Achetez directement par DM, ou attendez l’annonce Ricardo"
       }
     },
     "instagram": {
@@ -369,13 +366,13 @@
     },
     "eyebrow": "Tout ce qui est en stock",
     "title": "Le catalogue",
-    "lede": "Filtrez par langue de carte, disponibilité et prix. Chaque annonce renvoie directement vers Ricardo.",
+    "lede": "Filtrez par langue, disponibilité et prix. Chaque annonce renvoie directement vers Ricardo.",
     "showResults": "Afficher {{count}} résultat",
     "showResults_other": "Afficher {{count}} résultats",
     "filters": {
       "title": "Filtres",
       "category": "Catégorie",
-      "language": "Langue de la carte",
+      "language": "Langue",
       "availability": "Disponibilité",
       "price": "Prix",
       "maxPrice": "Prix maximum",
@@ -417,7 +414,7 @@
       "dispatch": "Expédié depuis la Suisse sous 2–3 jours ouvrables",
       "packing": "En sleeve, protégé et double emballé"
     },
-    "shippingBody": "Expédié depuis la Suisse sous 2 à 3 jours ouvrables. Forfait CHF 7, gratuit dès CHF 150.\n\nLes frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.\n\n- Les cartes à l’unité partent en sleeve et toploader dans une enveloppe rigide\n- Les slabs gradés sont mis en sleeve et double emballés\n- Les displays scellés reçoivent une protection aux angles dans un carton surdimensionné"
+    "shippingBody": "Expédié depuis la Suisse sous 2 à 3 jours ouvrables. Forfait CHF 9, gratuit dès CHF 150 sur les cartes — le scellé paie toujours le forfait.\n\nLes frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.\n\n- Les cartes partent en sleeve et toploader dans une enveloppe à bulles\n- Les slabs gradés sont mis en sleeve et double emballés\n- Les displays, coffrets et ETB partent dans un carton avec du papier bulle"
   },
   "about": {
     "meta": {
@@ -426,22 +423,22 @@
     },
     "eyebrow": "Par un collectionneur, pour les collectionneurs",
     "title": "Une personne, beaucoup de carton",
-    "lede": "PokéBoost n’est pas un entrepôt. C’est un collectionneur en Suisse qui achète du scellé auprès de la distribution officielle, reprend des collections, vérifie chaque carte à la main et emballe chaque commande personnellement. Cela a des limites et des avantages — cette page est honnête sur les deux.",
+    "lede": "PokéBoost n’est pas un entrepôt. C’est un collectionneur en Suisse qui achète du scellé auprès de la distribution officielle, reprend des collections, vérifie chaque carte à la main et emballe chaque commande personnellement.",
     "origin": {
-      "title": "Tout a commencé avec un classeur",
-      "body1": "Comme pour la plupart des gens dans ce hobby, la collection est venue avant l’activité. Un classeur à la fin des années nonante, une longue pause, puis la découverte en 2020 que les cartes au grenier valaient plus que le grenier.",
-      "body2": "Ont suivi deux années de mauvais achats — payer trop cher au sommet d’une bulle, tomber sur un booster rescellé, comprendre ce qu’une ligne d’impression fait à une note. L’essentiel de ce que PokéBoost fait différemment vient directement de ces erreurs."
+      "title": "Tout a commencé en jouant",
+      "body1": "J’ai commencé à jouer à Pokémon très jeune, vers 2013, et je n’ai jamais vraiment arrêté. La collection est venue avant l’activité, et pendant longtemps il ne s’agissait que de cartes qui me plaisaient.",
+      "body2": "Ce n’est que depuis un an et demi que j’en ai fait une activité lucrative. Les erreurs de ces premières années — payer trop cher, tomber sur un booster rescellé, comprendre ce qu’une ligne d’impression fait à une note — sont exactement ce qui explique la façon dont PokéBoost fonctionne aujourd’hui."
     },
     "sourcing": {
       "title": "D’où vient le stock",
-      "body1": "Le scellé neuf vient de la distribution officielle. C’est la manière la plus difficile d’acheter — les allocations sont limitées et les sets populaires sont épuisés avant même d’être annoncés — mais c’est la seule façon de répondre d’un sceau. Le scellé de sets qui ne sont plus produits est un autre cas : il ne se trouve que sur le marché secondaire, il est donc pesé et inspecté avant sa mise en ligne.",
+      "body1": "Tout vient de la distribution officielle et de collections que nous reprenons — les displays de boosters aussi. Lorsqu’une allocation existe, nous la prenons ; le reste, nous l’achetons à des collectionneurs. Chaque article scellé est contrôlé avant sa mise en ligne.",
       "body2": "Les cartes à l’unité proviennent de displays ouverts sur place, de collections achetées en direct et parfois d’autres collectionneurs que nous connaissons. Chacune est vérifiée avant sa mise en ligne, et si la provenance n’est pas claire, elle n’est pas mise en ligne du tout."
     },
     "founder": {
       "eyebrow": "À qui vous achetez",
       "title": "La personne qui emballe votre commande",
       "body1": "Chaque message adressé à ce site reçoit la réponse de la personne qui a acheté le stock, l’a évalué, l’a mis en ligne et le portera à la poste. Il n’y a ni équipe de support ni file d’attente.",
-      "body2": "L’avantage concret : vous pouvez poser une vraie question et obtenir une vraie réponse — si une carte a des chances de bien grader, si un display scellé vaut la peine d’être conservé, si vous devriez l’acheter tout court. Il nous est arrivé plus d’une fois de dissuader quelqu’un d’acheter.",
+      "body2": "L’avantage concret : vous pouvez poser une vraie question et obtenir une vraie réponse — si une carte a des chances de bien grader, si un display scellé vaut la peine d’être conservé, si vous devriez l’acheter tout court.",
       "body3": "L’inconvénient concret, c’est la capacité. Les réponses arrivent dans la journée les jours ouvrables, pas en quelques minutes, et lors d’une grosse sortie cela peut prendre plus de temps.",
       "signature": "[À COMPLÉTER — nom du propriétaire et une phrase de présentation]"
     },
@@ -450,8 +447,8 @@
       "title": "Quatre engagements",
       "lede": "Ce sont des affirmations vérifiables, pas des slogans. Si nous en manquons une, dites-le-nous.",
       "honest": {
-        "title": "Nous vous dissuaderons d’acheter",
-        "body": "Si un display scellé est trop cher ce mois-ci, ou si une carte brute ne gradera pas comme vous l’espérez, nous le disons avant l’achat plutôt qu’après."
+        "title": "Jamais d’article rescellé",
+        "body": "Nous ne vendons pas d’articles rescellés. Chaque produit scellé est contrôlé avant sa mise en ligne, et si quelque chose ne va pas, il n’est pas mis en vente du tout."
       },
       "condition": {
         "title": "L’état est décrit, pas suggéré",
@@ -478,18 +475,19 @@
     },
     "eyebrow": "Pas de panier — c’est volontaire",
     "title": "Où acheter",
-    "lede": "Ce site est le catalogue. Chaque achat se fait sur notre boutique Ricardo, où la plateforme retient le paiement et où la protection de l’acheteur s’applique.",
+    "lede": "Ce site est le catalogue. Les achats se font sur notre boutique Ricardo, où la plateforme retient le paiement et où la protection de l’acheteur s’applique, ou directement par message sur Instagram.",
     "why": "C’est un choix délibéré et non une limitation. Un petit vendeur indépendant qui vous demande directement vos données de carte est une moins bonne affaire pour vous que le même vendeur opérant sur une place de marché qui retient l’argent, publie tout son historique d’évaluations et vous rembourse si quelque chose tourne mal.",
     "ricardo": {
       "what": "Ricardo est la place de marché suisse — l’équivalent local d’eBay, avec des enchères et de l’achat immédiat. Tout reste en Suisse, ce qui signifie pas de douane, pas de TVA à l’importation et pas d’attente de trois semaines.",
-      "protection": "Ricardo retient le paiement jusqu’à confirmation de la livraison et gère sa propre procédure de litige. Vous pouvez payer avec TWINT, ce que la plupart des acheteurs suisses préfèrent à la saisie de données de carte."
+      "protection": "Ricardo peut retenir le paiement jusqu’à confirmation de la livraison et gère sa propre procédure de litige. Vous pouvez aussi nous demander, via l’application, de payer par TWINT."
     },
     "dispatch": {
       "title": "Ce qui se passe après votre commande",
-      "body": "Les commandes sont préparées, revérifiées une dernière fois par rapport aux photos de l’annonce, puis emballées de la même manière quelle que soit la plateforme d’origine. Les cartes à l’unité partent en sleeve et toploader, scotchées dans une enveloppe rigide. Les slabs gradés sont mis en sleeve et double emballés. Les displays scellés reçoivent une protection aux angles dans un carton d’une taille supérieure, car un angle cogné est la façon la plus rapide de perdre de la valeur.",
+      "body": "Les commandes sont préparées, revérifiées une dernière fois par rapport aux photos de l’annonce, puis emballées de la même manière quel que soit le canal d’origine. Les cartes partent en sleeve et toploader dans une enveloppe à bulles. Les displays, coffrets et ETB partent dans un carton avec du papier bulle.",
       "timeLabel": "Expédition",
       "rateLabel": "Forfait",
-      "freeLabel": "Gratuit dès"
+      "freeLabel": "Gratuit dès (cartes)",
+      "timeValue": "2–3 jours ouvrables"
     },
     "cta": {
       "title": "Où nous trouver",
@@ -497,8 +495,8 @@
       "contact": "Ou posez-nous d’abord une question"
     },
     "instagram": {
-      "what": "Instagram est l’endroit où la boutique vit au quotidien. Les arrivages y sont publiés en premier, souvent un ou deux jours avant d’apparaître dans les annonces Ricardo, avec les ouvertures de nos propres displays.",
-      "protection": "Instagram n’est pas une caisse et nous ne vous demanderons jamais d’y payer. Écrivez-nous pour poser une question sur l’état ou pour réserver, puis finalisez l’achat sur Ricardo, où votre argent est protégé."
+      "what": "Instagram est l’endroit où la boutique vit au quotidien. Les arrivages y sont publiés en premier et une bonne partie s’y vend immédiatement ; le reste part ensuite sur Ricardo. C’est aussi là que se retrouvent les ouvertures de nos propres displays.",
+      "protection": "Vous pouvez acheter directement par message : écrivez-nous pour poser une question sur l’état ou pour réserver, et nous convenons ensemble du paiement et de la remise. Si vous préférez disposer d’une protection de l’acheteur et d’une procédure de litige formelles, attendez l’annonce Ricardo — c’est ce que nous recommandons pour les montants importants."
     }
   },
   "contact": {
@@ -547,12 +545,13 @@
       "title": "Questions fréquentes",
       "lede": "Un coup d’œil avant d’écrire — ce sont les questions les plus courantes.",
       "all": "Lire toute la FAQ"
-    }
+    },
+    "responseTimeValue": "sous 24 heures les jours ouvrables"
   },
   "faq": {
     "meta": {
       "title": "FAQ",
-      "description": "Comment commander sans panier, la livraison et l’emballage, notre échelle d’état, ce que signifient les notes PSA, BGS, CGC et ACE, et comment vérifier un numéro de certificat."
+      "description": "Comment commander sans panier, la livraison et l’emballage, notre échelle d’état, ce que signifient les notes PSA, BGS, PCA, CCC et Collect Aura, et comment vérifier un numéro de certificat."
     },
     "eyebrow": "Avant de demander",
     "title": "Questions fréquentes",
@@ -587,62 +586,64 @@
   },
   "categoryCopy": {
     "displays": {
-      "blurb": "Boîtes de boosters scellées, 36 paquets, directement de la distribution.",
-      "description": "Displays entièrement scellés — 36 boosters, scellés d’usine, jamais rescellés. Disponibles en anglais, allemand, français et japonais selon les tirages. Le display est la façon la plus économique d’ouvrir un set et la plus fiable à conserver scellée.",
+      "blurb": "Boîtes de boosters scellées, 36 paquets. Distribution officielle ou reprises de collections.",
+      "description": "Displays entièrement scellés — 36 boosters, scellés d’usine, jamais rescellés. Ils proviennent de la distribution officielle lorsque nous obtenons une allocation, et de collections que nous reprenons. Disponibles en anglais, allemand, français et japonais selon les tirages.",
       "subs": {
-        "scarlet-violet": "Scarlet & Violet",
-        "sword-shield": "Sword & Shield",
-        "japanese-sets": "Sets japonais",
+        "mega-evolution": "Méga-Évolution",
+        "scarlet-violet": "Écarlate et Violet",
+        "sword-shield": "Épée et Bouclier",
         "vintage": "Vintage & scellé ancien"
       }
     },
     "etbs": {
-      "blurb": "Coffret Dresseur d’Élite avec sleeves, dés et intercalaires. Bien scellé, mieux ouvert.",
-      "description": "Les Coffrets Dresseur d’Élite (ETB) réunissent neuf boosters avec des sleeves, des dés, des compteurs de dégâts et une boîte de rangement. Ils tiennent bien leur valeur scellés et constituent l’entrée en matière la plus accessible si vous construisez plutôt que vous investissez.",
+      "blurb": "Coffret Dresseur d’Élite avec sleeves, dés, intercalaires et une carte promo.",
+      "description": "Les Coffrets Dresseur d’Élite (ETB) réunissent neuf boosters avec des sleeves, des dés, des compteurs de dégâts, des intercalaires et une carte promo, dans une boîte de rangement qui vous resservira. Lorsqu’un coffret a pris un coup, nous le disons et le vendons moins cher plutôt que de ne pas le proposer.",
       "subs": {
-        "standard": "ETB standard",
-        "pokemon-center": "Exclusivités Pokémon Center",
-        "japanese-gift-boxes": "Coffrets japonais"
+        "mega-evolution": "Méga-Évolution",
+        "scarlet-violet": "Écarlate et Violet",
+        "sword-shield": "Épée et Bouclier",
+        "vintage": "Vintage & scellé ancien"
       }
     },
     "boosters": {
-      "blurb": "Paquets à l’unité et lots. Issus de displays scellés, jamais achetés en vrac.",
-      "description": "Boosters à l’unité et lots multi-paquets. Chaque paquet que nous listons provient d’un display que nous avons ouvert nous-mêmes : le poids et le sceau sont donc conformes. Nous n’achetons pas de boosters en vrac à des tiers.",
+      "blurb": "Boosters à l’unité ou en lots. Issus de coffrets et de displays scellés, jamais achetés en vrac.",
+      "description": "Boosters vendus à l’unité ou en lots. Chacun provient d’un coffret ou d’un display scellé que nous avons ouvert nous-mêmes : le poids et le sceau sont donc conformes. Nous n’achetons jamais de boosters en vrac auprès de tiers.",
       "subs": {
-        "single-packs": "Paquets à l’unité",
-        "bundles": "Lots de boosters",
-        "japanese-packs": "Paquets japonais"
+        "mega-evolution": "Méga-Évolution",
+        "scarlet-violet": "Écarlate et Violet",
+        "sword-shield": "Épée et Bouclier",
+        "vintage": "Vintage & scellé ancien"
       }
     },
     "singles": {
       "blurb": "Cartes à l’unité brutes, évaluées à la main selon un barème publié.",
       "description": "Cartes à l’unité brutes, examinées à la loupe et évaluées selon notre propre barème d’état publié avant leur mise en ligne. Chaque carte part en sleeve et en toploader. Si une carte est à la limite entre deux niveaux, nous annonçons le plus bas.",
       "subs": {
-        "chase-alt-art": "Chase & alt art",
-        "ex-v": "Cartes Ex & V",
-        "trainer-gallery": "Trainer gallery",
-        "japanese-singles": "Cartes japonaises"
+        "mega-evolution": "Méga-Évolution",
+        "scarlet-violet": "Écarlate et Violet",
+        "sword-shield": "Épée et Bouclier",
+        "vintage": "Vintage & scellé ancien"
       }
     },
     "graded": {
-      "blurb": "Slabs PSA, BGS, CGC et ACE avec numéros de certificat vérifiables.",
+      "blurb": "Slabs PSA, BGS, PCA, CCC et Collect Aura avec numéros de certificat vérifiables.",
       "description": "Cartes gradées professionnellement sous acrylique scellé. Chaque numéro de certificat listé ici peut être vérifié dans la base de données du grader avant l’achat — nous le publions d’emblée plutôt que sur demande.",
       "subs": {
         "psa": "PSA",
         "bgs": "BGS",
-        "cgc": "CGC",
-        "ace": "ACE",
-        "gem-mint-10": "Gem Mint 10 uniquement"
+        "pca": "PCA",
+        "ccc": "CCC",
+        "collect-aura": "Collect Aura",
+        "other": "Autre"
       }
     },
     "accessories": {
-      "blurb": "Sleeves, toploaders, classeurs et boîtiers acryliques pour le scellé.",
-      "description": "Rangement et protection. Sleeves, toploaders, pochettes semi-rigides, classeurs et vitrines acryliques dimensionnées pour les displays scellés et les ETB. Rien d’exotique — simplement ce que nous utilisons nous-mêmes.",
+      "blurb": "Sleeves, toploaders et protection pour le scellé.",
+      "description": "Rangement et protection. Sleeves, toploaders, pochettes semi-rigides et boîtiers dimensionnés pour les displays scellés et les coffrets. Rien d’exotique — simplement ce que nous utilisons nous-mêmes.",
       "subs": {
         "sleeves": "Sleeves",
-        "toploaders": "Toploaders & pochettes",
-        "binders": "Classeurs",
-        "acrylic-cases": "Boîtiers acryliques"
+        "toploaders": "Toploaders",
+        "sealed-protection": "Protection pour scellé"
       }
     }
   },
@@ -688,8 +689,6 @@
     "english": "Anglais",
     "french": "Français",
     "japanese": "Japonais",
-    "italian": "Italien",
-    "spanish": "Espagnol",
     "factory-sealed": "Scellé d’usine",
     "out-of-print": "Hors production",
     "9-booster-packs-accessories": "9 boosters + accessoires",
@@ -713,16 +712,16 @@
     "magnetic": "Magnétique",
     "50-holders": "50 pochettes",
     "grading-submissions-long-term-storage": "Soumissions au grading, stockage longue durée",
-    "accepted-by-psa-bgs-cgc-and-ace": "Acceptées par PSA, BGS, CGC et ACE"
+    "accepted-by-the-major-grading-companies": "Acceptées par les principales sociétés de grading"
   },
   "faqCopy": {
     "faq-order-1": {
       "question": "Pourquoi ne puis-je pas acheter directement sur ce site ?",
-      "answer": "Parce que vous êtes mieux protégé ainsi.\n\nChaque commande passe par notre boutique Ricardo. Ricardo retient le paiement, applique sa propre protection de l’acheteur et conserve un historique public de nos ventes. Si quelque chose se passe mal, vous avez un tiers de votre côté, et pas seulement notre parole.\n\nCe site est le catalogue et la référence — c’est là que vous voyez ce que nous avons, dans quel état et à quel prix. La transaction, elle, se fait là où elle est le plus sûre."
+      "answer": "Parce que vous êtes mieux protégé ainsi.\n\nLa plupart des commandes passent par notre boutique Ricardo. Ricardo retient le paiement, applique sa propre protection de l’acheteur et conserve un historique public de nos ventes. Si quelque chose se passe mal, vous avez un tiers de votre côté, et pas seulement notre parole.\n\nVous pouvez aussi acheter directement par message sur Instagram, où nous convenons ensemble du paiement et de la remise. C’est plus rapide et cela convient bien aux petits articles, mais sans la procédure de litige d’une plateforme — pour les montants importants, Ricardo reste la meilleure voie.\n\nCe site est le catalogue et la référence : c’est là que vous voyez ce que nous avons, dans quel état et à quel prix."
     },
     "faq-order-2": {
       "question": "Où est-ce que j’achète concrètement — Ricardo ou Instagram ?",
-      "answer": "Sur Ricardo. C’est là que se trouvent les annonces, que vous payez et que la protection de l’acheteur s’applique.\n\nInstagram est l’endroit où les nouveautés sont publiées en premier, souvent un ou deux jours avant d’arriver dans la boutique. Vous pouvez y poser une question sur l’état ou réserver un article par DM — mais le paiement se fait toujours sur Ricardo, parce que c’est ce qui vous protège.\n\nDonc : suivez-nous sur Instagram pour voir les nouveautés en premier, achetez sur Ricardo."
+      "answer": "Les deux, et cela dépend de ce que vous achetez.\n\nLes nouveautés paraissent d’abord sur Instagram, et une bonne partie s’y vend directement. Posez une question sur l’état ou réservez par DM, et nous convenons ensemble du paiement et de la remise.\n\nCe qui reste disponible part ensuite sur Ricardo, où la plateforme retient votre argent et où la protection de l’acheteur s’applique. Pour les montants importants, c’est la voie que nous recommandons."
     },
     "faq-order-3": {
       "question": "L’article que je veux est épuisé. Pouvez-vous le trouver ?",
@@ -738,7 +737,7 @@
     },
     "faq-ship-2": {
       "question": "Combien coûte la livraison ?",
-      "answer": "Forfait de CHF 7 en Suisse, gratuit dès CHF 150 de commande.\n\nLes frais de port sont facturés et encaissés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation."
+      "answer": "Forfait de CHF 9 en Suisse.\n\nLes cartes sont livrées gratuitement dès CHF 150 de commande. Le scellé paie toujours le forfait, car expédier un display en sécurité coûte réellement quelque chose et nous préférons le facturer plutôt que de le noyer dans le prix.\n\nLes frais de port sont facturés et encaissés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation."
     },
     "faq-ship-3": {
       "question": "Livrez-vous en dehors de la Suisse ?",
@@ -746,15 +745,15 @@
     },
     "faq-ship-4": {
       "question": "Comment tout est-il emballé ?",
-      "answer": "Les cartes à l’unité partent en sleeve, dans un toploader, scotché à l’intérieur d’une enveloppe rigide. Les slabs gradés partent en sleeve et en double carton.\n\nLes displays scellés et les ETB sont emballés avec une protection aux angles dans un carton d’une taille au-dessus, parce qu’un coin abîmé pendant le transport est de loin la façon la plus courante pour du scellé de perdre de la valeur."
+      "answer": "Les cartes partent en sleeve et toploader, dans une enveloppe à bulles. Les slabs gradés sont mis en sleeve et double emballés.\n\nLes displays, coffrets et ETB partent dans un carton avec du papier bulle, car un angle cogné pendant le transport est de loin la façon la plus courante pour du scellé de perdre de la valeur."
     },
     "faq-cond-1": {
       "question": "Comment évaluez-vous les cartes brutes ?",
       "answer": "À la main, à la loupe et sous lumière rasante, selon un barème publié :\n\n- **Mint** — aucun blanchiment sur les bords, coins nets, surface propre, centrage proche de 50/50.\n- **Near Mint** — au plus un ou deux défauts mineurs, visibles seulement à la loupe ou sous lumière rasante.\n- **Excellent** — usure légère des bords ou marques de surface visibles à l’œil nu.\n- **Played** — usure évidente. Nous en mettons rarement en vente.\n\nLorsqu’une carte se situe entre deux niveaux, nous annonçons le plus bas. Tout défaut précis est nommé dans la description et photographié en gros plan, pour que vous puissiez juger par vous-même plutôt que nous croire sur parole."
     },
     "faq-cond-2": {
-      "question": "Que signifient concrètement PSA, BGS, CGC et ACE ?",
-      "answer": "Ce sont quatre sociétés de grading indépendantes. Chacune scelle la carte dans un boîtier acrylique avec une étiquette imprimée et un numéro de certificat consultable dans sa propre base de données.\n\nElles ne sont pas équivalentes entre elles :\n\n- **PSA 10 (Gem Mint)** — le grade le plus liquide du marché. Meilleure revente, plus gros volume de soumissions.\n- **BGS 9.5 (Gem Mint)** — accompagné de quatre sous-notes. Un BGS 10 « black label » exige des 10 sur les quatre et reste très rare.\n- **CGC 10 (Pristine)** — exige également des 10 sur toutes les sous-notes, c’est donc plus strict qu’un PSA 10 malgré le même chiffre.\n- **ACE 10** — gradée en Europe, donc pas d’envoi transatlantique ni de douane sur la soumission.\n\nUn grade est une opinion, pas un fait. Deux graders peuvent être en désaccord sur la même carte."
+      "question": "Que signifient concrètement PSA, BGS, PCA, CCC et Collect Aura ?",
+      "answer": "Ce sont des sociétés de grading indépendantes. Chacune scelle la carte dans un boîtier acrylique avec une étiquette imprimée et un numéro de certificat consultable dans sa propre base de données.\n\nElles ne sont pas équivalentes entre elles :\n\n- **PSA 10 (Gem Mint)** — le grade le plus liquide du marché. Meilleure revente et plus gros volume de soumissions, mais la soumission traverse l’Atlantique.\n- **BGS 9.5 (Gem Mint)** — accompagné de quatre sous-notes. Un BGS 10 « black label » exige des 10 sur les quatre et reste très rare.\n- **PCA, CCC et Collect Aura** — des graders européens. Pas d’envoi transatlantique ni de douane sur la soumission, ce qui explique leur usage croissant ici pour les cartes de valeur moyenne.\n\nUn grade est une opinion, pas un fait. Deux graders peuvent être en désaccord sur la même carte, et une même carte peut revenir différemment d’une seconde soumission."
     },
     "faq-cond-3": {
       "question": "Un 10 vaut-il le surcoût par rapport à un 9 ?",
@@ -766,15 +765,15 @@
     },
     "faq-auth-1": {
       "question": "D’où vient votre stock ?",
-      "answer": "De la distribution officielle et du marché secondaire — et l’annonce vous dit toujours de quoi il s’agit.\n\nLe scellé neuf vient de la distribution officielle chaque fois que nous obtenons une allocation. C’est la version que nous pouvons défendre le plus fermement, parce qu’elle n’est passée entre les mains de personne d’autre.\n\nNous proposons aussi de l’occasion : collections rachetées en direct, cartes à l’unité issues de displays que nous avons ouverts nous-mêmes, et du scellé de sets qui ne sont plus produits et qui ne peut venir que du marché secondaire. Ces articles sont vérifiés plus soigneusement, pas moins — le scellé ancien en particulier est pesé et inspecté avant d’être mis en ligne, parce que le matériel de rescellage coûte peu et que le résultat est convaincant.\n\nSi la provenance n’est pas claire, l’article n’est pas mis en ligne du tout."
+      "answer": "De la distribution officielle et de collections que nous reprenons — et l’annonce vous dit toujours de quoi il s’agit.\n\nLe scellé neuf vient de la distribution officielle chaque fois que nous obtenons une allocation. C’est la version que nous pouvons défendre le plus fermement, parce qu’elle n’est passée entre les mains de personne d’autre.\n\nLe reste est repris : collections achetées en direct, cartes à l’unité issues de displays que nous avons ouverts nous-mêmes, et scellé de sets qui ne sont plus produits et qui ne peut venir que du marché secondaire — displays de boosters compris. Ces articles sont contrôlés plus soigneusement, pas moins. Nous ne vendons pas d’articles rescellés.\n\nSi la provenance n’est pas claire, l’article n’est pas mis en ligne du tout."
     },
     "faq-auth-2": {
       "question": "Vendez-vous des boosters à l’unité ?",
-      "answer": "Uniquement des boosters issus de displays que nous avons ouverts nous-mêmes.\n\nNous n’achetons jamais de boosters à l’unité à des tiers. Les paquets pesés et rescellés sont un problème réel et répandu, et il n’existe aucun moyen fiable de vérifier un booster dont on n’a pas ouvert le display soi-même. Si vous voyez des boosters à l’unité vendus bon marché quelque part, c’est la raison."
+      "answer": "Uniquement des boosters issus de coffrets ou de displays scellés que nous avons ouverts nous-mêmes.\n\nNous n’achetons jamais de boosters en vrac auprès de tiers. Les paquets pesés et rescellés sont un problème réel et répandu, et il n’existe aucun moyen fiable de vérifier un booster dont on n’a pas ouvert le display soi-même. Si vous voyez des boosters à l’unité vendus bon marché quelque part, c’est la raison."
     },
     "faq-auth-3": {
       "question": "Comment vérifier une carte gradée avant d’acheter ?",
-      "answer": "Prenez le numéro de certificat indiqué dans l’annonce et saisissez-le dans l’outil de recherche de la société de grading :\n\n- PSA — psacard.com/cert\n- BGS — beckett.com/grading/card-lookup\n- CGC — cgccards.com/certlookup\n- ACE — acegrading.com\n\nVous y verrez la carte, le grade et la date du grading. Si l’un de ces éléments ne correspond pas à l’annonce, n’achetez pas — ni chez nous, ni ailleurs.\n\nNous publions les numéros de certificat directement dans l’annonce plutôt que sur demande, précisément pour que vous puissiez vérifier avant de vous engager."
+      "answer": "Prenez le numéro de certificat indiqué dans l’annonce et saisissez-le dans l’outil de recherche de la société de grading :\n\n- PSA — psacard.com/cert\n- BGS — beckett.com/grading/card-lookup\n\n[PLACEHOLDER — client to supply the cert lookup addresses for PCA, CCC and Collect Aura.]\n\nVous y verrez la carte, le grade et la date du grading. Si l’un de ces éléments ne correspond pas à l’annonce, n’achetez pas — ni chez nous, ni ailleurs.\n\nNous publions les numéros de certificat directement dans l’annonce plutôt que sur demande, précisément pour que vous puissiez vérifier avant de vous engager."
     },
     "faq-ret-1": {
       "question": "Et si l’article ne correspond pas à la description ?",
@@ -880,16 +879,6 @@
       "shortDescription": "Near Mint. Tirage français, peu courant hors de Romandie.",
       "description": "Gardevoir ex Special Illustration Rare française, issue de Paradox Rift.\n\nVérifiée à la loupe selon notre barème d’état publié avant la mise en ligne. Expédiée en sleeve, dans un toploader, à l’intérieur d’une enveloppe rigide.\n\n**Notre évaluation de l’état :** Near Mint. Usure légère du bord supérieur au verso. Recto propre."
     },
-    "p-019": {
-      "name": "Mew ex Full Art (SV03.5) — Italien",
-      "shortDescription": "Vendue. Tirage italien — nous pouvons en trouver un autre sur demande.",
-      "description": "Mew ex Full Art italienne, issue du set 151.\n\nCelle-ci est vendue. Les tirages italiens sont réduits et nous n’en stockons pas régulièrement, mais nous pouvons généralement trouver une carte précise en deux à trois semaines — utilisez le lien de demande et indiquez-nous l’état recherché."
-    },
-    "p-020": {
-      "name": "Iron Valiant ex Full Art (SV05) — Espagnol",
-      "shortDescription": "Near Mint. Tirage espagnol, rarement en stock en Suisse.",
-      "description": "Iron Valiant ex Full Art espagnole, issue de Temporal Forces.\n\nVérifiée à la loupe selon notre barème d’état publié avant la mise en ligne. Expédiée en sleeve, dans un toploader, à l’intérieur d’une enveloppe rigide.\n\n**Notre évaluation de l’état :** Near Mint, aucun défaut notable."
-    },
     "p-021": {
       "name": "Charizard ex Special Illustration Rare (SV03) — PSA 10",
       "shortDescription": "PSA Gem Mint 10. Certificat vérifiable dans le population report de PSA.",
@@ -901,14 +890,14 @@
       "description": "Umbreon VMAX alternate art, gradée BGS 9.5 Gem Mint.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\n**Sous-notes :** Centrage 10, Coins 10, Bords 9.5, Surface 9. C’est la sous-note de surface qui l’a privée du black label — une unique ligne d’impression est visible sous lumière directe, photographiée sur l’image de détail."
     },
     "p-023": {
-      "name": "Pikachu ex Alternate Art (SV08) — CGC 10",
-      "shortDescription": "CGC Pristine 10. Tirage japonais, certificat vérifiable.",
-      "description": "Pikachu ex alternate art japonaise, gradée CGC 10 Pristine.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\nLe Pristine 10 de CGC exige des 10 sur les quatre sous-notes, ce qui est plus strict qu’un PSA 10 — bon à savoir quand vous comparez les prix d’un grader à l’autre."
+      "name": "Pikachu ex Alternate Art (SV08) — PCA 10",
+      "shortDescription": "PCA 10. Tirage japonais, certificat vérifiable.",
+      "description": "Pikachu ex alternate art japonaise, gradée PCA 10.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\nPCA grade en Europe : la soumission ne traverse jamais l’Atlantique et ne passe jamais la douane. Leur note maximale est plus exigeante qu’il n’y paraît — bon à savoir quand vous comparez les prix d’un grader à l’autre."
     },
     "p-024": {
-      "name": "Gardevoir ex Special Illustration Rare (SV04) — ACE 10",
-      "shortDescription": "ACE 10 Gem Mint. Tirage allemand, gradée en Europe.",
-      "description": "Gardevoir ex Special Illustration Rare allemande, gradée ACE 10 Gem Mint.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\nACE grade en Europe, ce qui évite l’envoi transatlantique et toute exposition douanière sur la soumission — l’une des raisons pour lesquelles les collectionneurs européens y recourent de plus en plus pour les cartes de valeur moyenne."
+      "name": "Gardevoir ex Special Illustration Rare (SV04) — CCC 10",
+      "shortDescription": "CCC 10 Gem Mint. Tirage allemand, gradée en Europe.",
+      "description": "Gardevoir ex Special Illustration Rare allemande, gradée CCC 10 Gem Mint.\n\nLe numéro de certification ci-dessus peut être vérifié dans la base de données du grader avant l’achat. Le slab est expédié dans une pochette de protection, en double carton.\n\nCCC grade en Europe, ce qui évite l’envoi transatlantique et toute exposition douanière sur la soumission — l’une des raisons pour lesquelles les collectionneurs européens y recourent de plus en plus pour les cartes de valeur moyenne."
     },
     "p-025": {
       "name": "Mew ex Full Art (SV03.5) — PSA 9",
@@ -928,7 +917,7 @@
     "p-028": {
       "name": "Pochettes semi-rigides, pack de 50",
       "shortDescription": "Les pochettes que toutes les sociétés de grading exigent pour la soumission.",
-      "description": "Pochettes semi-rigides, 50 par pack.\n\nCe sont celles que PSA, BGS et CGC demandent tous pour soumettre des cartes — les toploaders rigides sont explicitement refusés à la soumission. Si vous comptez faire grader quoi que ce soit, achetez celles-ci plutôt que des toploaders."
+      "description": "Pochettes semi-rigides, 50 par pack.\n\nCe sont celles que les sociétés de grading demandent pour soumettre des cartes — les toploaders rigides sont explicitement refusés à la soumission. Si vous comptez faire grader quoi que ce soit, achetez celles-ci plutôt que des toploaders."
     }
   }
 }

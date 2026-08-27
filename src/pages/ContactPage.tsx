@@ -138,7 +138,7 @@ export default function ContactPage() {
                 <Icon name="check" className="text-ok mx-auto h-8 w-8" strokeWidth={2} />
                 <h2 className="text-display-m text-bone mt-4">{t('contact.success.title')}</h2>
                 <p className="text-body text-mute mx-auto mt-3 max-w-md">
-                  {t('contact.success.body', { time: site.contact.responseTime })}
+                  {t('contact.success.body', { time: t('contact.responseTimeValue') })}
                 </p>
                 <Button variant="ghost" className="mt-6" onClick={() => setStatus('idle')}>
                   {t('contact.success.again')}
@@ -265,7 +265,7 @@ export default function ContactPage() {
                     {status === 'submitting' ? t('common.loading') : t('actions.sendMessage')}
                   </Button>
                   <p className="text-mono-s text-faint font-mono uppercase">
-                    {t('contact.responseTime', { time: site.contact.responseTime })}
+                    {t('contact.responseTime', { time: t('contact.responseTimeValue') })}
                   </p>
                 </div>
               </form>
@@ -311,7 +311,7 @@ export default function ContactPage() {
                   <dt className="text-mono-s text-mute font-mono uppercase">
                     {t('contact.details.response')}
                   </dt>
-                  <dd className="text-body-s text-bone mt-1">{site.contact.responseTime}</dd>
+                  <dd className="text-body-s text-bone mt-1">{t('contact.responseTimeValue')}</dd>
                 </div>
               </dl>
             </div>

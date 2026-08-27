@@ -31,12 +31,11 @@ reachable from every route. All fields live in `src/data/site.ts` under
 |---|---|---|
 | `legalName` | site.ts:16 | client to supply registered legal name |
 | `url` | site.ts:22 | client to confirm final domain |
-| `email` | site.ts:43 | — |
 | `phone` | site.ts:44 | — |
-| `street` | site.ts:48 | — |
-| `postalCode` | site.ts:49 | — |
-| `city` | site.ts:50 | — |
-| `canton` | site.ts:51 | — |
+| `street` | site.ts:53 | — |
+| `postalCode` | site.ts:54 | — |
+| `city` | site.ts:55 | — |
+| `canton` | site.ts:56 | — |
 | `impressum.legalName` | site.ts | [PLACEHOLDER — registered legal name] |
 | `impressum.legalForm` | site.ts | [PLACEHOLDER — e.g. Einzelunternehmen / GmbH] |
 | `impressum.representative` | site.ts | [PLACEHOLDER — name of owner or managing director] |
@@ -65,13 +64,13 @@ Musterstrasse 1 on +41 00 000 00 00.
 
 ## Photography
 
-**61 images needed.** The full brief — what each shot should
+**58 images needed.** The full brief — what each shot should
 show, at what size — is in `public/images/README.md`, which is also generated
 and is the file to send to whoever is taking the photographs.
 
 Breakdown by page:
 
-- product: 56
+- product: 53
 - home: 2
 - where-to-buy: 2
 - global: 1
@@ -140,9 +139,10 @@ All four legal pages are set to `noindex` while they are drafts. Flip
 
 ### FAQ answers
 
-2 answer(s) in `src/data/faqs.ts` need a decision from you:
+3 answer(s) in `src/data/faqs.ts` need a decision from you:
 
 - **Can you submit cards for grading on my behalf?** — [PLACEHOLDER — client to confirm whether a grading submission service is offered, and on what terms.]
+- **How do I verify a graded card before buying?** — [PLACEHOLDER — client to supply the cert lookup addresses for PCA, CCC and Collect Aura.]
 - **Can I return something I simply changed my mind about?** — [PLACEHOLDER — client to confirm the returns window and conditions.]
 
 ### About page
@@ -158,7 +158,7 @@ against the rest of it.
 
 ### Product catalogue
 
-`src/data/products.ts` holds 28 products across all six categories. They are
+`src/data/products.ts` holds 26 products across all six categories. They are
 realistic in shape — real set codes, plausible prices, correctly formatted cert
 numbers — but **none of them are real listings**. Every one needs to be replaced
 with or confirmed against your actual stock before launch.
@@ -170,7 +170,7 @@ company database, so a number that does not resolve is worse than no number.
 
 ## Translation
 
-Each locale file holds **600 strings**, including the product and
+Each locale file holds **593 strings**, including the product and
 FAQ copy, which is translated as well as the interface.
 
 **French is the default.** It is bundled with the site and is what a visitor
@@ -179,9 +179,9 @@ load on demand.
 
 | Locale | Status |
 |---|---|
-| `fr` | ✅ default, translated — 600 strings |
-| `de` | ✅ translated — 600 strings |
-| `en` | ✅ translated — 600 strings |
+| `fr` | ✅ default, translated — 593 strings |
+| `de` | ✅ translated — 593 strings |
+| `en` | ✅ translated — 593 strings |
 
 All locales are translated. Two things worth knowing if you edit them:
 

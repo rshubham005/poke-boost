@@ -136,7 +136,7 @@ export default function WhereToBuyPage() {
                   {t('whereToBuy.dispatch.timeLabel')}
                 </dt>
                 <dd className="text-mono-m text-bone mt-1 font-mono">
-                  {site.shipping.dispatchTime}
+                  {t('whereToBuy.dispatch.timeValue')}
                 </dd>
               </div>
               <div>

@@ -74,14 +74,14 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-displays',
     sortOrder: 1,
     subcategories: [
+      { id: 'mega-evolution', label: 'Mega Evolution', setCodes: ['M02', 'M01'] },
       {
         id: 'scarlet-violet',
         label: 'Scarlet & Violet',
         setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
       },
       { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
-      { id: 'japanese-sets', label: 'Japanese sets', setCodes: ['M02', 'SV9a'] },
-      { id: 'vintage', label: 'Older & sealed vintage' },
+      { id: 'vintage', label: 'Vintage & sealed older' },
     ],
   },
   {
@@ -94,9 +94,14 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-etbs',
     sortOrder: 2,
     subcategories: [
-      { id: 'standard', label: 'Standard ETBs' },
-      { id: 'pokemon-center', label: 'Pokémon Center exclusives' },
-      { id: 'japanese-gift-boxes', label: 'Japanese gift boxes' },
+      { id: 'mega-evolution', label: 'Mega Evolution', setCodes: ['M02', 'M01'] },
+      {
+        id: 'scarlet-violet',
+        label: 'Scarlet & Violet',
+        setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
+      },
+      { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
+      { id: 'vintage', label: 'Vintage & sealed older' },
     ],
   },
   {
@@ -109,9 +114,14 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-boosters',
     sortOrder: 3,
     subcategories: [
-      { id: 'single-packs', label: 'Single packs' },
-      { id: 'bundles', label: 'Booster bundles' },
-      { id: 'japanese-packs', label: 'Japanese packs' },
+      { id: 'mega-evolution', label: 'Mega Evolution', setCodes: ['M02', 'M01'] },
+      {
+        id: 'scarlet-violet',
+        label: 'Scarlet & Violet',
+        setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
+      },
+      { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
+      { id: 'vintage', label: 'Vintage & sealed older' },
     ],
   },
   {
@@ -124,10 +134,14 @@ export const categories: Category[] = [
     tileImageSlot: 'home-category-singles',
     sortOrder: 4,
     subcategories: [
-      { id: 'chase-alt-art', label: 'Chase & alt art' },
-      { id: 'ex-v', label: 'Ex & V cards' },
-      { id: 'trainer-gallery', label: 'Trainer gallery' },
-      { id: 'japanese-singles', label: 'Japanese singles' },
+      { id: 'mega-evolution', label: 'Mega Evolution', setCodes: ['M02', 'M01'] },
+      {
+        id: 'scarlet-violet',
+        label: 'Scarlet & Violet',
+        setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
+      },
+      { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
+      { id: 'vintage', label: 'Vintage & sealed older' },
     ],
   },
   {
@@ -142,9 +156,10 @@ export const categories: Category[] = [
     subcategories: [
       { id: 'psa', label: 'PSA' },
       { id: 'bgs', label: 'BGS' },
-      { id: 'cgc', label: 'CGC' },
-      { id: 'ace', label: 'ACE' },
-      { id: 'gem-mint-10', label: 'Gem Mint 10 only' },
+      { id: 'pca', label: 'PCA' },
+      { id: 'ccc', label: 'CCC' },
+      { id: 'collect-aura', label: 'Collect Aura' },
+      { id: 'other', label: 'Other' },
     ],
   },
   {
@@ -158,9 +173,8 @@ export const categories: Category[] = [
     sortOrder: 6,
     subcategories: [
       { id: 'sleeves', label: 'Sleeves' },
-      { id: 'toploaders', label: 'Toploaders & holders' },
-      { id: 'binders', label: 'Binders' },
-      { id: 'acrylic-cases', label: 'Acrylic cases' },
+      { id: 'toploaders', label: 'Toploaders' },
+      { id: 'sealed-protection', label: 'Sealed protection' },
     ],
   },
 ];

@@ -19,11 +19,24 @@ import type { CategorySlug } from './categories';
  * available, and a stale number here would be worse than no number.
  */
 
-export type CardLanguage = 'EN' | 'DE' | 'FR' | 'JP' | 'IT' | 'ES';
+/**
+ * Card languages the shop stocks.
+ *
+ * Italian and Spanish were removed at the client's request — they are not
+ * sourced, so offering them as a filter promised stock that does not exist.
+ */
+export type CardLanguage = 'EN' | 'DE' | 'FR' | 'JP';
 
 export type Availability = 'in-stock' | 'low-stock' | 'sold-out' | 'pre-order' | 'restocking';
 
-export type GradingCompany = 'PSA' | 'BGS' | 'CGC' | 'ACE';
+/**
+ * Graders the shop works with. PCA, CCC and Collect Aura grade in Europe,
+ * which is why they matter here more than CGC and ACE did.
+ *
+ * 'Other' is the escape hatch for a slab from a grader not listed; the label
+ * is translated through `categoryCopy.graded.subs.other`.
+ */
+export type GradingCompany = 'PSA' | 'BGS' | 'PCA' | 'CCC' | 'Collect Aura' | 'Other';
 
 export interface Grading {
   company: GradingCompany;
@@ -86,7 +99,7 @@ const SLAB_NOTE =
   'The certification number above can be verified on the grader’s own population database before you buy. The slab ships in a protective sleeve inside a double-boxed mailer.';
 
 /* ==================================================================== *
- * CATALOGUE — 28 products across six categories.
+ * CATALOGUE — 26 products across six categories.
  *
  * Placeholder data. Prices, set codes and cert numbers are realistic in shape
  * but are NOT real listings — every entry must be replaced or confirmed by the
@@ -614,58 +627,6 @@ ${SINGLE_NOTE}
     ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-11',
   },
-  {
-    id: 'p-019',
-    slug: 'mew-ex-full-art-sv035-it',
-    name: 'Mew ex Full Art (SV03.5) — Italian',
-    category: 'singles',
-    setName: '151',
-    setCode: 'SV03.5',
-    language: 'IT',
-    priceCHF: 68,
-    availability: 'sold-out',
-    imageSlots: ['product-p-019-main'],
-    shortDescription: 'Sold. Italian print — we can source another on request.',
-    description: `Italian Full Art Mew ex from the 151 set.
-
-This one has sold. Italian print runs are small and we do not stock them regularly, but we can usually source a specific card within two to three weeks — use the enquiry link and tell us the condition you are after.`,
-    specs: {
-      Condition: 'Near Mint',
-      Language: 'Italian',
-      'Set code': 'SV03.5',
-      Rarity: 'Full Art',
-      Graded: 'No — raw',
-    },
-    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
-    addedAt: '2026-05-30',
-  },
-  {
-    id: 'p-020',
-    slug: 'iron-valiant-ex-full-art-sv05-es',
-    name: 'Iron Valiant ex Full Art (SV05) — Spanish',
-    category: 'singles',
-    setName: 'Temporal Forces',
-    setCode: 'SV05',
-    language: 'ES',
-    priceCHF: 39,
-    availability: 'in-stock',
-    imageSlots: ['product-p-020-main', 'product-p-020-back'],
-    shortDescription: 'Near Mint. Spanish print, rarely stocked in Switzerland.',
-    description: `Spanish Full Art Iron Valiant ex from Temporal Forces.
-
-${SINGLE_NOTE}
-
-**Our condition assessment:** Near Mint, no notable flaws.`,
-    specs: {
-      Condition: 'Near Mint',
-      Language: 'Spanish',
-      'Set code': 'SV05',
-      Rarity: 'Full Art',
-      Graded: 'No — raw',
-    },
-    ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
-    addedAt: '2026-07-02',
-  },
 
   /* ---------------------------------------------------------------- *
    * GRADED CARDS — the slab treatment lives here
@@ -736,8 +697,8 @@ ${SLAB_NOTE}
   },
   {
     id: 'p-023',
-    slug: 'cgc-10-pikachu-ex-alt-art-sv08-jp',
-    name: 'Pikachu ex Alternate Art (SV08) — CGC 10',
+    slug: 'pca-10-pikachu-ex-alt-art-sv08-jp',
+    name: 'Pikachu ex Alternate Art (SV08) — PCA 10',
     category: 'graded',
     setName: 'Surging Sparks',
     setCode: 'SV08',
@@ -746,27 +707,27 @@ ${SLAB_NOTE}
     availability: 'in-stock',
     featured: true,
     imageSlots: ['product-p-023-main', 'product-p-023-back', 'product-p-023-label'],
-    shortDescription: 'CGC Pristine 10. Japanese print, verifiable cert.',
-    description: `Japanese alternate art Pikachu ex, graded CGC 10 Pristine.
+    shortDescription: 'PCA 10. Japanese print, verifiable cert.',
+    description: `Japanese alternate art Pikachu ex, graded PCA 10.
 
 ${SLAB_NOTE}
 
-CGC's Pristine 10 requires 10s across all four subgrades, which is a stricter bar than a PSA 10 — worth knowing when you compare prices across graders.`,
+PCA grades in Europe, so a submission never crosses the Atlantic and never picks up customs. Their top grade is a stricter bar than it looks — worth knowing when you compare prices across graders.`,
     specs: {
-      Grader: 'CGC',
-      Grade: '10 — Pristine',
+      Grader: 'PCA',
+      Grade: '10',
       Language: 'Japanese',
       'Set code': 'SV08',
       'Slab condition': 'Case-fresh',
     },
-    grading: { company: 'CGC', grade: '10', certNumber: '4921668003' },
+    grading: { company: 'PCA', grade: '10', certNumber: '4921668003' },
     ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-08-09',
   },
   {
     id: 'p-024',
-    slug: 'ace-10-gardevoir-ex-special-illustration-sv04-de',
-    name: 'Gardevoir ex Special Illustration Rare (SV04) — ACE 10',
+    slug: 'ccc-10-gardevoir-ex-special-illustration-sv04-de',
+    name: 'Gardevoir ex Special Illustration Rare (SV04) — CCC 10',
     category: 'graded',
     setName: 'Paradox Rift',
     setCode: 'SV04',
@@ -775,20 +736,20 @@ CGC's Pristine 10 requires 10s across all four subgrades, which is a stricter ba
     availability: 'low-stock',
     featured: true,
     imageSlots: ['product-p-024-main', 'product-p-024-back', 'product-p-024-label'],
-    shortDescription: 'ACE 10 Gem Mint. German print, graded in Europe.',
-    description: `German Special Illustration Rare Gardevoir ex, graded ACE 10 Gem Mint.
+    shortDescription: 'CCC 10 Gem Mint. German print, graded in Europe.',
+    description: `German Special Illustration Rare Gardevoir ex, graded CCC 10 Gem Mint.
 
 ${SLAB_NOTE}
 
-ACE grades in Europe, which means no transatlantic shipping and no customs exposure on the submission — one reason European collectors increasingly use them for mid-value cards.`,
+CCC grades in Europe, which means no transatlantic shipping and no customs exposure on the submission — one reason European collectors increasingly use them for mid-value cards.`,
     specs: {
-      Grader: 'ACE',
+      Grader: 'CCC',
       Grade: '10 — Gem Mint',
       Language: 'German',
       'Set code': 'SV04',
       'Graded in': 'Europe',
     },
-    grading: { company: 'ACE', grade: '10', certNumber: 'ACE-2291845' },
+    grading: { company: 'CCC', grade: '10', certNumber: 'CCC-2291845' },
     ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-07-16',
   },
@@ -878,11 +839,11 @@ Magnetic closure, 4mm walls. If you are holding sealed product as an investment,
     shortDescription: 'The holders every grading company asks you to submit in.',
     description: `Semi-rigid card holders, 50 per pack.
 
-These are what PSA, BGS and CGC all ask you to submit cards in — rigid toploaders are explicitly not accepted for submission. If you are planning to grade anything, buy these rather than toploaders.`,
+These are what the grading companies ask you to submit cards in — rigid toploaders are explicitly not accepted for submission. If you are planning to grade anything, buy these rather than toploaders.`,
     specs: {
       Quantity: '50 holders',
       Use: 'Grading submissions, long-term storage',
-      Note: 'Accepted by PSA, BGS, CGC and ACE',
+      Note: 'Accepted by the major grading companies',
     },
     ricardoUrl: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
     addedAt: '2026-06-05',
@@ -927,7 +888,7 @@ export const gradedSpotlight = products
   .slice(0, 4);
 
 /** Every card language actually present in the catalogue, in display order. */
-export const LANGUAGE_ORDER: CardLanguage[] = ['EN', 'DE', 'FR', 'JP', 'IT', 'ES'];
+export const LANGUAGE_ORDER: CardLanguage[] = ['EN', 'DE', 'FR', 'JP'];
 
 export const availableLanguages: CardLanguage[] = LANGUAGE_ORDER.filter((language) =>
   products.some((product) => product.language === language),

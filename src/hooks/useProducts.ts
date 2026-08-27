@@ -45,7 +45,7 @@ const PARAM = {
   sort: 'sort',
 } as const;
 
-const LANGUAGES: CardLanguage[] = ['EN', 'DE', 'FR', 'JP', 'IT', 'ES'];
+const LANGUAGES: CardLanguage[] = ['EN', 'DE', 'FR', 'JP'];
 const AVAILABILITY: Availability[] = [
   'in-stock',
   'low-stock',

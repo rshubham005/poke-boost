@@ -40,9 +40,14 @@ export const site = {
   },
 
   contact: {
-    email: 'hello@pokeboost.ch', // PLACEHOLDER
+    email: 'contact@pokeboost.ch',
     phone: '+41 00 000 00 00', // PLACEHOLDER
-    /** Shown on the contact page as an expectation, not a promise. */
+    /**
+     * Shown on the contact page as an expectation, not a promise.
+     *
+     * NOT rendered directly — the UI reads `contact.responseTimeValue` from the
+     * locale files. This was leaking English onto the French page.
+     */
     responseTime: 'within 24 hours on working days',
     address: {
       street: 'Musterstrasse 1', // PLACEHOLDER
@@ -61,10 +66,11 @@ export const site = {
    * protection, and every product-level call to action resolves to it. There is
    * still no cart and no checkout on this site.
    *
-   * Instagram sits beside it as a discovery channel, not a second checkout —
-   * new stock is posted there first and buyers can ask by DM. The copy must
-   * never imply you can pay through it; `kind` is what components branch on so
-   * that distinction cannot quietly get lost.
+   * Instagram sits beside it as a sales channel in its own right: stock is
+   * posted there first and a lot of it sells by DM, with whatever is left going
+   * up on Ricardo. It still cannot take a payment by itself, so `kind` stays
+   * 'social' — that is what keeps the primary CTA and the buyer-protection
+   * copy pointed at Ricardo.
    *
    * Cardmarket was removed at the client's request (review notes, Aug 2026).
    * If it ever comes back it belongs here as a second `kind: 'storefront'`
@@ -77,11 +83,10 @@ export const site = {
       url: 'https://www.ricardo.ch/fr/shop/PokeBoost/offers/',
       /** One line on what a buyer should expect on this platform. */
       expect:
-        'Switzerland’s own marketplace, and where every order is paid for. TWINT, buy now or bid, and the whole transaction stays domestic.',
+        'Switzerland’s own marketplace. Buy now or bid, pay by the Swiss methods you already use, and have it delivered or hand it over in person.',
       strengths: [
-        'TWINT and Swiss payment methods',
-        'Payment held until delivery is confirmed',
-        'Domestic shipping, no customs',
+        'Various Swiss payment methods',
+        'Home delivery, or collection in person',
         'Auction and buy-now listings',
       ],
       imageSlot: 'home-wtb-ricardo',
@@ -96,12 +101,12 @@ export const site = {
       handle: '@poke_.boost',
       url: 'https://www.instagram.com/poke_.boost/',
       expect:
-        'Where new stock goes up first, usually before it reaches the Ricardo shop. Ask a question or reserve something by DM — payment still happens on Ricardo.',
+        'Where new stock goes up first, and where a lot of it sells. Ask about condition or claim something by DM; whatever is still here afterwards goes up on Ricardo.',
       strengths: [
         'New arrivals posted here first',
         'Ask about condition before you commit',
         'Pull rates and openings from our own displays',
-        'Reserve by DM, pay on Ricardo',
+        'Buy direct by DM, or wait for the Ricardo listing',
       ],
       imageSlot: 'home-wtb-instagram',
       screenshotSlot: 'wtb-instagram-profile',
@@ -109,10 +114,19 @@ export const site = {
   },
 
   shipping: {
-    /** Free shipping above this amount, in CHF. */
+    /**
+     * Free shipping above this amount, in CHF — SINGLES AND GRADED CARDS ONLY.
+     * Sealed product always pays the flat rate, because a display costs real
+     * money to post safely. The copy has to say so wherever the threshold is
+     * mentioned, or it is a promise the business cannot keep.
+     */
     freeThreshold: 150,
-    /** Flat rate below the threshold, in CHF. */
-    standardRate: 7,
+    /** Flat rate, in CHF. Corrected from 7 in client review. */
+    standardRate: 9,
+    /**
+     * NOT rendered directly — the UI reads `whereToBuy.dispatch.timeValue` from
+     * the locale files. This was leaking English onto the French page.
+     */
     dispatchTime: '2–3 working days',
     origin: 'Switzerland',
     /** Short line used in the announcement bar and trust strip. */

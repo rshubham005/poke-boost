@@ -3,7 +3,7 @@
 > Generated from `src/data/imageManifest.ts`. Do not edit by hand —
 > run `pnpm assets:manifest` (or `pnpm build`) to regenerate.
 
-**61 of 89 images still needed.**
+**58 of 86 images still needed.**
 
 ## How to supply an image
 
@@ -287,7 +287,7 @@ Creatures and GAME FREAK and cannot be used in the site design.
 
 ## Product photography
 
-56 images.
+53 images.
 
 ### Pokémon Destined Rivals Display Box (SV10) — German — main
 
@@ -604,33 +604,6 @@ Creatures and GAME FREAK and cannot be used in the site design.
 
 **What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Gardevoir ex Special Illustration Rare (SV04) — French.
 
-### Mew ex Full Art (SV03.5) — Italian — main
-
-- **Slot id:** `product-p-019-main`
-- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
-- **Aspect ratio:** 3/4
-- **Status:** ⬜ needed
-
-**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Mew ex Full Art (SV03.5) — Italian.
-
-### Iron Valiant ex Full Art (SV05) — Spanish — main
-
-- **Slot id:** `product-p-020-main`
-- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
-- **Aspect ratio:** 3/4
-- **Status:** ⬜ needed
-
-**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Iron Valiant ex Full Art (SV05) — Spanish.
-
-### Iron Valiant ex Full Art (SV05) — Spanish — back
-
-- **Slot id:** `product-p-020-back`
-- **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
-- **Aspect ratio:** 3/4
-- **Status:** ⬜ needed
-
-**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Iron Valiant ex Full Art (SV05) — Spanish.
-
 ### Charizard ex Special Illustration Rare (SV03) — PSA 10 — main
 
 - **Slot id:** `product-p-021-main`
@@ -685,59 +658,59 @@ Creatures and GAME FREAK and cannot be used in the site design.
 
 **What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5.
 
-### Pikachu ex Alternate Art (SV08) — CGC 10 — main
+### Pikachu ex Alternate Art (SV08) — PCA 10 — main
 
 - **Slot id:** `product-p-023-main`
 - **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
 - **Aspect ratio:** 3/4
 - **Status:** ⬜ needed
 
-**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pikachu ex Alternate Art (SV08) — CGC 10.
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Pikachu ex Alternate Art (SV08) — PCA 10.
 
-### Pikachu ex Alternate Art (SV08) — CGC 10 — back
+### Pikachu ex Alternate Art (SV08) — PCA 10 — back
 
 - **Slot id:** `product-p-023-back`
 - **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
 - **Aspect ratio:** 3/4
 - **Status:** ⬜ needed
 
-**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Pikachu ex Alternate Art (SV08) — CGC 10.
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Pikachu ex Alternate Art (SV08) — PCA 10.
 
-### Pikachu ex Alternate Art (SV08) — CGC 10 — label
+### Pikachu ex Alternate Art (SV08) — PCA 10 — label
 
 - **Slot id:** `product-p-023-label`
 - **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
 - **Aspect ratio:** 1/1
 - **Status:** ⬜ needed
 
-**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Pikachu ex Alternate Art (SV08) — CGC 10.
+**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Pikachu ex Alternate Art (SV08) — PCA 10.
 
-### Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — main
+### Gardevoir ex Special Illustration Rare (SV04) — CCC 10 — main
 
 - **Slot id:** `product-p-024-main`
 - **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
 - **Aspect ratio:** 3/4
 - **Status:** ⬜ needed
 
-**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Gardevoir ex Special Illustration Rare (SV04) — ACE 10.
+**What it should show:** Primary product shot, front on, filling the frame. Dark ground, single warm key light from upper left. For sealed product photograph the actual box you hold. For graded cards photograph the whole slab including the label header — the label is part of the design. Product: Gardevoir ex Special Illustration Rare (SV04) — CCC 10.
 
-### Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — back
+### Gardevoir ex Special Illustration Rare (SV04) — CCC 10 — back
 
 - **Slot id:** `product-p-024-back`
 - **Size (1x):** 900 × 1200 px — supply 2x at 1800 × 2400
 - **Aspect ratio:** 3/4
 - **Status:** ⬜ needed
 
-**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Gardevoir ex Special Illustration Rare (SV04) — ACE 10.
+**What it should show:** Reverse of the card, shot flat and square. This is what buyers examine for edge whitening, so shoot it sharp and evenly lit — no glare across the surface. Product: Gardevoir ex Special Illustration Rare (SV04) — CCC 10.
 
-### Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — label
+### Gardevoir ex Special Illustration Rare (SV04) — CCC 10 — label
 
 - **Slot id:** `product-p-024-label`
 - **Size (1x):** 900 × 900 px — supply 2x at 1800 × 1800
 - **Aspect ratio:** 1/1
 - **Status:** ⬜ needed
 
-**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Gardevoir ex Special Illustration Rare (SV04) — ACE 10.
+**What it should show:** Macro of the grading slab label showing grader, grade and certification number clearly legible. This is the image that lets a buyer verify the cert before purchase. Product: Gardevoir ex Special Illustration Rare (SV04) — CCC 10.
 
 ### Mew ex Full Art (SV03.5) — PSA 9 — main
 
@@ -940,21 +913,18 @@ Creatures and GAME FREAK and cannot be used in the site design.
 - [ ] `product-p-017-detail` — Umbreon VMAX Alternate Art (SWSH07) — German — detail (900×900)
 - [ ] `product-p-018-main` — Gardevoir ex Special Illustration Rare (SV04) — French — main (900×1200)
 - [ ] `product-p-018-back` — Gardevoir ex Special Illustration Rare (SV04) — French — back (900×1200)
-- [ ] `product-p-019-main` — Mew ex Full Art (SV03.5) — Italian — main (900×1200)
-- [ ] `product-p-020-main` — Iron Valiant ex Full Art (SV05) — Spanish — main (900×1200)
-- [ ] `product-p-020-back` — Iron Valiant ex Full Art (SV05) — Spanish — back (900×1200)
 - [ ] `product-p-021-main` — Charizard ex Special Illustration Rare (SV03) — PSA 10 — main (900×1200)
 - [ ] `product-p-021-back` — Charizard ex Special Illustration Rare (SV03) — PSA 10 — back (900×1200)
 - [ ] `product-p-021-label` — Charizard ex Special Illustration Rare (SV03) — PSA 10 — label (900×900)
 - [ ] `product-p-022-main` — Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — main (900×1200)
 - [ ] `product-p-022-back` — Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — back (900×1200)
 - [ ] `product-p-022-label` — Umbreon VMAX Alternate Art (SWSH07) — BGS 9.5 — label (900×900)
-- [ ] `product-p-023-main` — Pikachu ex Alternate Art (SV08) — CGC 10 — main (900×1200)
-- [ ] `product-p-023-back` — Pikachu ex Alternate Art (SV08) — CGC 10 — back (900×1200)
-- [ ] `product-p-023-label` — Pikachu ex Alternate Art (SV08) — CGC 10 — label (900×900)
-- [ ] `product-p-024-main` — Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — main (900×1200)
-- [ ] `product-p-024-back` — Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — back (900×1200)
-- [ ] `product-p-024-label` — Gardevoir ex Special Illustration Rare (SV04) — ACE 10 — label (900×900)
+- [ ] `product-p-023-main` — Pikachu ex Alternate Art (SV08) — PCA 10 — main (900×1200)
+- [ ] `product-p-023-back` — Pikachu ex Alternate Art (SV08) — PCA 10 — back (900×1200)
+- [ ] `product-p-023-label` — Pikachu ex Alternate Art (SV08) — PCA 10 — label (900×900)
+- [ ] `product-p-024-main` — Gardevoir ex Special Illustration Rare (SV04) — CCC 10 — main (900×1200)
+- [ ] `product-p-024-back` — Gardevoir ex Special Illustration Rare (SV04) — CCC 10 — back (900×1200)
+- [ ] `product-p-024-label` — Gardevoir ex Special Illustration Rare (SV04) — CCC 10 — label (900×900)
 - [ ] `product-p-025-main` — Mew ex Full Art (SV03.5) — PSA 9 — main (900×1200)
 - [ ] `product-p-025-label` — Mew ex Full Art (SV03.5) — PSA 9 — label (900×900)
 - [ ] `product-p-026-main` — Standard Card Sleeves, 100 pack — Matte Black — main (900×1200)

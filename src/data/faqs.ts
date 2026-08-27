@@ -46,19 +46,21 @@ export const faqs: Faq[] = [
     question: 'Why can’t I buy directly on this site?',
     answer: `Because you are better protected if you don’t.
 
-Every order goes through our Ricardo storefront. Ricardo holds the payment, runs its own buyer protection and keeps a public record of our seller history. If something goes wrong, you have a third party on your side rather than just our word.
+Most orders go through our Ricardo storefront. Ricardo holds the payment, runs its own buyer protection and keeps a public record of our seller history. If something goes wrong, you have a third party on your side rather than just our word.
 
-This site is the catalogue and the reference — it is where you see what we have, what condition it is in and what it costs. The transaction happens where it is safest.`,
+You can also buy directly from us by message on Instagram, where we agree payment and handover between us. That is quicker and it suits smaller items, but it does not come with a platform's dispute process — so for anything expensive, Ricardo is the better route.
+
+This site is the catalogue and the reference — it is where you see what we have, what condition it is in and what it costs.`,
   },
   {
     id: 'faq-order-2',
     topic: 'ordering',
     question: 'Where do I actually buy — Ricardo or Instagram?',
-    answer: `Ricardo. That is where the listings live, where you pay, and where buyer protection applies.
+    answer: `Both, and it depends on what you are buying.
 
-Instagram is where new stock goes up first, often a day or two before it reaches the shop. You can ask about condition there, or reserve something by DM — but the payment still happens on Ricardo, because that is what protects you.
+New stock goes up on Instagram first, and a good share of it sells there directly. Ask about condition or claim something by DM, and we settle payment and handover between us.
 
-So: follow on Instagram to see it early, buy on Ricardo.`,
+Whatever is still available afterwards goes up on Ricardo, where the platform holds your money and buyer protection applies. For anything expensive, that is the route we would recommend.`,
   },
   {
     id: 'faq-order-3',
@@ -92,7 +94,9 @@ That is dispatch, not delivery — Swiss Post adds one to two days on top depend
     id: 'faq-ship-2',
     topic: 'shipping',
     question: 'What does shipping cost?',
-    answer: `Flat rate CHF 7 within Switzerland, free on orders over CHF 150.
+    answer: `Flat rate CHF 9 within Switzerland.
+
+Cards ship free on orders over CHF 150. Sealed product always pays the flat rate, because a display costs real money to post safely and we would rather charge it than bury it in the price.
 
 Shipping is charged and collected by Ricardo at checkout, so the exact figure you pay is shown there before you confirm.`,
   },
@@ -108,9 +112,9 @@ Ricardo is a domestic marketplace, so that is the whole footprint at the moment.
     id: 'faq-ship-4',
     topic: 'shipping',
     question: 'How is everything packed?',
-    answer: `Singles ship sleeved, in a toploader, taped into a rigid mailer. Graded slabs ship sleeved and double-boxed.
+    answer: `Cards ship in a sleeve and a toploader, inside a bubble mailer. Graded slabs ship sleeved and double-boxed.
 
-Sealed displays and ETBs are wrapped and packed with corner protection inside a box a size up, because corner damage in transit is the single most common way sealed product loses value.`,
+Displays, boxes and ETBs ship in a cardboard box with bubble wrap, because corner damage in transit is the single most common way sealed product loses value.`,
   },
 
   /* ---- Condition & grading ---- */
@@ -130,17 +134,16 @@ Where a card sits between two grades, we list the lower one. Any specific flaw i
   {
     id: 'faq-cond-2',
     topic: 'condition',
-    question: 'What do PSA, BGS, CGC and ACE actually mean?',
-    answer: `They are four independent grading companies. Each seals a card in an acrylic slab with a printed label and a certification number you can look up on their own database.
+    question: 'What do PSA, BGS, PCA, CCC and Collect Aura actually mean?',
+    answer: `They are independent grading companies. Each seals a card in an acrylic slab with a printed label and a certification number you can look up on their own database.
 
 They are not equivalent to each other:
 
-- **PSA 10 (Gem Mint)** — the most liquid grade on the market. Highest resale, highest submission volume.
+- **PSA 10 (Gem Mint)** — the most liquid grade on the market. Highest resale and highest submission volume, but the submission crosses the Atlantic.
 - **BGS 9.5 (Gem Mint)** — comes with four subgrades. A BGS 10 "black label" needs 10s across all four and is very rare.
-- **CGC 10 (Pristine)** — also requires 10s across all subgrades, so it is a stricter bar than a PSA 10 despite the same number.
-- **ACE 10** — graded in Europe, which means no transatlantic shipping or customs on the submission.
+- **PCA, CCC and Collect Aura** — European graders. No transatlantic shipping and no customs on the submission, which is why they are increasingly used here for mid-value cards.
 
-A grade is an opinion, not a fact. Two graders can disagree about the same card.`,
+A grade is an opinion, not a fact. Two graders can disagree about the same card, and the same card can come back differently on a second submission.`,
   },
   {
     id: 'faq-cond-3',
@@ -164,11 +167,11 @@ If you have a card you are thinking about submitting, get in touch — we can at
     id: 'faq-auth-1',
     topic: 'authenticity',
     question: 'Where does your stock come from?',
-    answer: `Both official distribution and the secondary market — and the listing always tells you which.
+    answer: `Both official distribution and collections we buy in — and the listing always tells you which.
 
 New sealed product comes from official distribution wherever we can get an allocation. That is the version we can stand behind hardest, because it has not passed through anyone else's hands.
 
-We also carry pre-owned and second-hand stock: collections bought in directly, singles pulled from displays we opened ourselves, and sealed product from out-of-print sets that can only ever come from the secondary market. Those are checked more carefully, not less — sealed vintage in particular is weighed and inspected before it goes up, because resealing equipment is cheap and the results are convincing.
+The rest is bought in: collections purchased directly, singles from displays we opened ourselves, and sealed product from out-of-print sets that can only come from the secondary market — booster displays included. Those are checked more carefully, not less. We do not sell resealed product.
 
 If provenance is not clear, it does not get listed at all.`,
   },
@@ -176,9 +179,9 @@ If provenance is not clear, it does not get listed at all.`,
     id: 'faq-auth-2',
     topic: 'authenticity',
     question: 'Do you sell loose booster packs?',
-    answer: `Only packs we opened a display for ourselves.
+    answer: `Only packs we opened a box or a sealed display for ourselves.
 
-We never buy loose packs from third parties. Weighed and resealed packs are a genuine and widespread problem, and there is no reliable way to verify a single pack you did not open the box for. If you see loose packs sold cheaply anywhere, that is why.`,
+We never buy loose packs in bulk from third parties. Weighed and resealed packs are a genuine and widespread problem, and there is no reliable way to verify a single pack you did not open the box for. If you see loose packs sold cheaply anywhere, that is why.`,
   },
   {
     id: 'faq-auth-3',
@@ -188,8 +191,8 @@ We never buy loose packs from third parties. Weighed and resealed packs are a ge
 
 - PSA — psacard.com/cert
 - BGS — beckett.com/grading/card-lookup
-- CGC — cgccards.com/certlookup
-- ACE — acegrading.com
+
+[PLACEHOLDER — client to supply the cert lookup addresses for PCA, CCC and Collect Aura.]
 
 It will show you the card, the grade and the date it was graded. If any of that does not match the listing, do not buy it — from us or from anyone.
 

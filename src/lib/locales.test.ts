@@ -116,7 +116,7 @@ describe('locale files', () => {
       const faqIds = Object.keys(FLAT[locale]).filter((k) => /^faqCopy\.[^.]+\.question$/.test(k));
       expect({ locale, products: productIds.length, faqs: faqIds.length }).toEqual({
         locale,
-        products: 28,
+        products: 26,
         faqs: 18,
       });
     }
