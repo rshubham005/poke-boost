@@ -342,7 +342,7 @@
         "expect": "Where new stock goes up first, and where a lot of it sells. Ask about condition or claim something by DM; whatever is left goes up on Ricardo afterwards.",
         "strength1": "New arrivals posted here first",
         "strength2": "Ask about condition before you commit",
-        "strength3": "Pull rates and openings from our own displays",
+        "strength3": "Pull rates and openings from our own displays and ETBs",
         "strength4": "Buy direct by DM, or wait for the Ricardo listing"
       }
     },
@@ -495,7 +495,7 @@
       "contact": "Or ask us a question first"
     },
     "instagram": {
-      "what": "Instagram is where the shop lives day to day. New arrivals are posted there first and a good share of them sell straight away; whatever is left goes up on Ricardo afterwards. It is also where the openings from our own displays end up.",
+      "what": "Instagram is where the shop lives day to day. New arrivals are posted there first and a good share of them sell straight away; whatever is left goes up on Ricardo afterwards. It is also where the openings from our own displays and ETBs end up.",
       "protection": "You can buy straight from a message: ask about condition or claim an item, and we agree payment and handover between us. If you would rather have formal buyer protection and a dispute process behind you, wait for the Ricardo listing — that is what we recommend for anything expensive."
     }
   },

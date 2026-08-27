@@ -342,7 +342,7 @@
         "expect": "Hier erscheint neue Ware zuerst, und vieles verkauft sich direkt. Frag nach dem Zustand oder sichere dir etwas per DM; was übrig bleibt, geht danach auf Ricardo.",
         "strength1": "Neuzugänge erscheinen hier zuerst",
         "strength2": "Zustand vorab klären",
-        "strength3": "Pull Rates und Openings aus unseren eigenen Displays",
+        "strength3": "Pull Rates und Openings aus unseren eigenen Displays und ETBs",
         "strength4": "Direkt per DM kaufen oder auf das Ricardo-Inserat warten"
       }
     },
@@ -495,7 +495,7 @@
       "contact": "Oder stell uns zuerst eine Frage"
     },
     "instagram": {
-      "what": "Instagram ist der Ort, an dem der Shop im Alltag lebt. Neuzugänge werden dort zuerst gepostet und ein guter Teil verkauft sich sofort; was übrig bleibt, geht danach auf Ricardo. Dort landen auch die Openings aus unseren eigenen Displays.",
+      "what": "Instagram ist der Ort, an dem der Shop im Alltag lebt. Neuzugänge werden dort zuerst gepostet und ein guter Teil verkauft sich sofort; was übrig bleibt, geht danach auf Ricardo. Dort landen auch die Openings aus unseren eigenen Displays und ETBs.",
       "protection": "Du kannst direkt per Nachricht kaufen: frag nach dem Zustand oder sichere dir etwas, und wir klären Zahlung und Übergabe unter uns. Wenn dir formeller Käuferschutz und ein Streitverfahren lieber sind, warte auf das Ricardo-Inserat — das empfehlen wir bei allem, was teuer ist."
     }
   },
