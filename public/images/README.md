@@ -3,7 +3,7 @@
 > Generated from `src/data/imageManifest.ts`. Do not edit by hand —
 > run `pnpm assets:manifest` (or `pnpm build`) to regenerate.
 
-**58 of 86 images still needed.**
+**56 of 86 images still needed.**
 
 ## How to supply an image
 
@@ -124,23 +124,23 @@ Creatures and GAME FREAK and cannot be used in the site design.
 
 **What it should show:** Tall tile, spans two rows. Two or three graded slabs standing upright, slightly overlapping, lit so the acrylic catches a highlight down one edge. Label headers must be legible.
 
-### Instagram logo lockup
+### Instagram glyph
 
 - **Slot id:** `home-wtb-instagram`
-- **Size (1x):** 600 × 200 px — supply 2x at 1200 × 400
-- **Aspect ratio:** 3/1
-- **Status:** ⬜ needed
+- **Size (1x):** 512 × 512 px — supply 2x at 1024 × 1024
+- **Aspect ratio:** 1/1
+- **Status:** ✅ supplied
 
-**What it should show:** Instagram wordmark from the official Meta brand kit, light-on-dark or transparent. Follow their brand guidelines — the glyph may not be recoloured or stretched. SVG preferred.
+**What it should show:** The Instagram camera glyph in its gradient, on a transparent ground. Meta publishes this mark for exactly this use — linking to an account — on the condition that it is not recoloured, rotated or stretched, so it is scaled and nothing else. Swap in the file from their brand kit if a licensing question is ever raised.
 
-### Ricardo logo lockup
+### Ricardo logo
 
 - **Slot id:** `home-wtb-ricardo`
-- **Size (1x):** 600 × 200 px — supply 2x at 1200 × 400
-- **Aspect ratio:** 3/1
-- **Status:** ⬜ needed
+- **Size (1x):** 512 × 512 px — supply 2x at 1024 × 1024
+- **Aspect ratio:** 1/1
+- **Status:** ✅ supplied
 
-**What it should show:** Ricardo logo supplied by the client, cleared for use, light-on-dark or with transparent background. SVG preferred.
+**What it should show:** Ricardo's mark — white R on their orange — supplied by the client. It is a filled tile rather than a transparent glyph, so it is rounded to match the card and never sits on another coloured surface. A vector original would sharpen it further.
 
 ### Instagram tile 1
 
@@ -854,8 +854,8 @@ Creatures and GAME FREAK and cannot be used in the site design.
 - [x] `home-category-singles` — Category tile — Single cards (800×800)
 - [x] `home-category-accessories` — Category tile — Accessories (800×800)
 - [x] `home-category-graded` — Category tile — Graded cards (800×1000)
-- [ ] `home-wtb-instagram` — Instagram logo lockup (600×200)
-- [ ] `home-wtb-ricardo` — Ricardo logo lockup (600×200)
+- [x] `home-wtb-instagram` — Instagram glyph (512×512)
+- [x] `home-wtb-ricardo` — Ricardo logo (512×512)
 - [x] `home-instagram-1` — Instagram tile 1 (600×600)
 - [x] `home-instagram-2` — Instagram tile 2 (600×600)
 - [x] `home-instagram-3` — Instagram tile 3 (600×600)

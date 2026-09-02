@@ -235,8 +235,7 @@
         },
         {
           "heading": "Tarifs",
-          "body": "Forfait de CHF 9.00 en Suisse. Les cartes sont livrées gratuitement dès CHF 150.00 de commande ; le scellé paie toujours le forfait. Les frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.",
-          "placeholder": "Le client confirme les tarifs et ajoute les options suivi et express si elles sont proposées."
+          "body": "Les cartes sont expédiées pour CHF 2.00 en Suisse. Tout ce qui doit partir en colis — le scellé en premier lieu — coûte CHF 9.00 et part en envoi suivi. Les cartes sont livrées gratuitement dès CHF 150.00 de commande ; le scellé paie toujours le tarif colis, quel que soit le montant. Les frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation."
         },
         {
           "heading": "Où nous livrons",
@@ -377,9 +376,7 @@
       "price": "Prix",
       "maxPrice": "Prix maximum",
       "anyPrice": "Tous les prix",
-      "upTo": "Jusqu’à CHF {{price}}",
-      "grading": "Grading",
-      "gradedOnly": "Cartes gradées uniquement"
+      "upTo": "Jusqu’à CHF {{price}}"
     },
     "sort": {
       "label": "Trier",
@@ -414,7 +411,7 @@
       "dispatch": "Expédié depuis la Suisse sous 2–3 jours ouvrables",
       "packing": "En sleeve, protégé et double emballé"
     },
-    "shippingBody": "Expédié depuis la Suisse sous 2 à 3 jours ouvrables. Forfait CHF 9, gratuit dès CHF 150 sur les cartes — le scellé paie toujours le forfait.\n\nLes frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.\n\n- Les cartes partent en sleeve et toploader dans une enveloppe à bulles\n- Les slabs gradés sont mis en sleeve et double emballés\n- Les displays, coffrets et ETB partent dans un carton avec du papier bulle"
+    "shippingBody": "Expédié depuis la Suisse sous 2 à 3 jours ouvrables. Cartes CHF 2, colis suivi CHF 9. Les cartes sont livrées gratuitement dès CHF 150 — le scellé paie toujours le tarif colis.\n\nLes frais de port sont facturés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation.\n\n- Les cartes partent en sleeve et toploader dans une enveloppe à bulles\n- Les slabs gradés sont mis en sleeve et double emballés\n- Les displays, coffrets et ETB partent dans un carton avec du papier bulle"
   },
   "about": {
     "meta": {
@@ -485,7 +482,8 @@
       "title": "Ce qui se passe après votre commande",
       "body": "Les commandes sont préparées, revérifiées une dernière fois par rapport aux photos de l’annonce, puis emballées de la même manière quel que soit le canal d’origine. Les cartes partent en sleeve et toploader dans une enveloppe à bulles. Les displays, coffrets et ETB partent dans un carton avec du papier bulle.",
       "timeLabel": "Expédition",
-      "rateLabel": "Forfait",
+      "cardRateLabel": "Cartes",
+      "parcelRateLabel": "Colis (suivi)",
       "freeLabel": "Gratuit dès (cartes)",
       "timeValue": "2–3 jours ouvrables"
     },
@@ -592,7 +590,7 @@
         "mega-evolution": "Méga-Évolution",
         "scarlet-violet": "Écarlate et Violet",
         "sword-shield": "Épée et Bouclier",
-        "vintage": "Vintage & scellé ancien"
+        "vintage": "Vintage"
       }
     },
     "etbs": {
@@ -602,7 +600,7 @@
         "mega-evolution": "Méga-Évolution",
         "scarlet-violet": "Écarlate et Violet",
         "sword-shield": "Épée et Bouclier",
-        "vintage": "Vintage & scellé ancien"
+        "vintage": "Vintage"
       }
     },
     "boosters": {
@@ -612,7 +610,7 @@
         "mega-evolution": "Méga-Évolution",
         "scarlet-violet": "Écarlate et Violet",
         "sword-shield": "Épée et Bouclier",
-        "vintage": "Vintage & scellé ancien"
+        "vintage": "Vintage"
       }
     },
     "singles": {
@@ -622,7 +620,7 @@
         "mega-evolution": "Méga-Évolution",
         "scarlet-violet": "Écarlate et Violet",
         "sword-shield": "Épée et Bouclier",
-        "vintage": "Vintage & scellé ancien"
+        "vintage": "Vintage"
       }
     },
     "graded": {
@@ -737,7 +735,7 @@
     },
     "faq-ship-2": {
       "question": "Combien coûte la livraison ?",
-      "answer": "Forfait de CHF 9 en Suisse.\n\nLes cartes sont livrées gratuitement dès CHF 150 de commande. Le scellé paie toujours le forfait, car expédier un display en sécurité coûte réellement quelque chose et nous préférons le facturer plutôt que de le noyer dans le prix.\n\nLes frais de port sont facturés et encaissés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation."
+      "answer": "Les cartes coûtent CHF 2 en Suisse. Les colis suivis coûtent CHF 9.\n\nUne carte part en lettre, en sleeve et toploader : c’est ce qui explique ce tarif. Tout ce qui doit voyager en colis — le scellé en premier lieu — part en envoi suivi à CHF 9.\n\nLes cartes sont livrées gratuitement dès CHF 150 de commande. Ce seuil ne vaut que pour les cartes : le scellé paie toujours le tarif colis, car expédier un display en sécurité coûte réellement quelque chose et nous préférons le facturer plutôt que de le noyer dans le prix.\n\nLes frais de port sont facturés et encaissés par Ricardo au moment du paiement ; le montant exact vous est donc indiqué avant validation."
     },
     "faq-ship-3": {
       "question": "Livrez-vous en dehors de la Suisse ?",

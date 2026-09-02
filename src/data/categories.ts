@@ -81,7 +81,7 @@ export const categories: Category[] = [
         setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
       },
       { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
-      { id: 'vintage', label: 'Vintage & sealed older' },
+      { id: 'vintage', label: 'Vintage' },
     ],
   },
   {
@@ -101,7 +101,7 @@ export const categories: Category[] = [
         setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
       },
       { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
-      { id: 'vintage', label: 'Vintage & sealed older' },
+      { id: 'vintage', label: 'Vintage' },
     ],
   },
   {
@@ -121,7 +121,7 @@ export const categories: Category[] = [
         setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
       },
       { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
-      { id: 'vintage', label: 'Vintage & sealed older' },
+      { id: 'vintage', label: 'Vintage' },
     ],
   },
   {
@@ -141,7 +141,7 @@ export const categories: Category[] = [
         setCodes: ['SV10', 'SV09', 'SV08', 'SV07'],
       },
       { id: 'sword-shield', label: 'Sword & Shield', setCodes: ['SWSH12', 'SWSH07'] },
-      { id: 'vintage', label: 'Vintage & sealed older' },
+      { id: 'vintage', label: 'Vintage' },
     ],
   },
   {

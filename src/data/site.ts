@@ -116,13 +116,21 @@ export const site = {
   shipping: {
     /**
      * Free shipping above this amount, in CHF — SINGLES AND GRADED CARDS ONLY.
-     * Sealed product always pays the flat rate, because a display costs real
+     * Sealed product always pays the parcel rate, because a display costs real
      * money to post safely. The copy has to say so wherever the threshold is
      * mentioned, or it is a promise the business cannot keep.
      */
     freeThreshold: 150,
-    /** Flat rate, in CHF. Corrected from 7 in client review. */
-    standardRate: 9,
+    /**
+     * Two rates, not one. A card travels as a letter in a sleeve and a
+     * toploader, which is why it is cheap; anything that has to go as a parcel
+     * — sealed product above all — goes tracked and costs what tracking costs.
+     * Both figures are in CHF and both are quoted to the buyer, because
+     * quoting only the parcel rate made cards look four times dearer to post
+     * than they are.
+     */
+    parcelRate: 9,
+    cardRate: 2,
     /**
      * NOT rendered directly — the UI reads `whereToBuy.dispatch.timeValue` from
      * the locale files. This was leaking English onto the French page.

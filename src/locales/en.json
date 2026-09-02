@@ -235,8 +235,7 @@
         },
         {
           "heading": "Rates",
-          "body": "Flat rate CHF 9.00 within Switzerland. Cards ship free on orders over CHF 150.00; sealed product always pays the flat rate. Shipping is charged and collected by Ricardo at checkout, so the exact amount is shown before you confirm.",
-          "placeholder": "Client to confirm rates, and to add tracked and express options if offered."
+          "body": "Cards ship for CHF 2.00 within Switzerland. Anything that has to travel as a parcel — sealed product above all — is CHF 9.00 and goes tracked. Cards ship free on orders over CHF 150.00; sealed product always pays the parcel rate, whatever the order is worth. Shipping is charged and collected by Ricardo at checkout, so the exact amount is shown before you confirm."
         },
         {
           "heading": "Where we ship",
@@ -377,9 +376,7 @@
       "price": "Price",
       "maxPrice": "Maximum price",
       "anyPrice": "Any price",
-      "upTo": "Up to CHF {{price}}",
-      "grading": "Grading",
-      "gradedOnly": "Graded cards only"
+      "upTo": "Up to CHF {{price}}"
     },
     "sort": {
       "label": "Sort",
@@ -414,7 +411,7 @@
       "dispatch": "Dispatched from Switzerland in 2–3 working days",
       "packing": "Sleeved, protected and double-boxed"
     },
-    "shippingBody": "Dispatched from Switzerland within 2–3 working days. Flat rate CHF 9, free on cards over CHF 150 — sealed product always pays the flat rate.\n\nShipping is charged by Ricardo at checkout, so the exact figure is shown before you confirm.\n\n- Cards ship in a sleeve and a toploader inside a bubble mailer\n- Graded slabs ship sleeved and double-boxed\n- Displays, boxes and ETBs ship in a cardboard box with bubble wrap"
+    "shippingBody": "Dispatched from Switzerland within 2–3 working days. Cards CHF 2, tracked parcels CHF 9. Cards ship free over CHF 150 — sealed product always pays the parcel rate.\n\nShipping is charged by Ricardo at checkout, so the exact figure is shown before you confirm.\n\n- Cards ship in a sleeve and a toploader inside a bubble mailer\n- Graded slabs ship sleeved and double-boxed\n- Displays, boxes and ETBs ship in a cardboard box with bubble wrap"
   },
   "about": {
     "meta": {
@@ -485,7 +482,8 @@
       "title": "What happens after you order",
       "body": "Orders are picked, checked against the listing photographs one more time, and packed the same way regardless of which channel they came through. Cards ship in a sleeve and a toploader inside a bubble mailer. Displays, boxes and ETBs ship in a cardboard box with bubble wrap.",
       "timeLabel": "Dispatch",
-      "rateLabel": "Flat rate",
+      "cardRateLabel": "Cards",
+      "parcelRateLabel": "Parcel (tracked)",
       "freeLabel": "Free over (cards)",
       "timeValue": "2–3 working days"
     },
@@ -592,7 +590,7 @@
         "mega-evolution": "Mega Evolution",
         "scarlet-violet": "Scarlet & Violet",
         "sword-shield": "Sword & Shield",
-        "vintage": "Vintage & sealed older"
+        "vintage": "Vintage"
       }
     },
     "etbs": {
@@ -602,7 +600,7 @@
         "mega-evolution": "Mega Evolution",
         "scarlet-violet": "Scarlet & Violet",
         "sword-shield": "Sword & Shield",
-        "vintage": "Vintage & sealed older"
+        "vintage": "Vintage"
       }
     },
     "boosters": {
@@ -612,7 +610,7 @@
         "mega-evolution": "Mega Evolution",
         "scarlet-violet": "Scarlet & Violet",
         "sword-shield": "Sword & Shield",
-        "vintage": "Vintage & sealed older"
+        "vintage": "Vintage"
       }
     },
     "singles": {
@@ -622,7 +620,7 @@
         "mega-evolution": "Mega Evolution",
         "scarlet-violet": "Scarlet & Violet",
         "sword-shield": "Sword & Shield",
-        "vintage": "Vintage & sealed older"
+        "vintage": "Vintage"
       }
     },
     "graded": {
@@ -737,7 +735,7 @@
     },
     "faq-ship-2": {
       "question": "What does shipping cost?",
-      "answer": "Flat rate CHF 9 within Switzerland.\n\nCards ship free on orders over CHF 150. Sealed product always pays the flat rate, because a display costs real money to post safely and we would rather charge it than bury it in the price.\n\nShipping is charged and collected by Ricardo at checkout, so the exact figure you pay is shown there before you confirm."
+      "answer": "Cards are CHF 2 within Switzerland. Tracked parcels are CHF 9.\n\nA card goes out as a letter, sleeved and in a toploader, which is why it costs what it costs. Anything that has to travel as a parcel — sealed product above all — goes tracked at CHF 9.\n\nCards ship free on orders over CHF 150. That threshold is for cards only: sealed product always pays the parcel rate, because a display costs real money to post safely and we would rather charge it than bury it in the price.\n\nShipping is charged and collected by Ricardo at checkout, so the exact figure you pay is shown there before you confirm."
     },
     "faq-ship-3": {
       "question": "Do you ship outside Switzerland?",

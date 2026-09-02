@@ -177,12 +177,6 @@ describe('filterProducts', () => {
     expect(result.every((p) => p.availability === 'sold-out')).toBe(true);
   });
 
-  it('filters to graded only', () => {
-    const result = filterProducts(products, withFilters({ gradedOnly: true }));
-    expect(result.length).toBeGreaterThanOrEqual(4);
-    expect(result.every((p) => p.grading !== undefined)).toBe(true);
-  });
-
   it('applies inclusive price bounds', () => {
     const result = filterProducts(products, withFilters({ minPrice: 50, maxPrice: 100 }));
     expect(result.every((p) => p.priceCHF >= 50 && p.priceCHF <= 100)).toBe(true);
@@ -199,7 +193,7 @@ describe('filterProducts', () => {
   it('can produce an empty result', () => {
     const result = filterProducts(
       products,
-      withFilters({ categories: ['accessories'], gradedOnly: true }),
+      withFilters({ categories: ['accessories'], languages: ['JP'] }),
     );
     expect(result).toEqual([]);
   });
@@ -316,11 +310,10 @@ describe('activeFilterCount', () => {
         withFilters({
           categories: ['graded', 'displays'],
           languages: ['JP'],
-          gradedOnly: true,
           query: 'charizard',
         }),
       ),
-    ).toBe(5);
+    ).toBe(4);
   });
 
   it('ignores a whitespace-only query', () => {

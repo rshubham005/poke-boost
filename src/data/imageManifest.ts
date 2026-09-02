@@ -189,22 +189,26 @@ const HOME_SLOTS: ImageSlotSpec[] = [
   {
     id: 'home-wtb-instagram',
     page: 'home',
-    ratio: '3/1',
-    width: 600,
-    height: 200,
-    label: 'Instagram logo lockup',
+    ratio: '1/1',
+    width: 512,
+    height: 512,
+    label: 'Instagram glyph',
     intent:
-      'Instagram wordmark from the official Meta brand kit, light-on-dark or transparent. Follow their brand guidelines — the glyph may not be recoloured or stretched. SVG preferred.',
+      'The Instagram camera glyph in its gradient, on a transparent ground. Meta publishes this mark for exactly this use — linking to an account — on the condition that it is not recoloured, rotated or stretched, so it is scaled and nothing else. Swap in the file from their brand kit if a licensing question is ever raised.',
+    src: '/images/home-wtb-instagram.webp',
+    widths: [282, 384, 512],
   },
   {
     id: 'home-wtb-ricardo',
     page: 'home',
-    ratio: '3/1',
-    width: 600,
-    height: 200,
-    label: 'Ricardo logo lockup',
+    ratio: '1/1',
+    width: 512,
+    height: 512,
+    label: 'Ricardo logo',
     intent:
-      'Ricardo logo supplied by the client, cleared for use, light-on-dark or with transparent background. SVG preferred.',
+      "Ricardo's mark — white R on their orange — supplied by the client. It is a filled tile rather than a transparent glyph, so it is rounded to match the card and never sits on another coloured surface. A vector original would sharpen it further.",
+    src: '/images/home-wtb-ricardo.webp',
+    widths: [282, 384, 512],
   },
 
   /* -- Instagram grid: nine square tiles, hardcoded until a feed API lands -- */

@@ -235,8 +235,7 @@
         },
         {
           "heading": "Kosten",
-          "body": "Pauschal CHF 9.00 innerhalb der Schweiz. Karten werden ab CHF 150.00 Bestellwert gratis versandt; Sealed Product zahlt immer die Pauschale. Der Versand wird von Ricardo beim Checkout verrechnet, der genaue Betrag wird dir also vor der Bestätigung angezeigt.",
-          "placeholder": "Kunde bestätigt die Tarife und ergänzt Tracking- und Express-Optionen, falls angeboten."
+          "body": "Karten kosten CHF 2.00 innerhalb der Schweiz. Alles, was als Paket reisen muss — Sealed Product vor allem —, kostet CHF 9.00 und geht verfolgt. Karten werden ab CHF 150.00 Bestellwert gratis versandt; Sealed Product zahlt unabhängig vom Bestellwert immer den Paketpreis. Der Versand wird von Ricardo beim Checkout verrechnet, der genaue Betrag wird dir also vor der Bestätigung angezeigt."
         },
         {
           "heading": "Wohin wir liefern",
@@ -377,9 +376,7 @@
       "price": "Preis",
       "maxPrice": "Höchstpreis",
       "anyPrice": "Beliebiger Preis",
-      "upTo": "Bis CHF {{price}}",
-      "grading": "Grading",
-      "gradedOnly": "Nur gegradete Karten"
+      "upTo": "Bis CHF {{price}}"
     },
     "sort": {
       "label": "Sortieren",
@@ -414,7 +411,7 @@
       "dispatch": "Versand aus der Schweiz in 2–3 Werktagen",
       "packing": "Gesleevt, geschützt und doppelt verpackt"
     },
-    "shippingBody": "Versand aus der Schweiz innert 2–3 Werktagen. Pauschal CHF 9, bei Karten gratis ab CHF 150 — Sealed Product zahlt immer die Pauschale.\n\nDer Versand wird von Ricardo beim Checkout verrechnet, der genaue Betrag wird dir also vor der Bestätigung angezeigt.\n\n- Karten gehen im Sleeve und Toploader in einer Luftpolstertasche\n- Gegradete Slabs werden gesleevt und doppelt verpackt versandt\n- Displays, Boxen und ETBs gehen im Karton mit Luftpolsterfolie"
+    "shippingBody": "Versand aus der Schweiz innert 2–3 Werktagen. Karten CHF 2, verfolgte Pakete CHF 9. Karten gratis ab CHF 150 — Sealed Product zahlt immer den Paketpreis.\n\nDer Versand wird von Ricardo beim Checkout verrechnet, der genaue Betrag wird dir also vor der Bestätigung angezeigt.\n\n- Karten gehen im Sleeve und Toploader in einer Luftpolstertasche\n- Gegradete Slabs werden gesleevt und doppelt verpackt versandt\n- Displays, Boxen und ETBs gehen im Karton mit Luftpolsterfolie"
   },
   "about": {
     "meta": {
@@ -485,7 +482,8 @@
       "title": "Was nach der Bestellung passiert",
       "body": "Bestellungen werden zusammengestellt, ein letztes Mal gegen die Inseratfotos geprüft und unabhängig vom Verkaufskanal gleich verpackt. Karten gehen im Sleeve und Toploader in einer Luftpolstertasche. Displays, Boxen und ETBs gehen im Karton mit Luftpolsterfolie.",
       "timeLabel": "Versand",
-      "rateLabel": "Pauschale",
+      "cardRateLabel": "Karten",
+      "parcelRateLabel": "Paket (verfolgt)",
       "freeLabel": "Gratis ab (Karten)",
       "timeValue": "2–3 Werktage"
     },
@@ -592,7 +590,7 @@
         "mega-evolution": "Mega-Entwicklung",
         "scarlet-violet": "Karmesin & Purpur",
         "sword-shield": "Schwert & Schild",
-        "vintage": "Vintage & versiegelte Altware"
+        "vintage": "Vintage"
       }
     },
     "etbs": {
@@ -602,7 +600,7 @@
         "mega-evolution": "Mega-Entwicklung",
         "scarlet-violet": "Karmesin & Purpur",
         "sword-shield": "Schwert & Schild",
-        "vintage": "Vintage & versiegelte Altware"
+        "vintage": "Vintage"
       }
     },
     "boosters": {
@@ -612,7 +610,7 @@
         "mega-evolution": "Mega-Entwicklung",
         "scarlet-violet": "Karmesin & Purpur",
         "sword-shield": "Schwert & Schild",
-        "vintage": "Vintage & versiegelte Altware"
+        "vintage": "Vintage"
       }
     },
     "singles": {
@@ -622,7 +620,7 @@
         "mega-evolution": "Mega-Entwicklung",
         "scarlet-violet": "Karmesin & Purpur",
         "sword-shield": "Schwert & Schild",
-        "vintage": "Vintage & versiegelte Altware"
+        "vintage": "Vintage"
       }
     },
     "graded": {
@@ -737,7 +735,7 @@
     },
     "faq-ship-2": {
       "question": "Was kostet der Versand?",
-      "answer": "Pauschal CHF 9 innerhalb der Schweiz.\n\nKarten werden ab CHF 150 Bestellwert gratis versandt. Sealed Product zahlt immer die Pauschale, weil ein Display sicher zu verschicken echtes Geld kostet und wir das lieber ausweisen, als es im Preis zu verstecken.\n\nDer Versand wird von Ricardo beim Checkout verrechnet und eingezogen, der genaue Betrag wird dir also vor der Bestätigung angezeigt."
+      "answer": "Karten kosten CHF 2 innerhalb der Schweiz. Verfolgte Pakete kosten CHF 9.\n\nEine Karte geht als Brief raus, gesleevt und im Toploader — daher der Preis. Alles, was als Paket reisen muss — Sealed Product vor allem —, geht verfolgt für CHF 9.\n\nKarten werden ab CHF 150 Bestellwert gratis versandt. Diese Schwelle gilt nur für Karten: Sealed Product zahlt immer den Paketpreis, weil ein Display sicher zu verschicken echtes Geld kostet und wir das lieber ausweisen, als es im Preis zu verstecken.\n\nDer Versand wird von Ricardo beim Checkout verrechnet und eingezogen, der genaue Betrag wird dir also vor der Bestätigung angezeigt."
     },
     "faq-ship-3": {
       "question": "Versendet ihr auch ausserhalb der Schweiz?",

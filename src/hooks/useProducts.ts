@@ -29,7 +29,6 @@ import {
  *   &lang=EN,JP
  *   &stock=in-stock,pre-order
  *   &min=50&max=500
- *   &graded=1
  *   &q=charizard
  *   &sort=price-asc
  */
@@ -40,7 +39,6 @@ const PARAM = {
   availability: 'stock',
   min: 'min',
   max: 'max',
-  graded: 'graded',
   query: 'q',
   sort: 'sort',
 } as const;
@@ -94,7 +92,6 @@ export interface UseProductsResult {
   toggleLanguage: (language: CardLanguage) => void;
   toggleAvailability: (availability: Availability) => void;
   setPriceRange: (min?: number, max?: number) => void;
-  setGradedOnly: (value: boolean) => void;
   setQuery: (value: string) => void;
   setSort: (value: SortKey) => void;
   clearFilter: (key: keyof CatalogueFilters) => void;
@@ -122,7 +119,6 @@ export function useProducts(options: UseProductsOptions = {}): UseProductsResult
       ),
       minPrice: readNumber(searchParams, PARAM.min),
       maxPrice: readNumber(searchParams, PARAM.max),
-      gradedOnly: searchParams.get(PARAM.graded) === '1',
       query: searchParams.get(PARAM.query) ?? '',
     };
   }, [searchParams, lockedCategory]);
@@ -202,12 +198,6 @@ export function useProducts(options: UseProductsOptions = {}): UseProductsResult
         else params.set(PARAM.max, String(max));
       }),
 
-    setGradedOnly: (value) =>
-      update((params) => {
-        if (value) params.set(PARAM.graded, '1');
-        else params.delete(PARAM.graded);
-      }),
-
     setQuery: (value) =>
       update((params) => {
         if (value.trim()) params.set(PARAM.query, value);
@@ -231,9 +221,6 @@ export function useProducts(options: UseProductsOptions = {}): UseProductsResult
             break;
           case 'availability':
             params.delete(PARAM.availability);
-            break;
-          case 'gradedOnly':
-            params.delete(PARAM.graded);
             break;
           case 'query':
             params.delete(PARAM.query);

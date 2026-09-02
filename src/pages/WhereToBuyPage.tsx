@@ -78,12 +78,16 @@ export default function WhereToBuyPage() {
               </Reveal>
 
               <Reveal delay={0.1}>
-                <ImageSlot
-                  {...slot(channel.imageSlot)}
-                  className="mb-6 w-40 rounded-sm"
-                  sizes="160px"
-                />
-                <h2 className="text-display-m text-bone">{channel.name}</h2>
+                {/* As on the home cards: the mark badges the title. */}
+                <div className="flex items-center gap-3">
+                  <ImageSlot
+                    {...slot(channel.imageSlot)}
+                    className="w-11 shrink-0 rounded-md"
+                    sizes="44px"
+                    decorative
+                  />
+                  <h2 className="text-display-m text-bone">{channel.name}</h2>
+                </div>
                 <p className="text-body text-mute mt-4">{t(`whereToBuy.${key}.what`)}</p>
                 <p className="text-body text-mute mt-4">{t(`whereToBuy.${key}.protection`)}</p>
 
@@ -130,7 +134,7 @@ export default function WhereToBuyPage() {
           <Reveal delay={0.1}>
             <h2 className="text-display-m text-bone">{t('whereToBuy.dispatch.title')}</h2>
             <p className="text-body text-mute mt-5">{t('whereToBuy.dispatch.body')}</p>
-            <dl className="border-edge mt-6 grid gap-4 border-t pt-6 sm:grid-cols-3">
+            <dl className="border-edge mt-6 grid gap-4 border-t pt-6 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <dt className="text-mono-s text-mute font-mono uppercase">
                   {t('whereToBuy.dispatch.timeLabel')}
@@ -141,10 +145,18 @@ export default function WhereToBuyPage() {
               </div>
               <div>
                 <dt className="text-mono-s text-mute font-mono uppercase">
-                  {t('whereToBuy.dispatch.rateLabel')}
+                  {t('whereToBuy.dispatch.cardRateLabel')}
                 </dt>
                 <dd className="text-mono-m text-bone mt-1 font-mono">
-                  CHF {site.shipping.standardRate}.00
+                  CHF {site.shipping.cardRate}.00
+                </dd>
+              </div>
+              <div>
+                <dt className="text-mono-s text-mute font-mono uppercase">
+                  {t('whereToBuy.dispatch.parcelRateLabel')}
+                </dt>
+                <dd className="text-mono-m text-bone mt-1 font-mono">
+                  CHF {site.shipping.parcelRate}.00
                 </dd>
               </div>
               <div>

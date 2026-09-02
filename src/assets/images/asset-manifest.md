@@ -12,6 +12,18 @@ Audit scope: the home page, six shop-category pages, Where to buy, About, Contac
 - Naming convention: `<website-stem>-<width>x<height>.png`.
 - Generation mode: built-in image generation, followed by lossless PNG resizing with a centered aspect-preserving crop.
 
+## Third-party brand marks (not generated)
+
+Two files here are brand marks rather than generated artwork, so they are
+exempt from the "no logos, no trade dress" rule the generated set follows.
+Both are used only to label a link to our own presence on that platform,
+which is what each owner permits, and neither is recoloured or distorted.
+
+| File | Source | Note |
+| --- | --- | --- |
+| `home-wtb-ricardo-512x512.png` | Supplied by the client | Ricardo's mark, white R on their orange. |
+| `home-wtb-instagram-512x512.png` | Instagram's published gradient glyph, downscaled to 512 | Replace with the file from Meta's brand kit if their exact distribution asset is ever required. |
+
 ## Generated files
 
 ### Home hero and category tiles

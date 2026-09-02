@@ -140,22 +140,28 @@ export function MobileDrawer({ open, onClose, onOpenSearch }: MobileDrawerProps)
                           ))}
                         </ul>
 
-                        <p className="text-mono-s text-mute mb-2 font-mono uppercase">
-                          {t('nav.shopByLanguage')}
-                        </p>
-                        <ul className="flex flex-wrap gap-1.5">
-                          {availableLanguages.map((language) => (
-                            <li key={language}>
-                              <Link
-                                to={`${PATHS.category(category.slug)}?lang=${language}`}
-                                onClick={onClose}
-                                className="rounded-pill border-edge text-mono-s text-mute duration-quick hover:border-edge-strong hover:text-bone block border px-2.5 py-1 font-mono uppercase transition-colors"
-                              >
-                                {language}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
+                        {/* Graded slabs are bought by cert number, not by print
+                            language — no language row for that category. */}
+                        {category.slug !== 'graded' && (
+                          <>
+                            <p className="text-mono-s text-mute mb-2 font-mono uppercase">
+                              {t('nav.shopByLanguage')}
+                            </p>
+                            <ul className="flex flex-wrap gap-1.5">
+                              {availableLanguages.map((language) => (
+                                <li key={language}>
+                                  <Link
+                                    to={`${PATHS.category(category.slug)}?lang=${language}`}
+                                    onClick={onClose}
+                                    className="rounded-pill border-edge text-mono-s text-mute duration-quick hover:border-edge-strong hover:text-bone block border px-2.5 py-1 font-mono uppercase transition-colors"
+                                  >
+                                    {language}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
                       </div>
                     )}
                   </li>

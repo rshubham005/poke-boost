@@ -94,9 +94,11 @@ That is dispatch, not delivery — Swiss Post adds one to two days on top depend
     id: 'faq-ship-2',
     topic: 'shipping',
     question: 'What does shipping cost?',
-    answer: `Flat rate CHF 9 within Switzerland.
+    answer: `Cards are CHF 2 within Switzerland. Tracked parcels are CHF 9.
 
-Cards ship free on orders over CHF 150. Sealed product always pays the flat rate, because a display costs real money to post safely and we would rather charge it than bury it in the price.
+A card goes out as a letter, sleeved and in a toploader, which is why it costs what it costs. Anything that has to travel as a parcel — sealed product above all — goes tracked at CHF 9.
+
+Cards ship free on orders over CHF 150. That threshold is for cards only: sealed product always pays the parcel rate, because a display costs real money to post safely and we would rather charge it than bury it in the price.
 
 Shipping is charged and collected by Ricardo at checkout, so the exact figure you pay is shown there before you confirm.`,
   },

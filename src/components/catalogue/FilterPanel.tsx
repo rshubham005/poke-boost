@@ -31,8 +31,10 @@ const AVAILABILITY_OPTIONS: Availability[] = [
 ];
 
 function Group({ legend, children }: { legend: string; children: React.ReactNode }) {
+  // More room above the legend than below it: the divider is the top of the
+  // group, so an even gap read as though the label belonged to the group above.
   return (
-    <fieldset className="border-edge border-b py-5 first:pt-0 last:border-b-0">
+    <fieldset className="border-edge border-b pt-7 pb-5 first:pt-0 last:border-b-0">
       <legend className="text-mono-s text-mute mb-3 font-mono uppercase">{legend}</legend>
       {children}
     </fieldset>
@@ -85,14 +87,7 @@ export interface FilterPanelProps {
 
 export function FilterPanel({ catalogue, hideCategories = false, className }: FilterPanelProps) {
   const { t } = useTranslation();
-  const {
-    filters,
-    toggleCategory,
-    toggleLanguage,
-    toggleAvailability,
-    setGradedOnly,
-    setPriceRange,
-  } = catalogue;
+  const { filters, toggleCategory, toggleLanguage, toggleAvailability, setPriceRange } = catalogue;
 
   // Local mirror so dragging the slider does not rewrite the URL on every frame.
   //
@@ -174,14 +169,6 @@ export function FilterPanel({ catalogue, hideCategories = false, className }: Fi
               : `≤ ${formatPrice(maxPrice)}`}
           </span>
         </p>
-      </Group>
-
-      <Group legend={t('shop.filters.grading')}>
-        <CheckRow
-          checked={filters.gradedOnly}
-          onChange={() => setGradedOnly(!filters.gradedOnly)}
-          label={t('shop.filters.gradedOnly')}
-        />
       </Group>
 
       {catalogue.hasActiveFilters && (

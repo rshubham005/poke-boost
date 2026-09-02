@@ -31,8 +31,6 @@ export interface CatalogueFilters {
   /** Inclusive CHF bounds. */
   minPrice?: number;
   maxPrice?: number;
-  /** Restrict to products carrying a grading slab. */
-  gradedOnly: boolean;
   /** Free-text query across name, set name and set code. */
   query: string;
 }
@@ -41,7 +39,6 @@ export const EMPTY_FILTERS: CatalogueFilters = {
   categories: [],
   languages: [],
   availability: [],
-  gradedOnly: false,
   query: '',
 };
 
@@ -130,8 +127,6 @@ export function filterProducts(products: Product[], filters: CatalogueFilters): 
     if (filters.availability.length && !filters.availability.includes(product.availability)) {
       return false;
     }
-
-    if (filters.gradedOnly && !product.grading) return false;
 
     if (filters.minPrice !== undefined && product.priceCHF < filters.minPrice) return false;
     if (filters.maxPrice !== undefined && product.priceCHF > filters.maxPrice) return false;
@@ -242,7 +237,6 @@ export function activeFilterCount(filters: CatalogueFilters): number {
     filters.categories.length +
     filters.languages.length +
     filters.availability.length +
-    (filters.gradedOnly ? 1 : 0) +
     (filters.minPrice !== undefined ? 1 : 0) +
     (filters.maxPrice !== undefined ? 1 : 0) +
     (filters.query.trim() ? 1 : 0)

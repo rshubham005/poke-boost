@@ -64,14 +64,13 @@ Musterstrasse 1 on +41 00 000 00 00.
 
 ## Photography
 
-**58 images needed.** The full brief — what each shot should
+**56 images needed.** The full brief — what each shot should
 show, at what size — is in `public/images/README.md`, which is also generated
 and is the file to send to whoever is taking the photographs.
 
 Breakdown by page:
 
 - product: 53
-- home: 2
 - where-to-buy: 2
 - global: 1
 
@@ -94,7 +93,7 @@ there. Nothing is broken and no layout will shift when the real files land.
 
 ### What is already in place, and what it is
 
-28 image slots are filled. **Every one of them is AI-generated** —
+30 image slots are filled. **Every one of them is AI-generated** —
 see `src/assets/images/asset-manifest.md` for the prompt direction used. They were
 produced deliberately brand-safe: generic unbranded card objects, no logos, no
 trade dress, no Pokémon characters or card art.
@@ -131,7 +130,6 @@ lawyer). They live under `legal` in each of the three locale files.
 | terms | Champ d’application | Le client ou son avocat confirme que ce champ d’application correspond à la structure de l’entreprise. |
 | terms | Limitation de responsabilité | Le client ou son avocat fournit la clause de responsabilité applicable en droit suisse. |
 | terms | Droit applicable | Le client confirme le for juridique (en règle générale le siège de l’entreprise). |
-| shipping | Tarifs | Le client confirme les tarifs et ajoute les options suivi et express si elles sont proposées. |
 | shipping | Retours | Le client confirme le délai de retour et les éventuelles conditions au-delà des politiques des plateformes. |
 
 All four legal pages are set to `noindex` while they are drafts. Flip
@@ -170,7 +168,7 @@ company database, so a number that does not resolve is worse than no number.
 
 ## Translation
 
-Each locale file holds **593 strings**, including the product and
+Each locale file holds **591 strings**, including the product and
 FAQ copy, which is translated as well as the interface.
 
 **French is the default.** It is bundled with the site and is what a visitor
@@ -179,9 +177,9 @@ load on demand.
 
 | Locale | Status |
 |---|---|
-| `fr` | ✅ default, translated — 593 strings |
-| `de` | ✅ translated — 593 strings |
-| `en` | ✅ translated — 593 strings |
+| `fr` | ✅ default, translated — 591 strings |
+| `de` | ✅ translated — 591 strings |
+| `en` | ✅ translated — 591 strings |
 
 All locales are translated. Two things worth knowing if you edit them:
 

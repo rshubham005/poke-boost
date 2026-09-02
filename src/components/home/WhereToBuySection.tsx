@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
 import { ImageSlot } from '@/components/ui/ImageSlot';
+import { slot } from '@/data/imageManifest';
 import { Reveal } from '@/components/ui/Reveal';
 import { Icon } from '@/components/ui/Icon';
-import { slot } from '@/data/imageManifest';
 import { channels } from '@/data/site';
 import { PATHS } from '@/routes/paths';
 
@@ -46,13 +46,18 @@ export function WhereToBuySection() {
             <li key={channel.name}>
               <Reveal index={index} className="h-full">
                 <article className="border-edge-strong bg-ink flex h-full flex-col rounded-lg border p-6 md:p-8">
-                  <ImageSlot
-                    {...slot(channel.imageSlot)}
-                    className="w-40 rounded-sm"
-                    sizes="160px"
-                  />
-
-                  <h3 className="text-display-m text-bone mt-6">{channel.name}</h3>
+                  {/* Mark beside the name, not above it: both marks are square
+                      glyphs rather than wordmarks, so they read as a badge on
+                      the title rather than as a second title. */}
+                  <div className="flex items-center gap-3">
+                    <ImageSlot
+                      {...slot(channel.imageSlot)}
+                      className="w-11 shrink-0 rounded-md"
+                      sizes="44px"
+                      decorative
+                    />
+                    <h3 className="text-display-m text-bone">{channel.name}</h3>
+                  </div>
                   <p className="text-body text-mute mt-3">{t(`home.whereToBuy.${key}.expect`)}</p>
 
                   <ul className="mt-6 flex-1 space-y-2.5">

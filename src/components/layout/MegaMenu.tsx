@@ -34,6 +34,10 @@ export interface MegaMenuProps {
 export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
   const { t } = useTranslation();
 
+  // Graded slabs are bought by cert number, not by print language, so the
+  // language column is dropped for that category at the client's request.
+  const showLanguages = category.slug !== 'graded';
+
   return (
     <div
       id={id}
@@ -43,7 +47,12 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
         'shadow-panel',
       )}
     >
-      <Container className="grid gap-8 py-8 lg:grid-cols-[1.1fr_1fr_0.8fr_1fr] lg:gap-10">
+      <Container
+        className={cn(
+          'grid gap-8 py-8 lg:gap-10',
+          showLanguages ? 'lg:grid-cols-[1.1fr_1fr_0.8fr_1fr]' : 'lg:grid-cols-[1.1fr_1fr_1fr]',
+        )}
+      >
         {/* Level 1 — the category itself */}
         <div>
           <p className="text-mono-s text-accent mb-4 font-mono uppercase">{t('nav.featured')}</p>
@@ -92,25 +101,29 @@ export function MegaMenu({ category, id, onNavigate }: MegaMenuProps) {
         </div>
 
         {/* Level 3 — card language */}
-        <div>
-          <p className="text-mono-s text-mute mb-4 font-mono uppercase">
-            {t('nav.shopByLanguage')}
-          </p>
-          <ul className="space-y-1">
-            {availableLanguages.map((language) => (
-              <li key={language}>
-                <Link
-                  to={`${PATHS.category(category.slug)}?lang=${language}`}
-                  onClick={onNavigate}
-                  className="text-body-s text-bone duration-quick hover:text-accent flex items-baseline gap-2.5 rounded-sm py-1 transition-colors"
-                >
-                  <span className="text-mono-s text-faint w-6 font-mono uppercase">{language}</span>
-                  {t(`languages.${language}`)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {showLanguages && (
+          <div>
+            <p className="text-mono-s text-mute mb-4 font-mono uppercase">
+              {t('nav.shopByLanguage')}
+            </p>
+            <ul className="space-y-1">
+              {availableLanguages.map((language) => (
+                <li key={language}>
+                  <Link
+                    to={`${PATHS.category(category.slug)}?lang=${language}`}
+                    onClick={onNavigate}
+                    className="text-body-s text-bone duration-quick hover:text-accent flex items-baseline gap-2.5 rounded-sm py-1 transition-colors"
+                  >
+                    <span className="text-mono-s text-faint w-6 font-mono uppercase">
+                      {language}
+                    </span>
+                    {t(`languages.${language}`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Feature slot */}
         <div>

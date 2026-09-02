@@ -71,13 +71,6 @@ function ActiveFilters({ catalogue }: { catalogue: UseProductsResult }) {
     })),
   ];
 
-  if (filters.gradedOnly) {
-    chips.push({
-      key: 'graded',
-      label: t('shop.filters.gradedOnly'),
-      remove: () => catalogue.setGradedOnly(false),
-    });
-  }
   if (filters.maxPrice !== undefined) {
     chips.push({
       key: 'price',
