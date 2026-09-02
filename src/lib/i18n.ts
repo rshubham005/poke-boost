@@ -14,17 +14,23 @@ import { SUPPORTED_LOCALES, DEFAULT_LOCALE, LOCALE_STORAGE_KEY, type Locale } fr
  * 20 KB gzipped of translation JSON out of the initial payload for the
  * majority of visitors, who never switch.
  *
- * "Default" here means fallback, not override: detection still runs first, so
- * a German-speaking Swiss visitor gets German and an English browser gets
- * English. French is what you get when nothing else decides — an unknown
- * Accept-Language, a first visit with no stored choice, or a missing key in
- * another locale.
+ * "Default" here means the site OPENS in French, not merely that French is the
+ * fallback. Browser detection used to run ahead of it, which meant a first-time
+ * visitor on an en-GB or de-CH browser — most of Switzerland — never saw the
+ * French site at all, and the client kept reporting the site as "not in French".
+ * `navigator` is therefore out of the detection order: the shop is Romandie-
+ * facing, so French is the front door and the switcher in the header is how you
+ * leave it. An explicit choice is still remembered, so nobody is made to switch
+ * twice.
+ *
+ * To restore browser-language detection, put 'navigator' back between
+ * 'localStorage' and 'htmlTag' below — nothing else depends on its absence.
  *
  * All three locales are fully translated, including product and FAQ copy.
  * German uses Swiss orthography — `ss` throughout, never `ß`.
  *
  * Detection order: localStorage first (an explicit choice sticks), then the
- * browser's Accept-Language, then French.
+ * <html lang> attribute, which index.html ships as "fr".
  *
  * Note the UI locale is separate from a product's card language
  * (EN/DE/FR/JP/IT/ES) — a French-speaking collector often wants Japanese cards.
@@ -89,7 +95,7 @@ export const i18nReady: Promise<void> = i18n
     load: 'languageOnly',
     nonExplicitSupportedLngs: true,
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      order: ['localStorage', 'htmlTag'],
       lookupLocalStorage: LOCALE_STORAGE_KEY,
       caches: ['localStorage'],
     },

@@ -17,9 +17,10 @@ export type Locale = (typeof SUPPORTED_LOCALES)[number];
 /**
  * The default and fallback locale.
  *
- * "Default" means fallback, not override: browser detection still runs first,
- * so a German-speaking visitor gets German. French is what a visitor gets when
- * nothing else decides, and what a missing key falls back to.
+ * "Default" means what the site opens in, and what a missing key falls back to.
+ * Browser language is deliberately NOT consulted — see the detection note in
+ * `lib/i18n.ts` — so every first-time visitor lands on French and switches from
+ * there if they want to.
  *
  * Changing this means changing which locale `lib/i18n.ts` imports eagerly. The
  * fallback bundle cannot be lazy, or the first paint has no strings at all.

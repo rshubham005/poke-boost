@@ -210,7 +210,8 @@ void firstStop;
 
 await page.keyboard.press('Tab');
 const skip = await page.evaluate(() => document.activeElement?.textContent?.trim());
-note(/skip/i.test(skip ?? ''), 'first Tab reaches the skip link', skip ?? '(nothing)');
+// The site opens in French, so match the French label too.
+note(/skip|contenu/i.test(skip ?? ''), 'first Tab reaches the skip link', skip ?? '(nothing)');
 
 // Walk forward and confirm focus actually advances rather than cycling.
 // Compares real elements, not label text: many cards legitimately share a

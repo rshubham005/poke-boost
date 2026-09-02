@@ -181,7 +181,9 @@ const tokens = await page.evaluate(() => {
 });
 note(tokens.bodyBg === 'rgb(11, 13, 18)', 'body background is --color-ink', tokens.bodyBg);
 note(tokens.displayFont === 'Bricolage Grotesque Variable', 'display font loaded', tokens.displayFont);
-note(tokens.lang === 'en', '<html lang> set by i18n', tokens.lang);
+// French, whatever language the QA browser asks for: the site no longer
+// follows Accept-Language. See the detection note in src/lib/i18n.ts.
+note(tokens.lang === 'fr', '<html lang> set by i18n', tokens.lang);
 note(tokens.hasSkipLink, 'skip-to-content link present');
 note(tokens.hasMainLandmark, 'main landmark present');
 
